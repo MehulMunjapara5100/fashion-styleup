@@ -7,7 +7,7 @@
  * made to this file may be overwritten.
  * ------------------------------------------------------------
  */
-{
+{ 
   "sections": {
     "main": {
       "type": "main-product",
@@ -39,7 +39,7 @@
             "product_information": "{{ product.metafields.custom.product_information | metafield_tag }}"
           }
         },
-        "variant_picker_QKfFbk": {
+        "variant_picker_QKfFbk": { 
           "type": "variant_picker",
           "settings": {
             "picker_type": "button",

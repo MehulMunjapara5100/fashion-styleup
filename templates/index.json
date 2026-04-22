@@ -7,10 +7,10 @@
  * made to this file may be overwritten.
  * ------------------------------------------------------------
  */
-{
+{ 
   "sections": {
     "hero_banner_dCybPG": {
-      "type": "hero-banner",
+      "type": "hero-banner", 
       "blocks": {
         "rating_VaHaCC": {
           "type": "rating",
@@ -520,7 +520,6 @@
         "section_color_scheme": "scheme-8f3a64b0-90e1-44f8-b016-1659b95667f3",
         "cover_image": "shopify://shop_images/Campaign_Image.png",
         "show_play_button": true,
-        "video": "shopify://files/videos/e47b5250da7e4255885d84872a3206d9.HD-1080p-7.2Mbps-74621084.mp4",
         "video_url": "https://www.youtube.com/watch?v=9xwazD5SyVg",
         "video_description": "Hero video",
         "enable_autoplay": false,
