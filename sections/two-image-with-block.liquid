@@ -1,0 +1,212 @@
+{% if section.blocks.size > 0 %}
+  {{ 'two-image-with-block.css' | asset_url | stylesheet_tag }}
+  {%- style -%}
+    .section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top_mobile}}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile}}px;
+    }
+
+    @media screen and (min-width: 750px) {
+      .section-{{ section.id }} {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+    .image-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+  {%- endstyle -%}
+  <div class="two-image-with-block section-{{ section.id }} color-{{ section.settings.color_scheme }}">
+    <div class="image-block-main">
+      <div class="image-block-inner">
+        {% for block in section.blocks %}
+          {% if block.settings.image != blank or block.settings.title != blank %}
+            <div class="image-block-item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+              {%- if block.settings.url != blank -%}
+                <a class="image-block-url" href="{{ block.settings.url }}"></a>
+              {%- endif -%}
+              <div class="image-grid">
+                {% if block.settings.image != blank %}
+                  {% assign mobile_image_block = block.settings.mobile_image | default: block.settings.image %}
+                  {%- render 'image-element',
+                    image: block.settings.image,
+                    widths: '10,360,720,900,1080,1260,1440',
+                    sizes: '(max-width: 749px) 5px, 100vw',
+                    class: 'image-block'
+                  -%}
+                  {%- render 'image-element',
+                    image: mobile_image_block,
+                    widths: '10,180,360,540,720',
+                    sizes: '(max-width: 749px) 100vw, 5px',
+                    class: 'mobile-image-block'
+                  -%}
+                {% else %}
+                  {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-image-block' }}
+                {% endif %}
+                {% if block.settings.image != blank %}
+                  {% assign opacity = block.settings.overlay_opacity | divided_by: 100.0 %}
+                  <div class="image-overlay" style="background-color: {{ block.settings.overlay_color }};opacity: {{ opacity }};"></div>
+                {% endif %}
+              </div>
+              <div class="white-bg-text">
+                {% if block.settings.title != blank %}
+                  <h2 class="block-title">
+                    {{ block.settings.title }}
+                    <span class="arrow-wrapper">
+                      {{ 'left-arrow-icon.svg' | inline_asset_content }}
+                    </span>
+                  </h2>
+                {% endif %}
+                {% if block.settings.text != blank %}
+                  <span class="block-text">
+                    {{ block.settings.text }}
+                  </span>
+                {% endif %}
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+      {% if section.settings.bottom_text != blank %}
+        <div class="bottom-content{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+          <div class="page-width">
+            <div class="bottom-text">
+              {{ section.settings.bottom_text }}
+            </div> 
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+{% schema %}
+{
+  "name": "Two Image with Block",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "bottom_text",
+      "label": "Bottom Text"
+    },
+    {
+      "type": "header",
+      "content": "For Desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 36
+    },
+    {
+      "type": "header",
+      "content": "For Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "label": "Padding Top",
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "label": "Padding Bottom",
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image-block",
+      "name": "Image Block",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Mobile Image"
+        },
+        {
+          "type": "color",
+          "id": "overlay_color",
+          "label": "Overlay color",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "label": "Overlay opacity",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "default": 30
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Url"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Two Image with Block",
+      "blocks": [
+        {
+          "type": "image-block"
+        },
+        {
+          "type": "image-block"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

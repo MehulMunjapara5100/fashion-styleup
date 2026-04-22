@@ -1,0 +1,182 @@
+.product-info-accordion__inner {
+  background: rgb(var(--color-background));
+  border: 0.1rem solid rgba(var(--color-foreground), 0.08);
+  border-radius: 0.8rem;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(var(--color-foreground), 0.06);
+}
+
+.product-info-accordion__item {
+  border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.08);
+  transition: background-color 0.2s ease;
+}
+
+.product-info-accordion__item:last-child {
+  border-bottom: none;
+}
+
+.product-info-accordion__item:hover {
+  background: rgba(var(--color-foreground), 0.02);
+}
+
+.product-info-accordion__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.6rem 2rem;
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.product-info-accordion__header::-webkit-details-marker {
+  display: none;
+}
+
+.product-info-accordion__title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: capitalize;
+  margin: 0;
+  flex: 1;
+  text-align: left;
+  font-family: var(--font-body-family);
+}
+
+.product-info-accordion__icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgb(var(--color-foreground));
+  opacity: 0.85;
+  transition:
+    opacity 0.2s ease,
+    transform 0.25s ease;
+}
+
+.product-info-accordion__icon svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.product-info-accordion__icon.minus-icon {
+  display: none;
+}
+
+.product-info-accordion__item.open .product-info-accordion__icon.plus-icon {
+  display: none;
+}
+
+.product-info-accordion__item.open .product-info-accordion__icon.minus-icon {
+  display: flex;
+}
+
+.product-info-accordion__content {
+  margin: 0;
+  overflow: hidden;
+  max-height: 0;
+  padding: 0;
+  font-size: 1.4rem;
+  line-height: 1.6;
+  color: rgba(var(--color-foreground), 0.85);
+  transition:
+    max-height 0.35s ease,
+    padding 0.35s ease;
+}
+
+.product-info-accordion__item.open .product-info-accordion__content {
+  max-height: 100rem;
+  padding: 0;
+}
+
+.product-info-accordion__content p {
+  margin: 0 0 0.8em;
+}
+
+.product-info-accordion__content p:last-child {
+  margin-bottom: 0;
+}
+
+.product-info-accordion__content ul,
+.product-info-accordion__content ol {
+  margin: 0 0 0.8em;
+  padding-left: 1.6em;
+}
+
+@media screen and (max-width: 749px) {
+  .product-info-accordion__header {
+    padding: 1.4rem 1.6rem;
+  }
+
+  .product-info-accordion__content {
+    padding: 0 1.6rem;
+    font-size: 1.35rem;
+  }
+
+  .product-info-accordion__title {
+    font-size: 1.2rem;
+  }
+}
+
+/* section css start */
+.product-info-accordion .product-info-accordion__inner {
+  border: 1px solid rgb(var(--color-foreground), 0.2);
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+.product-info-accordion .product-info-accordion__inner .product-info-accordion__item {
+  border-bottom: 1px solid rgb(var(--color-foreground), 0.2);
+}
+
+.product-info-accordion .product-info-accordion__inner .product-info-accordion__item:last-child {
+  border-bottom: none;
+}
+
+.product-info-accordion .product-info-accordion__inner .product-info-accordion__header {
+  padding: 24px;
+}
+
+.product-info-accordion .product-info-accordion__item .product-info-accordion__content .accordian-content-inner {
+  padding: 0 24px 24px;
+}
+
+.product-info-accordion .product-info-accordion__item .accordion-header {
+  padding: 24px;
+}
+
+.product-info-accordion .product-info-accordion__item .accordion-header .product-info-accordion__title {
+  font-size: 18px;
+}
+
+.product-info-accordion .product-info-accordion__item .accordion__content p {
+  font-size: 14px;
+  color: rgba(var(--color-foreground), 0.7);
+}
+
+.product-info-accordion .product-info-accordion__item:hover {
+  background-color: transparent;
+}
+
+@media (max-width: 989px) {
+  .product-info-accordion .product-info-accordion__item .accordion-header .product-info-accordion__title {
+    font-size: 16px;
+  }
+
+  .product-info-accordion .product-info-accordion__inner .product-info-accordion__header {
+    padding: 20px;
+  }
+
+  .product-info-accordion .product-info-accordion__item .product-info-accordion__content .accordian-content-inner {
+    padding: 0 20px 20px;
+  }
+
+  .product-info-accordion .product-info-accordion__item .accordion-header {
+    padding: 20px;
+  }
+}
+
+/* section css end */

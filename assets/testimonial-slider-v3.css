@@ -1,0 +1,206 @@
+.testimonial-v3 .testimonial-v3__main {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.testimonial-v3 .testimonial-v3__left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 30px;
+  overflow: hidden;
+}
+
+.testimonial-v3 .swiper {
+  width: 100% !important;
+  overflow: visible;
+  margin: 0 !important;
+}
+
+.testimonial-v3 .testimonial-v3__content {
+  width: 100%;
+  max-width: 853px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.testimonial-v3 .testimonial-v3__stars {
+  display: flex;
+  width: auto;
+}
+
+.testimonial-v3 .testimonial-v3__stars .review {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-left: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.testimonial-v3 .testimonial-v3__stars .review li {
+  display: flex;
+}
+
+.testimonial-v3 .testimonial-v3__stars .review li:not(.active) {
+  opacity: 0.3;
+}
+
+.testimonial-v3 .testimonial-v3__text p {
+  font-size: 20px;
+}
+
+.testimonial-v3 .testimonial-v3__author-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.testimonial-v3 .testimonial-v3__author-row .author-name{
+  color: rgb(var(--color-heading));
+}
+.testimonial-v3 .testimonial-v3__author-row .verified-content {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.testimonial-v3 .testimonial-v3__author-row .verified-content .verified-text {
+  line-height: 1;
+}
+
+.testimonial-v3 .testimonial-v3__author-row .verified-content svg {
+  width: 15px;
+  height: 19px;
+}
+
+.testimonial-v3 .verified-badge {
+  display: flex;
+}
+
+.testimonial-v3 .testimonial-v3__nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.testimonial-v3 .swiper-btn-prev-v3,
+.testimonial-v3 .swiper-btn-next-v3 {
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  color: rgb(var(--color-heading));
+}
+
+.testimonial-v3 .swiper-btn-prev-v3.swiper-button-disabled,
+.testimonial-v3 .swiper-btn-next-v3.swiper-button-disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.testimonial-v3 .swiper-btn-prev-v3 svg,
+.testimonial-v3 .swiper-btn-next-v3 svg {
+  width: 42px;
+  height: 42px;
+}
+
+.testimonial-v3 .testimonial-v3__nav svg rect {
+  stroke: currentColor;
+}
+
+.testimonial-v3 .testimonial-v3__nav svg path {
+  fill: currentColor;
+}
+
+.testimonial-v3 .testimonial-v3__image-wrapper {
+  max-width: 350px;
+  min-width: 350px;
+  width: 100%;
+  display: flex;
+}
+
+.testimonial-v3 .testimonial-v3__image {
+  width: 100%;
+}
+
+.testimonial-v3 .testimonial-v3__image img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+@media (max-width: 1199px) {
+  .testimonial-v3 .testimonial-v3__content {
+    gap: 20px;
+  }
+
+  .testimonial-v3 .testimonial-v3__text p {
+    font-size: 20px;
+  }
+
+  .testimonial-v3 .testimonial-v3__left {
+    gap: 40px;
+  }
+
+  .testimonial-v3 .swiper-btn-prev-v3,
+  .testimonial-v3 .swiper-btn-next-v3 {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 768px) {
+  .testimonial-v3 .testimonial-v3__main {
+    flex-direction: column;
+  }
+
+  .testimonial-v3 .testimonial-v3__left,
+  .testimonial-v3 .testimonial-v3__image-wrapper,
+  .testimonial-v3 .testimonial-v3__content {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .testimonial-v3 .testimonial-v3__text p {
+    font-size: 16px;
+  }
+
+  .testimonial-v3 .testimonial-v3__image-wrapper {
+    order: -1;
+    width: calc(100% + 32px);
+    max-width: calc(100% + 32px);
+    min-width: 0;
+  }
+
+  .testimonial-v3 .testimonial-v3__nav {
+    justify-content: flex-start;
+  }
+
+  .testimonial-v3 .testimonial-v3__left {
+    gap: 20px;
+  }
+
+  .testimonial-v3 .swiper-btn-prev-v3,
+  .testimonial-v3 .swiper-btn-next-v3 {
+    width: 36px;
+    height: 36px;
+  }
+
+  .testimonial-v3 .swiper-btn-prev-v3 svg,
+  .testimonial-v3 .swiper-btn-next-v3 svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .testimonial-v3 .testimonial-v3__content {
+    gap: 16px;
+  }
+}

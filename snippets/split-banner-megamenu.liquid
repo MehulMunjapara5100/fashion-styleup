@@ -1,0 +1,171 @@
+{%- liquid
+  assign has_manual_columns = false
+  assign has_left_content = false
+  assign has_right_content = false
+  assign has_left_columns = false
+
+  if block.settings.column_menu_1 != blank or block.settings.column_menu_2 != blank
+    assign has_manual_columns = true
+    assign has_left_columns = true
+  endif
+
+  if block.settings.banner_image != blank or block.settings.banner_heading != blank or block.settings.banner_subheading != blank
+    assign has_right_content = true
+  endif
+
+  assign fallback_links = blank
+  if block.settings.source_menu != blank and block.settings.source_menu.links != blank
+    assign fallback_links = block.settings.source_menu.links
+  elsif parent_link != blank and parent_link.links != blank
+    assign fallback_links = parent_link.links
+  endif
+
+  if has_manual_columns == false and fallback_links != blank
+    assign has_left_columns = true
+  endif
+
+  if block.settings.intro_heading != blank or has_left_columns
+    assign has_left_content = true
+  endif
+-%}
+
+{% if has_left_content or has_right_content or fallback_links != blank %}
+  <div class="split-banner-megamenu page-width">
+    <div class="split-banner-megamenu__inner{% unless has_right_content %} split-banner-megamenu__inner--no-banner{% endunless %}{% unless has_left_content %} split-banner-megamenu__inner--no-left{% endunless %}">
+      {% if has_left_content %}
+        <div class="split-banner-megamenu__left">
+          {% if block.settings.intro_heading != blank %}
+            <div class="split-banner-megamenu__intro rte">
+              {{ block.settings.intro_heading }}
+            </div>
+          {% endif %}
+
+          <div class="split-banner-megamenu__columns">
+            {% if has_manual_columns %}
+              {% for i in (1..2) %}
+                {% assign heading_key = 'column_heading_' | append: i %}
+                {% assign menu_key = 'column_menu_' | append: i %}
+                {% assign column_heading = block.settings[heading_key] %}
+                {% assign column_menu = block.settings[menu_key] %}
+
+                {% if column_menu != blank and column_menu.links != blank %}
+                  <div class="split-banner-megamenu__column">
+                    {% if column_heading != blank %}
+                      <h3 class="split-banner-megamenu__column-heading">{{ column_heading }}</h3>
+                    {% endif %}
+                    <ul class="split-banner-megamenu__list" role="list">
+                      {% for menu_item in column_menu.links limit: block.settings.items_limit %}
+                        <li>
+                          <a href="{{ menu_item.url }}" class="split-banner-megamenu__item">
+                            <span>{{ menu_item.title | escape }}</span>
+                            <span class="icon" aria-hidden="true">
+                              {{- 'next-arrow-icon.svg' | inline_asset_content -}}
+                            </span>
+                          </a>
+                        </li>
+                      {% endfor %}
+                    </ul>
+                  </div>
+                {% endif %}
+              {% endfor %}
+            {% elsif fallback_links != blank %}
+              {% for top_link in fallback_links limit: 2 %}
+                {%- assign item_count = 0 -%}
+                {% capture list_markup %}
+                {% if top_link.links != blank %}
+                  {% for child_link in top_link.links limit: block.settings.items_limit %}
+                    {%- assign item_count = item_count | plus: 1 -%}
+                    <li>
+                      <a href="{{ child_link.url }}" class="split-banner-megamenu__item">
+                        <span>{{ child_link.title | escape }}</span>
+                        <span class="icon" aria-hidden="true">
+                          {{ 'next-arrow-icon.svg' | inline_asset_content }}
+                        </span>
+                      </a>
+                    </li>
+                  {% endfor %}
+                {% elsif top_link.type == 'collection_link' and top_link.object != blank %}
+                  {% for product in top_link.object.products limit: block.settings.items_limit %}
+                    {%- assign item_count = item_count | plus: 1 -%}
+                    <li>
+                      <a href="{{ product.url }}" class="split-banner-megamenu__item">
+                        <span>{{ product.title | escape }}</span>
+                        <span class="icon" aria-hidden="true">{{ 'next-arrow-icon.svg' | inline_asset_content }}</span>
+                      </a>
+                    </li>
+                  {% endfor %}
+                {% elsif block.settings.show_single_link_fallback %}
+                  {%- assign item_count = item_count | plus: 1 -%}
+                  <li>
+                    <a href="{{ top_link.url }}" class="split-banner-megamenu__item">
+                      <span>{{ top_link.title | escape }}</span>
+                      <span class="icon" aria-hidden="true">{{ 'next-arrow-icon.svg' | inline_asset_content }}</span>
+                    </a>
+                  </li>
+                {% endif %}
+              {% endcapture %}
+
+                {% if item_count > 0 %}
+                  <div class="split-banner-megamenu__column">
+                    <h3 class="split-banner-megamenu__column-heading">{{ top_link.title | escape }}</h3>
+                    <ul class="split-banner-megamenu__list" role="list">
+                      {{ list_markup }}
+                    </ul>
+                  </div>
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+          </div>
+        </div>
+      {% endif %}
+
+      {% if has_right_content %}
+        {% if block.settings.banner_link != blank %}
+          <a
+            href="{{ block.settings.banner_link }}"
+            class="split-banner-megamenu__banner split-banner-megamenu__banner--link"
+          >
+        {% else %}
+          <div class="split-banner-megamenu__banner">
+        {% endif %}
+        <div class="split-banner-megamenu__banner-media">
+          {% if block.settings.banner_image != blank %}
+            {% render 'image-element',
+              image: block.settings.banner_image,
+              class: 'split-banner-megamenu__banner-image',
+              widths: '480,720,960,1200,1400',
+              sizes: '(min-width: 990px) 62vw, 100vw',
+              custom_priority: 'low'
+            %}
+          {% elsif block.settings.show_placeholder_image %}
+            {{
+              'image'
+              | placeholder_svg_tag: 'split-banner-megamenu__banner-image split-banner-megamenu__banner-image--placeholder'
+            }}
+          {% endif %}
+        </div>
+
+        {% if block.settings.banner_heading != blank or block.settings.banner_subheading != blank %}
+          <div class="split-banner-megamenu__banner-content">
+            {% if block.settings.banner_heading != blank %}
+              <h3 class="split-banner-megamenu__banner-title">
+                {{ block.settings.banner_heading }}
+                {% if block.settings.show_banner_arrow %}
+                  <span aria-hidden="true">&rarr;</span>
+                {% endif %}
+              </h3>
+            {% endif %}
+            {% if block.settings.banner_subheading != blank %}
+              <p class="split-banner-megamenu__banner-subtitle">{{ block.settings.banner_subheading }}</p>
+            {% endif %}
+          </div>
+        {% endif %}
+        {% if block.settings.banner_link != blank %}
+          </a>
+        {% else %}
+          </div>
+        {% endif %}
+      {% endif %}
+    </div>
+  </div>
+{% endif %}

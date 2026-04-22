@@ -1,0 +1,209 @@
+.video-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.video-section .video-section__wrapper {
+  position: relative;
+  min-height: 560px;
+}
+
+.video-section .video-section__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.video-section .video-section__deferred-media {
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  height: 100%;
+  z-index: 1;
+}
+
+.video-section .video-section__deferred-media iframe,
+.video-section .video-section__inline-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-section .video-section__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.video-section .video-section__image--desktop {
+  display: block;
+}
+
+.video-section .video-section__image--mobile {
+  display: none;
+}
+
+.video-section .video-section__overlay {
+  position: absolute;
+  display: block !important;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.video-section .video-section__content {
+  position: relative;
+  z-index: 3;
+  min-height: 650px;
+  display: flex;
+}
+
+.video-section .video-section__content-box {
+  width: 100%;
+  max-width: 617px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.video-section
+  .video-section__content.horizontal-align-left
+  .video-section__content-box {
+  align-items: flex-start;
+}
+
+.video-section
+  .video-section__content.horizontal-align-right
+  .video-section__content-box {
+  align-items: flex-end;
+}
+
+.video-section .video-section__play-button {
+  width: 100px;
+  height: 100px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--white-color);
+  color: rgb(var(--color-brand));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.video-section .video-section__play-button:hover {
+  transform: scale(1.04);
+}
+
+.video-section .video-section__play-icon {
+  display: block;
+  width: 0;
+  height: 0;
+  border-top: 18px solid transparent;
+  border-bottom: 16px solid transparent;
+  border-left: 27px solid currentColor;
+  margin-left: 4px;
+}
+
+.video-section .video-section__blocks {
+  display: flex;
+  flex-direction: column;
+  align-items: inherit;
+  gap: 16px;
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.video-section .video-section.is-video-playing .video-section__play-button,
+.video-section .video-section.is-video-playing .video-section__blocks {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.video-section .video-section__button-wrapper {
+  margin-top: 24px;
+  width: 100%;
+}
+
+@media (max-width: 1400px) {
+  .video-section .video-section__content {
+    min-height: 630px;
+  }
+
+  .video-section .video-section__play-icon {
+    border-top: 14px solid transparent;
+    border-bottom: 14px solid transparent;
+    border-left: 22px solid currentColor;
+  }
+}
+
+@media (max-width: 989px) {
+  .video-section .video-section__wrapper,
+  .video-section .video-section__content {
+    min-height: 480px;
+  }
+
+  .video-section .video-section__image--desktop {
+    display: none;
+  }
+
+  .video-section .video-section__image--mobile {
+    display: block;
+  }
+
+  .video-section .video-section__play-button {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+@media (max-width: 768px) {
+  .video-section .video-section__play-button {
+    width: 54px;
+    height: 54px;
+  }
+
+  .video-section .video-section__play-icon {
+    border-top: 9px solid transparent;
+    border-bottom: 9px solid transparent;
+    border-left: 14px solid currentColor;
+  }
+
+  .video-section .video-section__wrapper,
+  .video-section .video-section__content {
+    min-height: 344px;
+  }
+
+  .video-section .video-section__title {
+    font-size: 26px;
+  }
+
+  .video-section .video-section__content-box {
+    gap: 15px;
+  }
+
+  .video-section .video-section__button-wrapper {
+    margin-top: 10px;
+  }
+
+  .video-section .video-section__blocks {
+    gap: 10px;
+  }
+}

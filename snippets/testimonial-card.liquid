@@ -1,0 +1,47 @@
+{%- liquid
+  assign promotion_has_content = false
+  if block.settings.title != blank or block.settings.message != blank or block.settings.name != blank or block.settings.subtext != blank
+    assign promotion_has_content = true
+  endif
+-%}
+
+{% if promotion_has_content %}
+  <div
+    class="testimonial-block grid__item color-{{ block.settings.color_scheme }}"
+    style="background-image: url({{ block.settings.background_image | image_url }}); background-size: cover; background-position: center;"
+    {{ block.shopify_attributes }}>
+    <div class="testimonial-content">
+      {% if block.settings.rating_image != blank %}
+        <div class="rating-image">
+          {% render 'image-element'
+            , image: block.settings.rating_image
+            , widths: '100, 200'
+            , sizes: '(max-width: 989px) 100vw, 45vw'
+            , class: ''
+          %}
+        </div>
+      {% endif %}
+      {% if block.settings.title != blank %}
+        <h2 class="block-testimonial-title">
+          {{ block.settings.title }}
+        </h2>
+      {% endif %}
+      {% if block.settings.message != blank %}
+        <div class="block-testimonial-message">
+          {{ block.settings.message }}
+        </div>
+      {% endif %}
+      {% if block.settings.name != blank %}
+        <span class="block-testimonial-name">
+          {{ block.settings.name }}
+        </span>
+      {% endif %}
+      {% if block.settings.subtext != blank %}
+        <div class="block-testimonial-verified">
+          <span class="icon-verified">{{ 'collection-testimonial-verified.svg' | inline_asset_content }}</span>
+          <span class="sub-text">{{ block.settings.subtext }}</span>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}

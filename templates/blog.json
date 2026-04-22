@@ -1,0 +1,103 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_banner_v1_z7xfAa": {
+      "type": "hero-banner-v1",
+      "name": "Hero Banner v1",
+      "settings": {
+        "section_color_scheme": "",
+        "image": "shopify://shop_images/Shoppable_Campaign_Image.png",
+        "title": "<p>{{ blog.title }}</p>",
+        "heading_size": "h2",
+        "horizontal_content_alignment": "center",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "main": {
+      "type": "main-blog",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "sidebar_color_scheme": "scheme-ffc7cab9-b4af-4d0b-9b15-d41b9ee3c528",
+        "show_image": true,
+        "show_date": true,
+        "show_author": true,
+        "show_excerpt": true,
+        "show_sidebar": true,
+        "posts_per_page": 4,
+        "categories_heading": "Categories",
+        "categories_limit": 8,
+        "latest_news_heading": "Latest News",
+        "latest_news_count": 6,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "benefits_bar_section_9JBDfU": {
+      "type": "benefits-bar-section",
+      "blocks": {
+        "benefit_dhBKcN": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/Vector_1.svg",
+            "text": "Reliable & Tracked Shipping"
+          }
+        },
+        "benefit_fBfQ8Q": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/solar_star-line-duotone.svg",
+            "text": "Verified Style-Loving Buyers"
+          }
+        },
+        "benefit_YcdRrb": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/fluent_people-audience-20-regular.svg",
+            "text": "Colors That Never Fade Away"
+          }
+        },
+        "benefit_EGARgq": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/noun-returns-4950118_1.svg",
+            "text": "100% Secure & Risk-Free Shop"
+          }
+        }
+      },
+      "block_order": [
+        "benefit_dhBKcN",
+        "benefit_fBfQ8Q",
+        "benefit_YcdRrb",
+        "benefit_EGARgq"
+      ],
+      "name": "Benefits Bar",
+      "settings": {
+        "section_color_scheme": "scheme-18037fca-91e7-4373-9754-b0d9b79c027a",
+        "heading": "",
+        "heading_size": "h3",
+        "padding_top": 30,
+        "padding_bottom": 30,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    }
+  },
+  "order": [
+    "hero_banner_v1_z7xfAa",
+    "main",
+    "benefits_bar_section_9JBDfU"
+  ]
+}

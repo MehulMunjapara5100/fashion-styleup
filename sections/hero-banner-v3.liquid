@@ -1,0 +1,381 @@
+{{ 'hero-banner-v3.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  .section-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+<div class="hero-banner-section-v3 section-{{ section.id }} color-{{ section.settings.section_color_scheme }} image-position-{{ section.settings.image_position }} image-position-mobile-{{ section.settings.image_position_mobile }}">
+  <div class="page-width">
+    <div class="hero-wrapper">
+      <div class="hero-banner-img{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+        {% if section.settings.left_image != blank %}
+          {% render 'image-element',
+            image: section.settings.left_image,
+            class: 'left-image',
+            widths: '300, 400, 500',
+            sizes: '(max-width: 749px) 70vw, 25vw'
+          %}
+        {% else %}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-image' }}
+        {% endif %}
+
+        {% if section.settings.center_image != blank %}
+          {% render 'image-element',
+            image: section.settings.center_image,
+            class: 'center-image',
+            widths: '150,250',
+            sizes: '250px'
+          %}
+        {% else %}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-image' }}
+        {% endif %}
+
+        {% if section.settings.right_image != blank %}
+          {% render 'image-element',
+            image: section.settings.right_image,
+            class: 'right-banner-image',
+            widths: '300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300',
+            sizes: '(max-width: 749px) 92vw, 46vw'
+          %}
+        {% else %}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-image' }}
+        {% endif %}
+      </div>
+
+      <div class="hero-banner-content{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %} vertical-align-{{ section.settings.vertical_content_alignment }} horizontal-align-{{ section.settings.horizontal_content_alignment }}">
+        <div class="hbc-box">
+          {% if section.blocks.size > 0 %}
+            <div class="block-text-main">
+              {% for block in section.blocks %}
+                {%- case block.type -%}
+                  {%- when 'rating' -%}
+                    {% if block.settings.rating_image != blank or block.settings.rating_text != blank %}
+                      <div class="rating-main">
+                        {% if block.settings.rating_image != blank %}
+                          <div class="rating-image-main">
+                            {%- render 'image-element',
+                              image: block.settings.rating_image,
+                              widths: '100, 200',
+                              sizes: '(min-width: 749px) 100vw, 50vw',
+                              class: 'rating-image'
+                            -%}
+                          </div>
+                        {% endif %}
+                        {% if block.settings.rating_text != blank %}
+                          <div class="rating-text">{{ block.settings.rating_text }}</div>
+                        {% endif %}
+                      </div>
+                    {% endif %}
+                  {%- when 'title' -%}
+                    {% if block.settings.title != blank %}
+                      <h2 class="title {{ block.settings.heading_size }}">{{ block.settings.title }}</h2>
+                    {% endif %}
+                  {%- when 'description' -%}
+                    {% if block.settings.description != blank %}
+                      <div class="description">{{ block.settings.description }}</div>
+                    {% endif %}
+                  {%- when 'text' -%}
+                    {% if block.settings.text != blank %}
+                      <div class="block-item-text">
+                        {{ block.settings.text }}
+                      </div>
+                    {% endif %}
+                  {%- when 'button' -%}
+                    {% if block.settings.button_label != blank and block.settings.button_url != blank %}
+                      <div class="hero-button-wrapper">
+                        <a
+                          class="button {{ block.settings.button_style }}"
+                          href="{{ block.settings.button_url }}"
+                        >
+                          {{- block.settings.button_label -}}
+                        </a>
+                      </div>
+                    {% endif %}
+                {%- endcase -%}
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Hero Banner V3",
+  "tag": "section",
+  "class": "hero-banner-v3",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "section_color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "image_picker",
+      "id": "left_image",
+      "label": "Left Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "center_image",
+      "label": "Center Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "right_image",
+      "label": "Right Image"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image Position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "image_position_mobile",
+      "label": "Mobile Image Position",
+      "options": [
+        {
+          "value": "first",
+          "label": "First"
+        },
+        {
+          "value": "second",
+          "label": "Second"
+        }
+      ],
+      "default": "first"
+    },
+    {
+      "type": "header",
+      "content": "Vertical Content Alignment"
+    },
+    {
+      "type": "select",
+      "id": "vertical_content_alignment",
+      "label": "Vertical Content Alignment",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "middle",
+          "label": "Middle"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "middle"
+    },
+    {
+      "type": "header",
+      "content": "Horizontal Content Alignment"
+    },
+    {
+      "type": "select",
+      "id": "horizontal_content_alignment",
+      "label": "Horizontal Content Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "For Desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "For Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "label": "Padding Top",
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "label": "Padding Bottom",
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "rating",
+      "name": "Rating",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "rating_image",
+          "label": "Rating Image"
+        },
+        {
+          "type": "text",
+          "id": "rating_text",
+          "label": "Rating Text"
+        }
+      ]
+    },
+    {
+      "type": "title",
+      "name": "Title",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "title",
+          "label": "Heading"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "label": "Heading Size",
+          "options": [
+            {
+              "value": "h4",
+              "label": "Medium"
+            },
+            {
+              "value": "h3",
+              "label": "Regular"
+            },
+            {
+              "value": "h2",
+              "label": "Large"
+            },
+            {
+              "value": "h1",
+              "label": "Extra Large"
+            }
+          ],
+          "default": "h2"
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "Description",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button Label"
+        },
+        {
+          "type": "url",
+          "id": "button_url",
+          "label": "Button Url"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "Button Style",
+          "options": [
+            {
+              "value": "button--primary",
+              "label": "Primary"
+            },
+            {
+              "value": "button--secondary",
+              "label": "Secondary"
+            }
+          ],
+          "default": "button--primary"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner V3"
+    }
+  ]
+}
+{% endschema %}

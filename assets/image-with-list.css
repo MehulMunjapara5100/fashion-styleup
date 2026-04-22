@@ -1,0 +1,177 @@
+.promo-banner-v2-section {
+  position: relative;
+  overflow: hidden;
+  padding-top: var(--promo-banner-v2-padding-top, 24px);
+  padding-bottom: var(--promo-banner-v2-padding-bottom, 24px);
+}
+
+.promo-banner-v2-section .promo-banner-v2__inner {
+  position: relative;
+  width: 100%;
+}
+
+.promo-banner-v2-section .promo-banner-v2__inner--full-width {
+  padding-left: clamp(20px, 3vw, 44px);
+  padding-right: clamp(20px, 3vw, 44px);
+}
+
+.promo-banner-v2-section .promo-banner-v2__content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(36px, 6vw, 104px);
+  min-height: clamp(540px, 52vw, 760px);
+  align-items: center;
+}
+
+.promo-banner-v2-section .promo-banner-v2__intro {
+  max-width: 540px;
+  padding-top: clamp(6px, 1.2vw, 18px);
+}
+
+.promo-banner-v2-section .promo-banner-v2__heading {
+  margin: 0;
+  max-width: 660px;
+  line-height: 0.93;  
+  letter-spacing: normal;
+}
+
+.promo-banner-v2-section .promo-banner-v2__summary {
+  margin: 16px 0 0;
+  max-width: 420px;
+  font-size: 16px;
+  line-height: 1.35;
+  color: rgba(var(--color-foreground), 0.76);
+}
+
+.promo-banner-v2-section .promo-banner-v2__button {  
+  margin-top: 28px;  
+}
+
+.promo-banner-v2-section .promo-banner-v2__steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(220px, 1fr));
+  gap: 0px 58px;
+  align-content: start;
+  padding-top: 6px;
+}
+
+.promo-banner-v2-section .promo-banner-v2__step {
+  max-width: 320px;
+}
+
+.promo-banner-v2-section .promo-banner-v2__step--two,
+.promo-banner-v2-section .promo-banner-v2__step--four {
+  padding-top: clamp(102px, 9vw, 158px);
+}
+
+.promo-banner-v2-section .promo-banner-v2__step--five {
+  grid-column: 1 / span 1;
+  padding-top: 6px;
+}
+
+.promo-banner-v2-section .promo-banner-v2__step-number {
+  display: block;
+  margin-bottom: 12px;
+  font-size: clamp(2.5rem, 3.2vw, 3.35rem);
+  line-height: 0.9;  
+  letter-spacing: normal;
+}
+
+.promo-banner-v2-section .promo-banner-v2__step-title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.06;  
+}
+
+.promo-banner-v2-section .promo-banner-v2__step-text {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.42;
+  color: rgba(var(--color-foreground), 0.78);
+}
+
+.promo-banner-v2-section .promo-banner-v2__visual {
+  position: relative;  
+  z-index: 1;
+  width: 100%;
+  pointer-events: none;
+  margin-top: 40px;
+}
+
+.promo-banner-v2-section .promo-banner-v2__visual-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media screen and (max-width: 1199px) {
+  .promo-banner-v2-section .promo-banner-v2__content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 42px;
+    min-height: auto;
+  }
+
+  .promo-banner-v2-section .promo-banner-v2__intro {
+    max-width: 100%;
+  }
+
+  .promo-banner-v2-section .promo-banner-v2__steps {
+    padding-left: 0;
+  }
+
+  .promo-banner-v2-section .promo-banner-v2__visual {
+    width: 100%;
+    opacity: 0.92;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .promo-banner-v2-section .promo-banner-v2__inner--page-width,
+  .promo-banner-v2-section .promo-banner-v2__inner--full-width {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .promo-banner-v2-section .promo-banner-v2__summary {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  .promo-banner-v2-section .promo-banner-v2__button {
+    margin-top: 22px;
+  }
+
+  .promo-banner-v2-section .promo-banner-v2__steps {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .promo-banner-v2-section .promo-banner-v2__step,
+  .promo-banner-v2-section .promo-banner-v2__step--two,
+  .promo-banner-v2-section .promo-banner-v2__step--four,
+  .promo-banner-v2-section .promo-banner-v2__step--five {
+    max-width: none;
+    padding-top: 0;
+    grid-column: auto;
+  }
+
+  .promo-banner-v2-section .promo-banner-v2__step-number {
+    margin-bottom: 12px;
+    font-size: 2.35rem;
+  }
+  .promo-banner-v2-section .promo-banner-v2__step-text{
+    margin-top: 8px;
+  }
+  .promo-banner-v2-section .promo-banner-v2__step-title {
+    font-size: 20px;
+  }
+  .promo-banner-v2-section .promo-banner-v2__visual {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: 100%;
+    margin: 28px auto 0;
+  }
+}

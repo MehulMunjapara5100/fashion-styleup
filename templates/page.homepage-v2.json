@@ -1,0 +1,686 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_banner_v4_kLY8VP": {
+      "type": "hero-banner-v4",
+      "blocks": {
+        "slide_TmbQnp": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Campaign_Image.png",
+            "mobile_image": "shopify://shop_images/Campaign_Image_1_6c3e8369-771b-4778-8fd6-027f94412a51.png",
+            "color_scheme": "scheme-7cb98d84-cd29-459f-935c-9b890063a6f9",
+            "overlay_color": "#000000",
+            "overlay_opacity": 20,
+            "title": "<p>Timeless Fashion,<br/>Styled for Every Moment</p>",
+            "header_size": "h2",
+            "description": "<p>Discover elevated clothing crafted from premium fabrics. Each piece brings comfort, confidence, and effortless style to your everyday wardrobe.</p>",
+            "button_label": "Shop Collection",
+            "button_url": "shopify://collections",
+            "button_style": "button--primary",
+            "padding_top": 36,
+            "padding_bottom": 36,
+            "padding_top_mobile": 0,
+            "padding_bottom_mobile": 64
+          }
+        },
+        "slide_XDaM6P": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Campaign_Image_1.png",
+            "mobile_image": "shopify://shop_images/Mask_group.png",
+            "color_scheme": "scheme-7cb98d84-cd29-459f-935c-9b890063a6f9",
+            "overlay_color": "#000000",
+            "overlay_opacity": 20,
+            "title": "<p>Where Style Meets Confidence</p>",
+            "header_size": "h2",
+            "description": "<p>Effortless fashion designed to elevate your everyday look. Feel confident, bold, and uniquely you in every outfit.</p>",
+            "button_label": "Shop Now",
+            "button_url": "shopify://collections/all",
+            "button_style": "button--primary",
+            "padding_top": 36,
+            "padding_bottom": 36,
+            "padding_top_mobile": 0,
+            "padding_bottom_mobile": 64
+          }
+        }
+      },
+      "block_order": [
+        "slide_TmbQnp",
+        "slide_XDaM6P"
+      ],
+      "name": "Hero Banner V4",
+      "settings": {
+        "section_color_scheme": "scheme-1",
+        "vertical_content_alignment": "middle",
+        "horizontal_content_alignment": "center",
+        "enable_loop": true,
+        "enable_autoplay": true,
+        "autoplay_delay": 5,
+        "show_arrows": false,
+        "show_pagination": true,
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 64
+      }
+    },
+    "hero_banner_v2_XiHJMb": {
+      "type": "hero-banner-v2",
+      "blocks": {
+        "title_Xd3dAc": {
+          "type": "title",
+          "settings": {
+            "title": "<p>Timeless Fashion,<br/>Styled for Every Moment</p>",
+            "header_size": "h2"
+          }
+        },
+        "description_GJ77ae": {
+          "type": "description",
+          "settings": {
+            "description": "<p>Discover elevated clothing crafted from premium fabrics. Each piece brings comfort, confidence, and effortless style to your everyday wardrobe.</p>"
+          }
+        },
+        "button_ernaDF": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shop Collection",
+            "button_url": "shopify://collections",
+            "button_style": "button--primary"
+          }
+        }
+      },
+      "block_order": [
+        "title_Xd3dAc",
+        "description_GJ77ae",
+        "button_ernaDF"
+      ],
+      "disabled": true,
+      "name": "Hero Banner V2",
+      "settings": {
+        "section_color_scheme": "",
+        "image": "shopify://shop_images/Campaign_Image.png",
+        "mobile_image": "shopify://shop_images/Campaign_Image_1_6c3e8369-771b-4778-8fd6-027f94412a51.png",
+        "vertical_content_alignment": "bottom",
+        "horizontal_content_alignment": "left",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "marquee_v2_6wxrMY": {
+      "type": "marquee-v2",
+      "blocks": {
+        "image_NAWKJK": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/logo-3.png"
+          }
+        },
+        "image_EGxFGj": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/logo-6.png"
+          }
+        },
+        "image_wTkJr9": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/logo-4.png"
+          }
+        },
+        "image_GQ7f4b": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/logo-1.png"
+          }
+        },
+        "image_z3mEGH": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/logo-2.png"
+          }
+        },
+        "image_BqeNRt": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/logo-5.png"
+          }
+        }
+      },
+      "block_order": [
+        "image_NAWKJK",
+        "image_EGxFGj",
+        "image_wTkJr9",
+        "image_GQ7f4b",
+        "image_z3mEGH",
+        "image_BqeNRt"
+      ],
+      "name": "Marquee V2",
+      "settings": {
+        "section_color_scheme": "scheme-ffc7cab9-b4af-4d0b-9b15-d41b9ee3c528",
+        "marquee_speed": 50,
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 20
+      }
+    },
+    "icon_collections_slider_gefxri": {
+      "type": "icon-collections-slider",
+      "blocks": {
+        "collection_item_LnnLbH": {
+          "type": "collection_item",
+          "settings": {
+            "image": "shopify://shop_images/Frame_2147223504_3.png",
+            "title": "Tees",
+            "link": "shopify://collections/tees"
+          }
+        },
+        "collection_item_7E7FdQ": {
+          "type": "collection_item",
+          "settings": {
+            "image": "shopify://shop_images/Frame_2147223504_4.png",
+            "title": "Shorts",
+            "link": "shopify://collections/shorts"
+          }
+        },
+        "collection_item_qLC7eR": {
+          "type": "collection_item",
+          "settings": {
+            "image": "shopify://shop_images/Frame_2147223504.png",
+            "title": "Dresses",
+            "link": "shopify://collections/dresses"
+          }
+        },
+        "collection_item_t4DaKr": {
+          "type": "collection_item",
+          "settings": {
+            "image": "shopify://shop_images/Frame_2147223504_1.png",
+            "title": "Shirts",
+            "link": "shopify://collections/shirts"
+          }
+        },
+        "collection_item_tHBVGc": {
+          "type": "collection_item",
+          "settings": {
+            "image": "shopify://shop_images/Frame_2147223504_5.png",
+            "title": "Bottoms",
+            "link": "shopify://collections/bottoms"
+          }
+        },
+        "collection_item_kEUzEg": {
+          "type": "collection_item",
+          "settings": {
+            "image": "shopify://shop_images/Frame_2147223504_6.png",
+            "title": "Sets",
+            "link": "shopify://collections/sets"
+          }
+        }
+      },
+      "block_order": [
+        "collection_item_LnnLbH",
+        "collection_item_7E7FdQ",
+        "collection_item_qLC7eR",
+        "collection_item_t4DaKr",
+        "collection_item_tHBVGc",
+        "collection_item_kEUzEg"
+      ],
+      "name": "Icon Collections Slider",
+      "settings": {
+        "section_color_scheme": "scheme-1",
+        "heading": "Shop Our Collections",
+        "header_size": "h2",
+        "desktop_layout": "grid",
+        "mobile_layout": "slider",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "split_editorial_collection_4BVJxJ": {
+      "type": "split-editorial-collection",
+      "blocks": {
+        "title_WwzzyC": {
+          "type": "title",
+          "settings": {
+            "title": "<p>Designed for Those Who Move Without Limits</p>",
+            "header_size": "h2"
+          }
+        },
+        "description_rMLPVG": {
+          "type": "description",
+          "settings": {
+            "description": "<p>Thoughtful tailoring, breathable fabrics, and versatile layers make these pieces easy to wear on repeat. Built for movement, comfort, and everyday confidence.</p>"
+          }
+        },
+        "button_dNPPwW": {
+          "type": "button",
+          "settings": {
+            "button_label": "Explore More",
+            "button_url": "#",
+            "button_style": "button--primary"
+          }
+        }
+      },
+      "block_order": [
+        "title_WwzzyC",
+        "description_rMLPVG",
+        "button_dNPPwW"
+      ],
+      "name": "Split Editor Collection",
+      "settings": {
+        "section_color_scheme": "scheme-90e3e71e-55e2-4235-a1d1-4985f7f58564",
+        "heading": "Collection Designed for Spring/Summer 2024",
+        "header_size": "h2",
+        "left_image": "shopify://shop_images/home-lookbook-banner-2_1.png",
+        "right_top_image": "shopify://shop_images/Co-ord_sets.webp",
+        "horizontal_content_alignment": "left",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "quote_card_6dijWi": {
+      "type": "quote-card",
+      "name": "Quote Card",
+      "settings": {
+        "color_scheme": "scheme-18037fca-91e7-4373-9754-b0d9b79c027a",
+        "text": "<p>“Designed with Style to Make Every Outfit Unforgettable”</p>",
+        "desktop_background_image": "shopify://shop_images/bg-pattern-img.png",
+        "padding_top": 32,
+        "padding_bottom": 32,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "featured_collection_v2_KnBdfG": {
+      "type": "featured-collection-v2",
+      "name": "Featured collection v2",
+      "settings": {
+        "collection": "accessories",
+        "products_to_show": 4,
+        "title": "New Arrivals",
+        "heading_size": "h2",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "columns_desktop": 4,
+        "enable_desktop_slider": false,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_button_label": "Shop All New Arrivals",
+        "view_all_style": "solid",
+        "color_scheme": "scheme-1",
+        "image_ratio": "portrait",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": true,
+        "quick_add": "standard",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "promo_countdown_banner_P4tRC8": {
+      "type": "promo-countdown-banner",
+      "blocks": {
+        "heading_Fk9TEn": {
+          "type": "heading",
+          "settings": {
+            "heading": "Hurry – Exclusive Fashion Deals Ending Soon",
+            "heading_size": "h2"
+          }
+        },
+        "countdown_xgkzbi": {
+          "type": "countdown",
+          "settings": {
+            "end_date": "2027-02-13T18:04:59"
+          }
+        },
+        "text_6nHXih": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Discover limited-time savings on our <strong>premium clothing collection </strong>designed for style, comfort, and elegance.</p>"
+          }
+        },
+        "button_wq6iDN": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shop Now",
+            "button_url": "shopify://collections",
+            "button_style": "button--primary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_Fk9TEn",
+        "countdown_xgkzbi",
+        "text_6nHXih",
+        "button_wq6iDN"
+      ],
+      "name": "Promo Countdown Banner",
+      "settings": {
+        "section_color_scheme": "scheme-18037fca-91e7-4373-9754-b0d9b79c027a",
+        "image": "shopify://shop_images/Frame_2147205022.png",
+        "image_position": "right",
+        "image_position_mobile": "second",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "featured_collection_v2_7xPELk": {
+      "type": "featured-collection-v2",
+      "name": "Featured collection v2",
+      "settings": {
+        "collection": "genz",
+        "products_to_show": 4,
+        "title": "Trending Styles",
+        "heading_size": "h2",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "columns_desktop": 4,
+        "enable_desktop_slider": false,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_button_label": "Shop All Trending Styles",
+        "view_all_style": "solid",
+        "color_scheme": "",
+        "image_ratio": "portrait",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": true,
+        "quick_add": "standard",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "shoppable_image_Pn6ELL": {
+      "type": "shoppable-image",
+      "blocks": {
+        "hotspot_hEEzFX": {
+          "type": "hotspot",
+          "settings": {
+            "product": "oversized-street-shirt",
+            "discount_badge": "",
+            "position_horizontal": 51,
+            "position_vertical": 47,
+            "position_horizontal_mobile": 40,
+            "position_vertical_mobile": 25
+          }
+        },
+        "hotspot_7YdVqB": {
+          "type": "hotspot",
+          "settings": {
+            "product": "everyday-essential-hoodie",
+            "discount_badge": "",
+            "position_horizontal": 40,
+            "position_vertical": 72,
+            "position_horizontal_mobile": 65,
+            "position_vertical_mobile": 70
+          }
+        }
+      },
+      "block_order": [
+        "hotspot_hEEzFX",
+        "hotspot_7YdVqB"
+      ],
+      "name": "Shoppable image",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "image": "shopify://shop_images/Shoppable_Campaign_Image.png",
+        "mobile_image": "shopify://shop_images/Shoppable_Campaign_Image_1.png",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "testimonial_cards_slider_wXYckh": {
+      "type": "testimonial-cards-slider",
+      "blocks": {
+        "testimonial_xUbD6V": {
+          "type": "testimonial",
+          "settings": {
+            "avatar": "shopify://shop_images/user-04.png",
+            "text": "<p>\"The fabric feels premium and the fit is exactly what I wanted. It looks polished, wears comfortably all day, and has become one of my go-to pieces.\"</p>",
+            "author": "Adriana Sterling",
+            "show_stars": true
+          }
+        },
+        "testimonial_nAU8qH": {
+          "type": "testimonial",
+          "settings": {
+            "avatar": "shopify://shop_images/user-03.png",
+            "text": "<p>I ordered this for a special occasion and ended up wearing it far more often than I expected. The quality, drape, and finish make it feel truly elevated.</p>",
+            "author": "Clara Whitmore",
+            "show_stars": true
+          }
+        },
+        "testimonial_Y8aQVn": {
+          "type": "testimonial",
+          "settings": {
+            "avatar": "shopify://shop_images/user-02.png",
+            "text": "<p>\"The fabric feels premium and the fit is exactly what I wanted. It looks polished, wears comfortably all day, and has become one of my go-to pieces.\"</p>",
+            "author": "Adriana Sterling",
+            "show_stars": true
+          }
+        },
+        "testimonial_pDcyGV": {
+          "type": "testimonial",
+          "settings": {
+            "avatar": "shopify://shop_images/user-01.png",
+            "text": "<p>I ordered this for a special occasion and ended up wearing it far more often than I expected. The quality, drape, and finish make it feel truly elevated.</p>",
+            "author": "Clara Whitmore",
+            "show_stars": true
+          }
+        },
+        "testimonial_aYtVqD": {
+          "type": "testimonial",
+          "settings": {
+            "avatar": "shopify://shop_images/user-04.png",
+            "text": "<p>\"The fabric feels premium and the fit is exactly what I wanted. It looks polished, wears comfortably all day, and has become one of my go-to pieces.\"</p>",
+            "author": "Adriana Sterling",
+            "show_stars": true
+          }
+        },
+        "testimonial_DxXUmk": {
+          "type": "testimonial",
+          "settings": {
+            "avatar": "shopify://shop_images/user-01.png",
+            "text": "<p>I ordered this for a special occasion and ended up wearing it far more often than I expected. The quality, drape, and finish make it feel truly elevated.</p>",
+            "author": "Clara Whitmore",
+            "show_stars": true
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_xUbD6V",
+        "testimonial_nAU8qH",
+        "testimonial_Y8aQVn",
+        "testimonial_pDcyGV",
+        "testimonial_aYtVqD",
+        "testimonial_DxXUmk"
+      ],
+      "name": "Testimonial Cards Slider",
+      "settings": {
+        "color_scheme": "scheme-ffc7cab9-b4af-4d0b-9b15-d41b9ee3c528",
+        "card_color_scheme": "scheme-18037fca-91e7-4373-9754-b0d9b79c027a",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "faq_with_image_NfHAKL": {
+      "type": "faq-with-image",
+      "blocks": {
+        "faq_item_FaLQaz": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What fabrics do you use for your garments?",
+            "answer": "<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p>"
+          }
+        },
+        "faq_item_MxBxkK": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Will the colors fade or the fabric shrink after washing?",
+            "answer": "<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p>"
+          }
+        },
+        "faq_item_eEcKMh": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long does delivery take and do you offer free shipping?",
+            "answer": "<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p>"
+          }
+        },
+        "faq_item_Xia7kp": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is your return policy if the fit isn't perfect?",
+            "answer": "<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.<br/><br/></p>"
+          }
+        },
+        "faq_item_jcLCHz": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What are the care instructions for maintaining garment shape?",
+            "answer": "<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_FaLQaz",
+        "faq_item_MxBxkK",
+        "faq_item_eEcKMh",
+        "faq_item_Xia7kp",
+        "faq_item_jcLCHz"
+      ],
+      "name": "FAQ with Image",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "faq_image": "shopify://shop_images/the-ultimate-guide-to-streetwear-styling-2400x2400.png",
+        "image_position": "left",
+        "image_position_mobile": "first",
+        "hide_faq_image": false,
+        "heading": "Frequently Asked Questions",
+        "heading_size": "h2",
+        "bottom_text": "<p>Have more questions? View our <a href=\"/pages/data-sharing-opt-out\" title=\"Your privacy choices\">FAQ</a> or <a href=\"/pages/contact\" title=\"Contact\">Contact Us</a>.</p>",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "benefits_bar_section_9JBDfU": {
+      "type": "benefits-bar-section",
+      "blocks": {
+        "benefit_dhBKcN": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/Vector_1.svg",
+            "text": "Reliable & Tracked Shipping"
+          }
+        },
+        "benefit_fBfQ8Q": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/solar_star-line-duotone.svg",
+            "text": "Verified Style-Loving Buyers"
+          }
+        },
+        "benefit_YcdRrb": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/fluent_people-audience-20-regular.svg",
+            "text": "Colors That Never Fade Away"
+          }
+        },
+        "benefit_EGARgq": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/noun-returns-4950118_1.svg",
+            "text": "100% Secure & Risk-Free Shop"
+          }
+        }
+      },
+      "block_order": [
+        "benefit_dhBKcN",
+        "benefit_fBfQ8Q",
+        "benefit_YcdRrb",
+        "benefit_EGARgq"
+      ],
+      "name": "Benefits Bar",
+      "settings": {
+        "section_color_scheme": "scheme-18037fca-91e7-4373-9754-b0d9b79c027a",
+        "heading": "",
+        "heading_size": "h3",
+        "padding_top": 30,
+        "padding_bottom": 30,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "featured_blog_TRzHby": {
+      "type": "featured-blog",
+      "name": "t:sections.featured-blog.presets.name",
+      "settings": {
+        "blog": "news",
+        "post_limit": 3,
+        "heading": "Recent Articles",
+        "heading_size": "h2",
+        "columns_desktop": 3,
+        "show_view_all": true,
+        "view_all_button_label": "View all",
+        "show_image": true,
+        "show_date": true,
+        "show_author": true,
+        "show_excerpt": true,
+        "color_scheme": "scheme-90e3e71e-55e2-4235-a1d1-4985f7f58564",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    }
+  },
+  "order": [
+    "hero_banner_v4_kLY8VP",
+    "hero_banner_v2_XiHJMb",
+    "marquee_v2_6wxrMY",
+    "icon_collections_slider_gefxri",
+    "split_editorial_collection_4BVJxJ",
+    "quote_card_6dijWi",
+    "featured_collection_v2_KnBdfG",
+    "promo_countdown_banner_P4tRC8",
+    "featured_collection_v2_7xPELk",
+    "shoppable_image_Pn6ELL",
+    "testimonial_cards_slider_wXYckh",
+    "faq_with_image_NfHAKL",
+    "benefits_bar_section_9JBDfU",
+    "featured_blog_TRzHby"
+  ]
+}

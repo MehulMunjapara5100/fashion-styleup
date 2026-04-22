@@ -1,0 +1,79 @@
+{%- liquid
+  assign range_max_value = filter.range_max | divided_by: 100.0 | round: 0
+  assign min_value_number = filter.min_value.value | default: 0 | divided_by: 100.0 | round: 0
+  assign max_value_number = filter.max_value.value | default: range_max_value | divided_by: 100.0 | round: 0
+-%}
+
+<div class="facets__price-range-slider" data-price-slider>
+  <div class="facets__price-range-track">
+    <span class="facets__price-range-progress" data-price-range-progress></span>
+  </div>
+  <input
+    class="facets__price-range-input facets__price-range-input--min"
+    type="range"
+    min="0"
+    max="{{ range_max_value }}"
+    value="{{ min_value_number }}"
+    step="1"
+    data-min-range
+    aria-label="{{ 'products.facets.from' | t }}"
+  >
+  <input
+    class="facets__price-range-input facets__price-range-input--max"
+    type="range"
+    min="0"
+    max="{{ range_max_value }}"
+    value="{{ max_value_number }}"
+    step="1"
+    data-max-range
+    aria-label="{{ 'products.facets.to' | t }}"
+  >
+</div>
+
+<span class="field-currency">{{ cart.currency.symbol }}</span>
+
+<div class="field">
+  <input
+    class="field__input"
+    data-price-input="min"
+    name="{{ filter.min_value.param_name }}"
+    id="{{ id_prefix }}{{ filter.label | escape }}-GTE"
+    {%- if filter.min_value.value -%}
+      value="{{ filter.min_value.value | money_without_currency }}"
+    {%- endif -%}
+    type="text"
+    inputmode="decimal"
+    placeholder="0"
+    data-pattern="\d| |,|\."
+    data-min="0"
+    data-max="{{ filter.range_max | money_without_currency }}"
+  >
+  <label class="field__label visually-hidden" for="{{ id_prefix }}{{ filter.label | escape }}-GTE">
+    {{- 'products.facets.from' | t -}}
+  </label>
+</div>
+
+{%- if filter_type != 'vertical' -%}
+  <span class="field-currency">{{ cart.currency.symbol }}</span>
+{%- endif -%}
+
+<div class="field">
+  <input
+    class="field__input"
+    data-price-input="max"
+    name="{{ filter.max_value.param_name }}"
+    id="{{ id_prefix }}{{ filter.label | escape }}-LTE"
+    {%- if filter.max_value.value -%}
+      value="{{ filter.max_value.value | money_without_currency }}"
+    {%- endif -%}
+    type="text"
+    inputmode="decimal"
+    placeholder="{{ filter.range_max | money_without_currency }}"
+    data-pattern="\d| |,|\."
+    data-min="0"
+    data-max="{{ filter.range_max | money_without_currency }}"
+  >
+  <label class="field__label visually-hidden" for="{{ id_prefix }}{{ filter.label | escape }}-LTE">
+    {{- 'products.facets.to' | t -}}
+  </label>
+</div>

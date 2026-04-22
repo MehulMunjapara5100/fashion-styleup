@@ -1,0 +1,439 @@
+{%- liquid
+  assign section_id = section.id
+  assign main_image = section.settings.image
+  assign mobile_image = section.settings.mobile_image | default: section.settings.image
+  assign hotspot_blocks = section.blocks | where: 'type', 'hotspot'
+-%}
+
+{% if main_image != blank or hotspot_blocks.size > 0 %}
+  {{ 'shoppable-image.css' | asset_url | stylesheet_tag }}
+  {{ 'component-price.css' | asset_url | stylesheet_tag }}
+
+  {%- style -%}
+    .shoppable-image-{{ section_id }}-padding {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+
+    @media screen and (min-width: 750px) {
+      .shoppable-image-{{ section_id }}-padding {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+  {%- endstyle -%}
+
+  <div
+    class="shoppable-image-section shoppable-image-{{ section_id }}-padding color-{{ section.settings.color_scheme }} {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+    data-shoppable-section
+  >
+    <div class="shoppable-image-container">
+      <div class="shoppable-image-wrapper" data-shoppable-image-wrapper>
+        <div class="shoppable-image-main-wrap">
+          {%- if main_image != blank -%}
+            <div class="shoppable-image-main-image-wrap">
+              {%- if main_image != blank -%}
+                {%- render 'image-element',
+                  image: main_image,
+                  class: 'shoppable-image-main-image mobile-hide',
+                  widths: '1,360,540,720,920,1120,1320,1520,1720,1920,2120',
+                  sizes: '100vw'
+                -%}
+                {%- render 'image-element',
+                  image: mobile_image,
+                  class: 'mobile-banner-image desktop-hide',
+                  widths: '1,360,540,720',
+                  sizes: '(max-width: 749px) 100vw'
+                -%}
+              {%- else -%}
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-image' }}
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
+          {%- for block in hotspot_blocks -%}
+            {%- liquid
+              assign hotspot_product = block.settings.product
+              assign pos_x = block.settings.position_horizontal | default: 50
+              assign pos_y = block.settings.position_vertical | default: 50
+              assign pos_x_mobile = block.settings.position_horizontal_mobile | default: pos_x
+              assign pos_y_mobile = block.settings.position_vertical_mobile | default: pos_y
+              assign custom_badge = block.settings.discount_badge
+            -%}
+
+            {%- if hotspot_product != blank -%}
+              <div
+                class="shoppable-image-hotspot-wrap"
+                style="--desktop-x: {{ pos_x }}%; --desktop-y: {{ pos_y }}%; --mobile-x: {{ pos_x_mobile }}%; --mobile-y: {{ pos_y_mobile }}%;"
+                {{ block.shopify_attributes }}
+              >
+                <button
+                  type="button"
+                  class="shoppable-image-hotspot-btn"
+                  id="hotspot-{{ block.id }}"
+                  aria-expanded="false"
+                  aria-controls="popup-{{ block.id }}"
+                  aria-label="{{ 'sections.shoppable_image.hotspot_button_label' | t: product_title: hotspot_product.title | escape }}"
+                >
+                  <span class="shoppable-image-hotspot-icon" aria-hidden="true">
+                    {{- 'icon-plus.svg' | inline_asset_content -}}
+                  </span>
+                </button>
+
+                <div
+                  id="popup-{{ block.id }}"
+                  class="shoppable-image-popup"
+                  aria-hidden="true"
+                >
+                  <div class="shoppable-image-popup-card">
+                    <a href="{{ hotspot_product.url }}" class="shoppable-image-popup-link">
+                      <div class="shoppable-image-popup-image-wrap">
+                        {%- if hotspot_product.featured_image != blank -%}
+                          {%- render 'image-element',
+                            image: hotspot_product.featured_image,
+                            widths: '262, 524',
+                            sizes: '(max-width: 749px) 50vw, 524px',
+                            class: 'shoppable-image-popup-image'
+                          -%}
+                        {%- endif -%}
+                        {%- liquid
+                          assign show_badge = false
+                          if custom_badge != blank
+                            assign show_badge = true
+                            assign badge_text = custom_badge
+                          elsif hotspot_product.compare_at_price > hotspot_product.price
+                            assign show_badge = true
+                            assign discount_diff = hotspot_product.compare_at_price | minus: hotspot_product.price
+                            assign discount_pct = discount_diff | times: 100.0 | divided_by: hotspot_product.compare_at_price | round
+                            assign badge_text = discount_pct | append: '%'
+                          endif
+                        -%}
+                        {%- if show_badge -%}
+                          <span class="shoppable-image-popup-badge color-{{ settings.sale_badge_color_scheme }}">
+                            Save {{ badge_text -}}
+                          </span>
+                        {%- endif -%}
+                      </div>
+
+                      <div class="shoppable-image-popup-body">
+                        <h3 class="shoppable-image-popup-title">
+                          {{ hotspot_product.title }}
+                        </h3>
+
+                        <div class="shoppable-image-popup-price">
+                          {%- render 'price',
+                            product: hotspot_product,
+                            use_variant: true,
+                            show_compare_at_price: true
+                          -%}
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('[data-shoppable-section]').forEach((section) => {
+      const hotspots = section.querySelectorAll('.shoppable-image-hotspot-wrap');
+      const wrapper = section.querySelector('[data-shoppable-image-wrapper]');
+      let sectionIsMobile = window.matchMedia('(max-width: 749px)').matches;
+
+      const closeAll = () => {
+        section.querySelectorAll('.shoppable-image-popup').forEach((popup) => {
+          popup.classList.remove('is-active');
+          popup.setAttribute('aria-hidden', 'true');
+        });
+        section.querySelectorAll('.shoppable-image-hotspot-btn').forEach((btn) => {
+          btn.classList.remove('is-active');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      };
+
+      const setPopupPosition = (wrap, popup) => {
+        // Temporarily display to get actual dimensions if it's hidden by CSS
+        const wasHidden = getComputedStyle(popup).display === 'none';
+        if (wasHidden) popup.style.display = 'block';
+
+        popup.style.left = '';
+        popup.style.right = '';
+        popup.style.top = '';
+        popup.style.bottom = '';
+        popup.style.transform = '';
+
+        const wrapRect = wrap.getBoundingClientRect();
+        const popupRect = popup.getBoundingClientRect();
+
+        if (wasHidden) popup.style.display = '';
+
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+
+        const wrapCenter = wrapRect.left + (wrapRect.width / 2);
+        const popupHalfWidth = popupRect.width / 2;
+        const PADDING = 15;
+
+        if (wrapCenter + popupHalfWidth > viewportWidth - PADDING) {
+          popup.style.left = 'auto';
+          popup.style.right = '0';
+          popup.style.transform = 'none';
+        } else if (wrapCenter - popupHalfWidth < PADDING) {
+          popup.style.left = '0';
+          popup.style.right = 'auto';
+          popup.style.transform = 'none';
+        } else {
+          popup.style.left = '50%';
+          popup.style.right = 'auto';
+          popup.style.transform = 'translateX(-50%)';
+        }
+
+        if (wrapRect.bottom + popupRect.height > viewportHeight - PADDING && wrapRect.top - popupRect.height > PADDING) {
+          popup.style.top = 'auto';
+          popup.style.bottom = '100%';
+        } else {
+          popup.style.top = '100%';
+          popup.style.bottom = 'auto';
+        }
+      };
+
+      const openPopup = (btn, popup) => {
+        closeAll();
+        
+        const wrap = popup.closest('.shoppable-image-hotspot-wrap');
+        if (wrap) setPopupPosition(wrap, popup);
+
+        popup.classList.add('is-active');
+        popup.setAttribute('aria-hidden', 'false');
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-expanded', 'true');
+      };
+
+      const closePopup = (btn, popup) => {
+        popup.classList.remove('is-active');
+        popup.setAttribute('aria-hidden', 'true');
+        btn.classList.remove('is-active');
+        btn.setAttribute('aria-expanded', 'false');
+      };
+
+      const debounce = (fn, delay) => {
+        let timeout;
+        return (...args) => {
+          clearTimeout(timeout);
+          timeout = setTimeout(() => fn(...args), delay);
+        };
+      };
+
+      const initHotspots = (isMobileState) => {
+        hotspots.forEach((wrap) => {
+          const btn = wrap.querySelector('.shoppable-image-hotspot-btn');
+          const popup = wrap.querySelector('.shoppable-image-popup');
+          
+          setPopupPosition(wrap, popup);
+          
+          let hoverTimeout;
+
+          ['mouseenter', 'mouseleave'].forEach((event) => {
+            wrap.removeEventListener(event, wrap._hoverHandlers?.[event]);
+            popup.removeEventListener(event, popup._hoverHandlers?.[event]);
+          });
+
+          if (!isMobileState) {
+            const mouseenterWrap = () => {
+              clearTimeout(hoverTimeout);
+              openPopup(btn, popup);
+            };
+            const mouseleaveWrap = () => {
+              hoverTimeout = setTimeout(() => closePopup(btn, popup), 150);
+            };
+            const mouseenterPopup = () => {
+              clearTimeout(hoverTimeout);
+            };
+            const mouseleavePopup = () => {
+              hoverTimeout = setTimeout(() => closePopup(btn, popup), 150);
+            };
+
+            wrap.addEventListener('mouseenter', mouseenterWrap);
+            wrap.addEventListener('mouseleave', mouseleaveWrap);
+            popup.addEventListener('mouseenter', mouseenterPopup);
+            popup.addEventListener('mouseleave', mouseleavePopup);
+
+            wrap._hoverHandlers = { mouseenter: mouseenterWrap, mouseleave: mouseleaveWrap };
+            popup._hoverHandlers = { mouseenter: mouseenterPopup, mouseleave: mouseleavePopup };
+          }
+        });
+      };
+
+      hotspots.forEach((wrap) => {
+        const btn = wrap.querySelector('.shoppable-image-hotspot-btn');
+        const popup = wrap.querySelector('.shoppable-image-popup');
+
+        if (!btn._clickAttached) {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            e.preventDefault();
+            const isOpen = popup.classList.contains('is-active');
+            closeAll();
+            if (!isOpen) openPopup(btn, popup);
+          });
+          btn._clickAttached = true;
+        }
+      });
+
+      initHotspots(sectionIsMobile);
+      wrapper.classList.toggle('is-mobile', sectionIsMobile);
+
+      section.addEventListener('click', (e) => {
+        if (!e.target.closest('.shoppable-image-hotspot-wrap')) closeAll();
+      });
+
+      section.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAll();
+      });
+
+      window.addEventListener(
+        'resize',
+        debounce(() => {
+          const newIsMobile = window.matchMedia('(max-width: 749px)').matches;
+          if (newIsMobile !== sectionIsMobile) {
+            initHotspots(newIsMobile);
+            sectionIsMobile = newIsMobile;
+            wrapper.classList.toggle('is-mobile', sectionIsMobile);
+            closeAll();
+          }
+        }, 250)
+      );
+    });
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Shoppable image",
+  "tag": "section",
+  "class": "shoppable-image",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Desktop image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile image"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Mobile padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hotspot",
+      "name": "Product hotspot",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        {
+          "type": "text",
+          "id": "discount_badge",
+          "label": "Custom badge (e.g. -20%)",
+          "info": "Leave blank to show auto discount % when on sale"
+        },
+        {
+          "type": "range",
+          "id": "position_horizontal",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "Desktop horizontal",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "position_vertical",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "Desktop vertical",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "position_horizontal_mobile",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "Mobile horizontal",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "position_vertical_mobile",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "Mobile vertical",
+          "default": 50
+        }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Shoppable image" }]
+}
+{% endschema %}

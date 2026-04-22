@@ -1,0 +1,257 @@
+{{ 'image-with-list.css' | asset_url | stylesheet_tag }}
+
+{% liquid
+  assign desktop_image = section.settings.image
+  if desktop_image == blank and section.settings.mobile_image != blank
+    assign desktop_image = section.settings.mobile_image
+  endif
+
+  assign mobile_image = section.settings.mobile_image | default: desktop_image
+%}
+
+{%- style -%}
+  .promo-banner-v2-{{ section.id }} {
+    --promo-banner-v2-padding-top: {{ section.settings.padding_top_mobile }}px;
+    --promo-banner-v2-padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .promo-banner-v2-{{ section.id }} {
+      --promo-banner-v2-padding-top: {{ section.settings.padding_top }}px;
+      --promo-banner-v2-padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="promo-banner-v2-section promo-banner-v2-{{ section.id }} color-{{ section.settings.section_color_scheme }} gradient">
+  <div class="promo-banner-v2__inner promo-banner-v2__inner--{{ section.settings.section_width }}{% if section.settings.section_width == 'page-width' %} page-width{% endif %}">
+    <div class="promo-banner-v2__content">
+      <div class="promo-banner-v2__intro">
+        {% if section.settings.heading != blank %}
+          <h2 class="promo-banner-v2__heading inline-richtext {{ section.settings.heading_size }}">
+            {{ section.settings.heading | escape | newline_to_br }}
+          </h2>
+        {% endif %}
+
+        {% if section.settings.description != blank %}
+          <div class="promo-banner-v2__summary">
+            {{ section.settings.description | escape | newline_to_br }}
+          </div>
+        {% endif %}
+
+        {% if section.settings.button_label != blank %}
+          <a
+            class="promo-banner-v2__button button {% if section.settings.button_url == blank %} disabled{% endif %}"
+            {% if section.settings.button_url == blank %}
+              role="link"
+              aria-disabled="true"
+            {% else %}
+              href="{{ section.settings.button_url }}"
+            {% endif %}
+          >
+            {{ section.settings.button_label | escape }}
+          </a>
+        {% endif %}
+        {% if desktop_image != blank %}
+          <div class="promo-banner-v2__visual" aria-hidden="true">
+            {% render 'image-element',
+              image: desktop_image,
+              class: 'promo-banner-v2__visual-image mobile-hide',
+              widths: '360, 540, 720, 920, 1120, 1320, 1520',
+              sizes: '(max-width: 989px) 0vw, 54vw'
+            %}
+            {% render 'image-element',
+              image: mobile_image,
+              class: 'promo-banner-v2__visual-image desktop-hide',
+              widths: '320, 480, 640, 900',
+              sizes: '(max-width: 749px) 100vw, 0vw'
+            %}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="promo-banner-v2__steps" aria-label="Process steps">
+        {% for block in section.blocks limit: 5 %}
+          {% assign article_modifier = 'one' %}
+          {% assign article_number = forloop.index %}
+
+          {% if forloop.index < 10 %}
+            {% assign article_number = '0' | append: forloop.index %}
+          {% endif %}
+
+          {% case forloop.index %}
+            {% when 2 %}
+              {% assign article_modifier = 'two' %}
+            {% when 3 %}
+              {% assign article_modifier = 'three' %}
+            {% when 4 %}
+              {% assign article_modifier = 'four' %}
+            {% when 5 %}
+              {% assign article_modifier = 'five' %}
+          {% endcase %}
+
+          <div class="promo-banner-v2__step promo-banner-v2__step--{{ article_modifier }}" {{ block.shopify_attributes }}>
+            <span class="promo-banner-v2__step-number">{{ article_number }}</span>
+            <h3 class="promo-banner-v2__step-title">{{ block.settings.title | escape }}</h3>
+            <p class="promo-banner-v2__step-text">
+              {{ block.settings.text | escape | newline_to_br }}
+            </p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "image-with-list",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "section_color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "section_width",
+      "label": "Section Width",
+      "default": "page-width",
+      "options": [
+        {
+          "value": "full-width",
+          "label": "Full width"
+        },
+        {
+          "value": "page-width",
+          "label": "Page width"
+        }
+      ]
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Background Image Mobile"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "OVERVIEW OF THE\nPROCESS STEPS"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Contact us for more information or if you're interested in collaborating on exciting projects"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "Contact Us"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading Size",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h4",
+          "label": "Medium"
+        },
+        {
+          "value": "h3",
+          "label": "Regular"
+        },
+        {
+          "value": "h2",
+          "label": "Large"
+        },
+        {
+          "value": "h1",
+          "label": "Extra Large"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Top Mobile",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Bottom Mobile",
+      "default": 24
+    }
+  ],
+  "blocks": [
+    {
+      "type": "article",
+      "name": "Article",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "image-with-list"
+    }
+  ]
+}
+{% endschema %}

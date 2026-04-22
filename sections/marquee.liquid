@@ -1,0 +1,177 @@
+{%- if section.blocks.size > 0 -%}
+  {{ 'marquee-section.css' | asset_url | stylesheet_tag }}
+  {%- style -%}
+    .marquee-section.section-{{ section.id }} .marquee-track {
+      animation: marquee calc(110s - {{ section.settings.marquee_speed |  default:50 }}s) linear infinite;
+      will-change: transform;
+    }
+    @keyframes marquee {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+    .section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+
+    @media screen and (min-width: 750px) {
+      .section-{{ section.id }} {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+  {%- endstyle -%}
+  <div class="marquee-section section-{{ section.id }} color-{{ section.settings.section_color_scheme }} {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+    {%- if section.blocks.size > 0 -%}
+      <div class="marquee">
+        <div class="marquee-track">
+          {%- capture marquee_content -%}
+          {%- for block in section.blocks -%}
+            {%- if block.settings.text != blank -%}
+              <div class="marquee-item">
+                <div class="text">{{ block.settings.text }}</div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+          {{ marquee_content }}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const track = document.querySelector('.section-{{ section.id }} .marquee-track');
+      if (!track) return;
+
+      track.style.animation = 'none';
+      track.style.opacity = '0';
+
+      const originalItems = Array.from(track.children);
+      const viewportWidth = window.innerWidth;
+
+      let originalSetWidth = 0;
+      originalItems.forEach((item) => {
+        originalSetWidth += item.offsetWidth;
+      });
+
+      if (originalSetWidth === 0) return;
+
+      let setsNeeded = Math.ceil(viewportWidth / originalSetWidth);
+
+      if (setsNeeded % 2 !== 0) {
+        setsNeeded += 1;
+      }
+
+      track.innerHTML = '';
+      originalItems.forEach((item) => track.appendChild(item));
+
+      const totalSets = setsNeeded * 2;
+
+      for (let i = 1; i < totalSets; i++) {
+        originalItems.forEach((item) => {
+          track.appendChild(item.cloneNode(true));
+        });
+      }
+
+      track.offsetHeight;
+
+      track.style.animation = '';
+      track.style.opacity = '1';
+    });
+  </script>
+{%- endif -%}
+
+{%- schema -%}
+{
+  "name": "Marquee",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "section_color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-5"
+    },
+    {
+      "type": "range",
+      "id": "marquee_speed",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "label": "Speed",
+      "default": 50,
+      "info": "Higher = Faster"
+    },
+    {
+      "type": "header",
+      "content": "For Desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "For Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "label": "Padding Top",
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "label": "Padding Bottom",
+      "unit": "px",
+      "default": 20
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marquee"
+    }
+  ]
+}
+{%- endschema -%}

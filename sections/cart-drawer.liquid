@@ -1,0 +1,157 @@
+{%- render 'cart-drawer' -%}
+
+{%- schema -%}
+{
+  "name": "Cart Drawer",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "t:settings_schema.cart.settings.show_vendor.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cart_note",
+      "label": "t:settings_schema.cart.settings.show_cart_note.label",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Discount Code"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_coupon_code",
+      "label": "Show discount code field",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "coupon_accordion_title",
+      "label": "Discount accordion label",
+      "default": "Discount Code"
+    },
+    {
+      "type": "header",
+      "content": "Free Shipping"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_free_shipping_bar",
+      "label": "Show Free Shipping Bar",
+      "default": false
+    },
+    {
+      "type": "richtext",
+      "id": "free_shipping_progress_text",
+      "label": "Progress text",
+      "info": "Use [amount] where remaining amount should appear."
+    },
+    {
+      "type": "richtext",
+      "id": "free_shipping_unlocked_text",
+      "label": "Unlocked text"
+    },
+    {
+      "type": "number",
+      "id": "free_shipping_goal_amount",
+      "label": "Free shipping goal amount",
+      "default": 60
+    },
+    {
+      "type": "richtext",
+      "id": "return_text",
+      "label": "return text"
+    },
+    {
+      "type": "header",
+      "content": "Upsell Product"
+    },
+    {
+      "type": "text",
+      "id": "cart_upsell_title",
+      "label": "Cart Upsell Title"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 4,
+      "label": "Products to show"
+    },
+    {
+      "type": "select",
+      "id": "intent",
+      "label": "Upsell Intent",
+      "options": [
+        {
+          "value": "complementary",
+          "label": "Complementary"
+        },
+        {
+          "value": "related",
+          "label": "Related"
+        }
+      ],
+      "default": "related"
+    },
+    {
+      "type": "header",
+      "content": "Empty cart content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subheading"
+    },
+    {
+      "type": "collection_list",
+      "id": "empty_cart_collection_list",
+      "label": "Empty Cart Collection",
+      "limit": 3
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button Url"
+    },
+    {
+      "type": "text",
+      "id": "shipping_free_label",
+      "label": "Bottom free shipping label",
+      "default": "FREE"
+    },
+    {
+      "type": "text",
+      "id": "checkout_button_label",
+      "label": "Checkout button label",
+      "default": "Secure Checkout"
+    },
+    {
+      "type": "color_scheme",
+      "id": "cart_color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color_scheme",
+      "id": "cart_upsell_color_scheme",
+      "label": "Upsell Color Scheme",
+      "default": "scheme-1"
+    }
+  ]
+}
+{%- endschema -%}

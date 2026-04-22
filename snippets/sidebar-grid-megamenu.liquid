@@ -1,0 +1,277 @@
+{%- liquid
+  assign has_collection_source = false
+  assign has_menu_source = false
+  assign sidebar_items_count = 0
+
+  if block.settings.content_source == 'collections' and block.settings.sidebar_collections != blank
+    assign has_collection_source = true
+    assign sidebar_items_count = block.settings.sidebar_collections.size
+  elsif block.settings.content_source == 'menu' and block.settings.sidebar_menu != blank and block.settings.sidebar_menu.links != blank
+    assign has_menu_source = true
+    assign sidebar_items_count = block.settings.sidebar_menu.links.size
+  endif
+
+  assign active_index = block.settings.active_item_index | default: 1
+  if active_index < 1 or active_index > sidebar_items_count
+    assign active_index = 1
+  endif
+-%}
+
+{% if has_collection_source or has_menu_source %}
+  <div
+    class="sidebar-grid-mega page-width"
+    data-sgm-root    
+  >
+    <div class="sidebar-grid-mega__inner">
+      <aside class="sidebar-grid-mega__sidebar">
+        <ul class="sidebar-grid-mega__sidebar-list" role="tablist" aria-label="Sidebar categories">
+          {% if has_collection_source %}
+            {% for collection in block.settings.sidebar_collections %}
+              {% assign panel_id = 'sgm-panel-' | append: block.id | append: '-' | append: forloop.index %}
+              {% assign tab_id = 'sgm-tab-' | append: block.id | append: '-' | append: forloop.index %}
+              <li>
+                <button
+                  id="{{ tab_id }}"
+                  type="button"
+                  role="tab"
+                  aria-controls="{{ panel_id }}"
+                  aria-selected="{% if forloop.index == active_index %}true{% else %}false{% endif %}"
+                  class="sidebar-grid-mega__sidebar-link{% if forloop.index == active_index %} is-active{% endif %}"
+                  data-sgm-tab="{{ forloop.index }}"
+                >
+                  {% if block.settings.show_sidebar_icons and collection.featured_image != blank %}
+                    {% render 'image-element',
+                      image: collection.featured_image,
+                      class: 'sidebar-grid-mega__sidebar-icon',
+                      widths: '24,40,60,80',
+                      sizes: '24px',
+                      custom_priority: 'low'
+                    %}
+                  {% endif %}
+                  <span class="sidebar-grid-mega__sidebar-text">{{ collection.title | escape }}</span>
+                  <span class="custom-mega-menu__link-arrow" aria-hidden="true">
+                    {{ 'next-arrow-icon.svg' | inline_asset_content }}
+                  </span>
+                </button>
+              </li>
+            {% endfor %}
+          {% elsif has_menu_source %}
+            {% for parent_item in block.settings.sidebar_menu.links %}
+              {% assign panel_id = 'sgm-panel-' | append: block.id | append: '-' | append: forloop.index %}
+              {% assign tab_id = 'sgm-tab-' | append: block.id | append: '-' | append: forloop.index %}
+              <li>
+                <button
+                  id="{{ tab_id }}"
+                  type="button"
+                  role="tab"
+                  aria-controls="{{ panel_id }}"
+                  aria-selected="{% if forloop.index == active_index %}true{% else %}false{% endif %}"
+                  class="sidebar-grid-mega__sidebar-link{% if forloop.index == active_index %} is-active{% endif %}"
+                  data-sgm-tab="{{ forloop.index }}"
+                >
+                  {% if block.settings.show_sidebar_icons
+                    and parent_item.type == 'collection_link'
+                    and parent_item.object != blank
+                    and parent_item.object.featured_image != blank
+                  %}
+                    {% render 'image-element',
+                      image: parent_item.object.featured_image,
+                      class: 'sidebar-grid-mega__sidebar-icon',
+                      widths: '24,40,60,80',
+                      sizes: '24px',
+                      custom_priority: 'low'
+                    %}
+                  {% endif %}
+                  <span class="sidebar-grid-mega__sidebar-text">{{ parent_item.title | escape }}</span>
+                  <span class="custom-mega-menu__link-arrow" aria-hidden="true">
+                    {{ 'next-arrow-icon.svg' | inline_asset_content }}
+                  </span>
+                </button>
+              </li>
+            {% endfor %}
+          {% endif %}
+        </ul>
+      </aside>
+
+      <div class="sidebar-grid-mega__panels">
+        {% if has_collection_source %}
+          {% for collection in block.settings.sidebar_collections %}
+            {% assign panel_id = 'sgm-panel-' | append: block.id | append: '-' | append: forloop.index %}
+            {% assign tab_id = 'sgm-tab-' | append: block.id | append: '-' | append: forloop.index %}
+            <div
+              id="{{ panel_id }}"
+              role="tabpanel"
+              aria-labelledby="{{ tab_id }}"
+              class="sidebar-grid-mega__panel"
+              {% if forloop.index != active_index %}
+                hidden
+              {% endif %}
+              data-sgm-panel="{{ forloop.index }}"
+            >
+              <div
+                class="sidebar-grid-mega__grid{% unless block.settings.show_item_titles %} sidebar-grid-mega__grid--no-titles{% endunless %}"
+                role="list"
+              >
+                {% assign rendered_cards = 0 %}
+                {% for product in collection.products limit: block.settings.products_limit %}
+                  {% assign rendered_cards = rendered_cards | plus: 1 %}
+                  <a
+                    href="{{ product.url }}"
+                    class="sidebar-grid-mega__item{% if block.settings.highlight_grid_item > 0 and forloop.index == block.settings.highlight_grid_item %} is-highlighted{% endif %}"
+                    role="listitem"
+                  >
+                    <div class="sidebar-grid-mega__media">
+                      {% if product.featured_image != blank %}
+                        {% render 'image-element',
+                          image: product.featured_image,
+                          class: 'sidebar-grid-mega__image',
+                          widths: '180,240,320,420,540',
+                          sizes: '(max-width: 989px) 45vw, 16vw',
+                          custom_priority: 'low'
+                        %}
+                      {% elsif block.settings.show_placeholder_images %}
+                        {{
+                          'image'
+                          | placeholder_svg_tag: 'sidebar-grid-mega__image sidebar-grid-mega__image--placeholder'
+                        }}
+                      {% endif %}
+                    </div>
+                    {% if block.settings.show_item_titles %}
+                      <span class="sidebar-grid-mega__title">{{ product.title | escape }}</span>
+                    {% endif %}
+                  </a>
+                {% endfor %}
+
+                {% if rendered_cards == 0
+                  and block.settings.show_empty_message
+                  and block.settings.empty_message != blank
+                %}
+                  <p class="sidebar-grid-mega__empty">{{ block.settings.empty_message }}</p>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        {% elsif has_menu_source %}
+          {% for parent_item in block.settings.sidebar_menu.links %}
+            {% assign panel_id = 'sgm-panel-' | append: block.id | append: '-' | append: forloop.index %}
+            {% assign tab_id = 'sgm-tab-' | append: block.id | append: '-' | append: forloop.index %}
+            <div
+              id="{{ panel_id }}"
+              role="tabpanel"
+              aria-labelledby="{{ tab_id }}"
+              class="sidebar-grid-mega__panel"
+              {% if forloop.index != active_index %}
+                hidden
+              {% endif %}
+              data-sgm-panel="{{ forloop.index }}"
+            >
+              <div
+                class="sidebar-grid-mega__grid{% unless block.settings.show_item_titles %} sidebar-grid-mega__grid--no-titles{% endunless %}"
+                role="list"
+              >
+                {% assign rendered_cards = 0 %}
+
+                {% if parent_item.links != blank %}
+                  {% for child_link in parent_item.links limit: block.settings.menu_items_limit %}
+                    {% assign card_image = blank %}
+                    {% if child_link.type == 'collection_link'
+                      and child_link.object != blank
+                      and child_link.object.featured_image != blank
+                    %}
+                      {% assign card_image = child_link.object.featured_image %}
+                    {% elsif child_link.type == 'product_link'
+                      and child_link.object != blank
+                      and child_link.object.featured_image != blank
+                    %}
+                      {% assign card_image = child_link.object.featured_image %}
+                    {% elsif child_link.type == 'article_link'
+                      and child_link.object != blank
+                      and child_link.object.image != blank
+                    %}
+                      {% assign card_image = child_link.object.image %}
+                    {% endif %}
+
+                    {% assign has_visible_content = false %}
+                    {% if card_image != blank or block.settings.show_placeholder_images %}
+                      {% assign has_visible_content = true %}
+                    {% endif %}
+                    {% if block.settings.show_item_titles and child_link.title != blank %}
+                      {% assign has_visible_content = true %}
+                    {% endif %}
+
+                    {% if has_visible_content %}
+                      {% assign rendered_cards = rendered_cards | plus: 1 %}
+                      <a
+                        href="{{ child_link.url }}"
+                        class="sidebar-grid-mega__item{% if block.settings.highlight_grid_item > 0 and forloop.index == block.settings.highlight_grid_item %} is-highlighted{% endif %}"
+                        role="listitem"
+                      >
+                        <div class="sidebar-grid-mega__media">
+                          {% if card_image != blank %}
+                            {% render 'image-element',
+                              image: card_image,
+                              class: 'sidebar-grid-mega__image',
+                              widths: '180,240,320,420,540',
+                              sizes: '(max-width: 989px) 45vw, 16vw',
+                              custom_priority: 'low'
+                            %}
+                          {% elsif block.settings.show_placeholder_images %}
+                            {{
+                              'image'
+                              | placeholder_svg_tag: 'sidebar-grid-mega__image sidebar-grid-mega__image--placeholder'
+                            }}
+                          {% endif %}
+                        </div>
+                        {% if block.settings.show_item_titles and child_link.title != blank %}
+                          <span class="sidebar-grid-mega__title">{{ child_link.title | escape }}</span>
+                        {% endif %}
+                      </a>
+                    {% endif %}
+                  {% endfor %}
+                {% endif %}
+
+                {% if rendered_cards == 0 and parent_item.type == 'collection_link' and parent_item.object != blank %}
+                  {% for product in parent_item.object.products limit: block.settings.products_limit %}
+                    {% assign rendered_cards = rendered_cards | plus: 1 %}
+                    <a
+                      href="{{ product.url }}"
+                      class="sidebar-grid-mega__item"
+                      role="listitem"
+                    >
+                      <div class="sidebar-grid-mega__media">
+                        {% if product.featured_image != blank %}
+                          {% render 'image-element',
+                            image: product.featured_image,
+                            class: 'sidebar-grid-mega__image',
+                            widths: '180,240,320,420,540',
+                            sizes: '(max-width: 989px) 45vw, 16vw',
+                            custom_priority: 'low'
+                          %}
+                        {% elsif block.settings.show_placeholder_images %}
+                          {{
+                            'image'
+                            | placeholder_svg_tag: 'sidebar-grid-mega__image sidebar-grid-mega__image--placeholder'
+                          }}
+                        {% endif %}
+                      </div>
+                      {% if block.settings.show_item_titles %}
+                        <span class="sidebar-grid-mega__title">{{ product.title | escape }}</span>
+                      {% endif %}
+                    </a>
+                  {% endfor %}
+                {% endif %}
+
+                {% if rendered_cards == 0
+                  and block.settings.show_empty_message
+                  and block.settings.empty_message != blank
+                %}
+                  <p class="sidebar-grid-mega__empty">{{ block.settings.empty_message }}</p>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endif %}

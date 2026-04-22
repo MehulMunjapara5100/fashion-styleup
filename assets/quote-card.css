@@ -1,0 +1,25 @@
+ .quote-card-section .bottom-content {
+   width: 100%;
+   background-size: cover;
+   background-repeat: no-repeat;
+   background-position: center;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+ }
+
+ .quote-card-section .bottom-content .bottom-text {
+   width: 100%;
+   padding: 32px 38px;
+   text-align: center;
+   background-color: rgb(var(--color-background));
+   border-radius: 20px;
+   font-weight: 400;
+ }
+
+ @media (max-width: 768px) {
+   .quote-card-section .bottom-content .bottom-text {
+     padding: 20px 25px;
+     font-size: 30px;
+   }
+ }

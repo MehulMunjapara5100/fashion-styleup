@@ -1,0 +1,133 @@
+.tl-testimonial-list {
+  display: block;
+  width: 100%;
+}
+.tl-mobile-view { display: block; }
+.tl-desktop-view { display: none; }
+
+@media screen and (min-width: 750px) {
+  .tl-mobile-view { display: none; }
+  .tl-desktop-view { display: block; }
+}
+
+.tl-section-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.tl-section-header .tl-title {
+  font-size: 16px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0;
+  font-weight: 600;
+}
+
+.tl-texts-container {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.tl-testimonial-text-item {
+  display: none;
+  width: 100%;
+  animation: fadeIn 0.4s ease-in-out;
+}
+.tl-testimonial-text-item.tl-active {
+  display: block;
+}
+.tl-texts-container .tl-text {
+  font-size: 20px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.tl-texts-container .tl-text p {
+  margin: 0;
+}
+.tl-logos-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+.tl-logo-item {
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+.tl-logo-item.tl-active, .tl-logo-item:hover {
+  opacity: 1;
+}
+.tl-logo-item img {
+  max-width: 140px;
+  height: auto;
+  max-height: 80px;
+  object-fit: contain;
+  display: block;
+  mix-blend-mode: multiply;
+}
+.tl-logo-item svg {
+  width: 140px;
+  height: 40px;
+  display: block;
+}
+
+/* Mobile Styles */
+.tl-mobile-view .swiper-wrapper {
+  align-items: center;
+}
+.tl-mobile-view .swiper-slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.tl-slide-content {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+.tl-slide-content .tl-text {
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 30px;
+}
+.tl-slide-content .tl-text p {
+  margin: 0;
+}
+.tl-slide-content .tl-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.tl-slide-content .tl-logo img {
+  max-width: 120px;
+  max-height: 50px;
+  object-fit: contain;
+}
+.tl-slide-content .tl-logo svg {
+  width: 120px;
+  height: 40px;
+}
+
+/* Pagination styling */
+.tl-mobile-view .tl-swiper-pagination {
+  position: static;
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

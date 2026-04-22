@@ -1,0 +1,363 @@
+{{ 'frequently-bought-together.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign bundled_products = section.settings.products
+  assign total_bundled_products = bundled_products | size
+  assign total_compare_at_price = 0
+  assign total_regular_price = 0
+  assign has_unavailable_product = false
+
+  for bundled_product in bundled_products
+    assign first_available_variant = bundled_product.selected_or_first_available_variant
+    assign compare_at_price = first_available_variant.compare_at_price | default: first_available_variant.price
+
+    assign total_compare_at_price = total_compare_at_price | plus: compare_at_price
+    assign total_regular_price = total_regular_price | plus: first_available_variant.price
+
+    unless first_available_variant.available
+      assign has_unavailable_product = true
+    endunless
+  endfor
+-%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+   @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+   }
+{%- endstyle -%}
+
+<div class="bought-together-section color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+  <div class="page-width">
+    <frequently-bought-together class="bought-together" data-has-unavailable-products="{{ has_unavailable_product }}">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="bought-together__heading {{ section.settings.heading_size }}">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+
+      {%- if total_bundled_products > 0 -%}
+        <div class="bought-together__layout color-{{ section.settings.bundle_color_scheme }}">
+          <div class="bought-together__items">
+            {%- for bundled_product in bundled_products -%}
+              {%- liquid
+                assign current_variant = bundled_product.selected_or_first_available_variant
+                assign current_compare_price = current_variant.compare_at_price | default: current_variant.price
+                assign discount_percentage = 0
+
+                if current_compare_price > current_variant.price
+                  assign discount_amount = current_compare_price | minus: current_variant.price
+                  assign discount_percentage = discount_amount | times: 100.0 | divided_by: current_compare_price | round
+                endif
+              -%}
+
+              <div class="bought-together__item-card" data-bundle-item>
+                <a class="bought-together__image-link" href="{{ bundled_product.url }}">
+                  {%- if bundled_product.featured_image -%}
+                    {%- render 'image-element',
+                      image: bundled_product.featured_image,
+                      widths: '246, 492',
+                      sizes: '(max-width: 989px) 68vw, 17vw',
+                      class: 'bought-together__image'
+                    -%}
+                  {%- endif -%}
+                  {%- if bundled_product.metafields.custom.badge != blank -%}
+                    <span class="bought-together__image-badge">{{ bundled_product.metafields.custom.badge }}</span>
+                  {%- endif -%}
+                </a>
+
+                <div class="bought-together__item-info">
+                  <div
+                    class="jdgm-widget jdgm-preview-badge"
+                    data-id="{{ bundled_product.id }}"
+                    data-auto-install="false"
+                  >
+                    {{ bundled_product.metafields.judgeme.badge }}
+                  </div>
+                  <a class="bought-together__item-title" href="{{ bundled_product.url }}">
+                    {{- bundled_product.title -}}
+                  </a>
+
+                  <input
+                    type="hidden"
+                    data-bundle-item-metadata
+                    data-variant-id="{{ current_variant.id }}"
+                    data-is-available="{{ current_variant.available }}"
+                  >
+
+                  <p class="bought-together__price-row">
+                    <s class="bought-together__compare-price">
+                      {{ current_compare_price | money }}
+                    </s>
+                    <span class="bought-together__regular-price">
+                      {{ current_variant.price | money }}
+                    </span>
+                    {%- if discount_percentage > 0 -%}
+                      <span class="bought-together__discount-pill"> SAVE {{ discount_percentage }}% </span>
+                    {%- endif -%}
+                  </p>
+                </div>
+              </div>
+
+              {%- unless forloop.last -%}
+                <span class="bought-together__plus-icon" aria-hidden="true">
+                  {{- 'accordion-plus.svg' | inline_asset_content -}}
+                </span>
+              {%- endunless -%}
+            {%- endfor -%}
+          </div>
+
+          <aside class="bought-together__summary color-{{ section.settings.bundle_right_color_scheme }}">
+            {% if section.settings.bundle_count_text != blank %}
+              <p class="bought-together__summary-count">{{ section.settings.bundle_count_text }}</p>
+            {% endif %}
+            <p class="bought-together__summary-compare-price">
+              <s>{{ total_compare_at_price | money }}</s>
+            </p>
+            <p class="bought-together__summary-total-price">{{ total_regular_price | money }}</p>
+            {% if section.settings.bundle_save_text != blank %}
+              <p class="bought-together__summary-savings">{{ section.settings.bundle_save_text }}</p>
+            {% endif %}
+
+            <button
+              type="button"
+              class="bought-together__summary-button button"
+              data-bundle-add-button
+              {% if has_unavailable_product %}
+                disabled
+              {% endif %}
+            >
+              {{ section.settings.add_bundle_label }}
+            </button>
+
+            {%- if section.settings.note != blank -%}
+              <p class="bought-together__summary-note">{{ section.settings.note }}</p>
+            {%- endif -%}
+          </aside>
+        </div>
+      {%- endif -%}
+    </frequently-bought-together>
+  </div>
+</div>
+
+<script>
+  if (!customElements.get('frequently-bought-together')) {
+    customElements.define(
+      'frequently-bought-together',
+      class FrequentlyBoughtTogether extends HTMLElement {
+        constructor() {
+          super();
+          this.bundleItemCards = Array.from(this.querySelectorAll('[data-bundle-item]'));
+          this.addToCartButton = this.querySelector('[data-bundle-add-button]');
+          this.containsUnavailableProducts = this.dataset.hasUnavailableProducts === 'true';
+          this.handlePageShow = this.handlePageShow.bind(this);
+        }
+
+        connectedCallback() {
+          if (!this.bundleItemCards.length || !this.addToCartButton) return;
+
+          this.addToCartButton.disabled = this.containsUnavailableProducts;
+          this.addToCartButton.addEventListener('click', () => this.addBundleItemsToCart());
+          window.addEventListener('pageshow', this.handlePageShow);
+        }
+
+        disconnectedCallback() {
+          window.removeEventListener('pageshow', this.handlePageShow);
+        }
+
+        handlePageShow() {
+          if (!this.addToCartButton) return;
+          this.addToCartButton.disabled = this.containsUnavailableProducts;
+          this.addToCartButton.textContent = '{{ section.settings.add_bundle_label }}';
+        }
+
+        getAvailableBundleItems() {
+          return this.bundleItemCards
+            .map((itemCard) => {
+              const itemMetadata = itemCard.querySelector('[data-bundle-item-metadata]');
+              if (!itemMetadata) return null;
+
+              const variantId = Number(itemMetadata.dataset.variantId);
+              const isAvailable = itemMetadata.dataset.isAvailable === 'true';
+
+              if (!variantId || !isAvailable) return null;
+
+              return { id: variantId, quantity: 1 };
+            })
+            .filter(Boolean);
+        }
+
+        async addBundleItemsToCart() {
+          const itemsToAdd = this.getAvailableBundleItems();
+
+          if (!itemsToAdd.length) return;
+
+          const originalButtonText = this.addToCartButton.textContent;
+          this.addToCartButton.disabled = true;
+          this.addToCartButton.textContent = 'ADDING...';
+
+          try {
+            if (!window.ThemeCart || typeof window.ThemeCart.addItems !== 'function') {
+              throw new Error('ThemeCart.addItems is unavailable.');
+            }
+
+            const { drawerResult } = await window.ThemeCart.addItems(itemsToAdd, { refreshDrawer: true });
+            if (!drawerResult.rendered) {
+              window.location.href = window.routes.cart_url || '/cart';
+            }
+          } catch (error) {
+            console.error('Failed to add bundle to cart:', error);
+          } finally {
+            this.addToCartButton.disabled = this.containsUnavailableProducts;
+            this.addToCartButton.textContent = originalButtonText;
+          }
+        }
+      }
+    );
+  }
+</script>
+
+{% schema %}
+{
+  "name": "FTB",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Frequently Bought Together"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Title size",
+      "options": [
+        {
+          "value": "h4",
+          "label": "Medium"
+        },
+        {
+          "value": "h3",
+          "label": "Regular"
+        },
+        {
+          "value": "h2",
+          "label": "Large"
+        },
+        {
+          "value": "h1",
+          "label": "Extra large"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "text",
+      "id": "add_bundle_label",
+      "label": "Add bundle button label",
+      "default": "ADD BUNDLE TO CART"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Footer note",
+      "default": "* Items can be individually returned."
+    },
+    {
+      "type": "text",
+      "id": "bundle_count_text",
+      "label": "Bundle count text",
+      "default": "1 ITEM + 2 ADD-ONS"
+    },
+    {
+      "type": "text",
+      "id": "bundle_save_text",
+      "label": "Bundle save text",
+      "default": "Save 15% on this bundle"
+    },
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "Products",
+      "limit": 3
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color_scheme",
+      "id": "bundle_color_scheme",
+      "label": "Bundle Card Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color_scheme",
+      "id": "bundle_right_color_scheme",
+      "label": "Bundle Right Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "For Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "Frequently Bought Together"
+    }
+  ]
+}
+{% endschema %}

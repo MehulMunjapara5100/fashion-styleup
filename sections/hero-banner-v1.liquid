@@ -1,0 +1,179 @@
+{{ 'hero-banner-v1-section.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  .hero-banner-v1-{{ section.id }} .banner-content-main {
+    padding-top: {{ section.settings.padding_top_mobile}}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile}}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .hero-banner-v1-{{ section.id }} .banner-content-main {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+<div class="hero-banner-v1-section hero-banner-v1-{{ section.id }} color-{{ section.settings.section_color_scheme }} {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+  <div class="hero-wrapper">
+    <div class="hero-banner-img">
+      {% if section.settings.image != blank %}
+        {% assign mobile_image = section.settings.mobile_image | default: section.settings.image %}
+        {% render 'image-element',
+          image: section.settings.image,
+          class: 'desktop-banner-image mobile-hide',
+          widths: '1,720,920,1120,1320,1520,1720,1920,2120,2320',
+          sizes: '(max-width: 989px) 0vw, 100vw'
+        %}
+        {% render 'image-element',
+          image: mobile_image,
+          class: 'mobile-banner-image desktop-hide',
+          widths: '1,360,540,720,990',
+          sizes: '(max-width: 989px) 100vw, 0vw'
+        %}
+      {% else %}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-image' }}
+      {% endif %}
+    </div>
+    <div class="banner-content-main">
+      <div class="page-width">
+        <div class="hero-banner-content{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}  horizontal-align-{{ section.settings.horizontal_content_alignment }}">
+          {% if section.settings.title != blank %}
+            <h2 class="collection-title {{ section.settings.heading_size }}">{{ section.settings.title }}</h2>
+          {% else %}
+            <h2 class="collection-title {{ section.settings.heading_size }}">{{ collection.title }}</h2>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Hero Banner v1",
+  "tag": "section",
+  "class": "hero-banner-v1",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "section_color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile Image"
+    },
+    {
+      "type": "richtext",
+      "id": "title",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading Size",
+      "options": [
+        {
+          "value": "h4",
+          "label": "Medium"
+        },
+        {
+          "value": "h3",
+          "label": "Regular"
+        },
+        {
+          "value": "h2",
+          "label": "Large"
+        },
+        {
+          "value": "h1",
+          "label": "Extra Large"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "header",
+      "content": "Horizontal Content Alignment"
+    },
+    {
+      "type": "select",
+      "id": "horizontal_content_alignment",
+      "label": "Horizontal Content Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "For Desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "For Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "label": "Padding Top",
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "label": "Padding Bottom",
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner v1"
+    }
+  ]
+}
+{% endschema %}

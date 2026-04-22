@@ -1,0 +1,94 @@
+.split-editorial-section .split-editorial-heading {
+  margin-bottom: 20px;
+}
+
+.split-editorial-section .split-editorial-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.split-editorial-section .split-editorial-description p {
+  margin: 0 0 16px;
+}
+
+.split-editorial-section .split-editorial-description p:last-child {
+  margin-bottom: 0;
+}
+
+.split-editorial-section .button {
+  margin-top: 30px;
+}
+
+.split-editorial-section .split-editorial-right {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+
+
+.split-editorial-section .split-editorial-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 9.97%;
+}
+
+.split-editorial-section .split-editorial-grid .split-editorial-left {
+  flex: 0 0 49.25%;
+}
+
+.split-editorial-section .split-editorial-grid .split-editorial-right {
+  flex: 0 0 40.77%;
+}
+
+.split-editorial-section .split-editorial-grid .split-editorial-right .split-editorial-top-image {
+  max-width: 464px;
+  display: flex;
+}
+
+.split-editorial-section .split-editorial-grid .split-editorial-left .split-editorial-left-image-wrapper img,
+.split-editorial-section .split-editorial-grid .split-editorial-right .split-editorial-top-image img {
+  width: 100%;
+}
+
+.split-editorial-section .split-editorial-grid .split-editorial-left .split-editorial-left-image-wrapper {
+  display: flex;
+}
+
+@media screen and (max-width: 749px) {
+  .split-editorial-section .split-editorial-grid {
+    flex-direction: column;
+  }
+
+  .split-editorial-section .split-editorial-grid .split-editorial-left,
+  .split-editorial-section .split-editorial-grid .split-editorial-right {
+    max-width: 100%;
+  }
+
+  .split-editorial-section .split-editorial-right {
+    flex-direction: column-reverse;
+    gap: 30px;
+  }
+
+  .split-editorial-section .button {
+    margin-top: 20px;
+  }
+
+  .split-editorial-section .split-editorial-grid {
+    gap: 30px;
+  }
+
+  .split-editorial-section .button {
+    max-width: 185px;
+  }
+
+  .split-editorial-section .split-editorial-grid .split-editorial-left {
+    flex: 100%;
+  }
+
+  .split-editorial-section .split-editorial-grid .split-editorial-right {
+    flex: 100%;
+  }
+}

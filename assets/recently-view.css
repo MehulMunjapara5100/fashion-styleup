@@ -1,0 +1,35 @@
+.recently-viewed-main{
+  display: none;
+}
+.recently-viewed-main:has(li.grid__item){
+  display: block;
+}
+.recently-view {
+  display: block;
+}
+
+.recently-view .recently-view__heading {
+  margin-bottom: 30px;
+}
+
+.recently-view .recently-view__container .product-grid {
+  gap: 20px;
+  display: grid;
+}
+
+.recently-view .recently-view__container .product-grid .grid__item {
+  width: 100%;
+  max-width: 100%;
+}
+
+@media(max-width: 989px) {
+  .recently-view .recently-view__container .product-grid {
+    gap: 20px 16px;
+  }
+}
+
+@media(max-width: 749px) {
+  .recently-view .recently-view__heading {
+    margin-bottom: 20px;
+  }
+}

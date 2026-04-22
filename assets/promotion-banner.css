@@ -1,0 +1,299 @@
+.promotion-banner .promotion-banner__wrap {
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  gap: 24px;
+}
+
+.promotion-banner .promotion-banner__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr);
+  gap: 22px;
+}
+
+.promotion-banner .promotion-banner__hero,
+.promotion-banner .promotion-banner__offer,
+.promotion-banner .promotion-banner__category {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 24px 60px rgba(86, 61, 31, 0.08);
+}
+
+.promotion-banner .promotion-banner__hero {
+  min-height: 438px;
+  padding: clamp(30px, 4vw, 48px);  
+  isolation: isolate;
+  position: relative;
+}
+
+.promotion-banner .promotion-banner__hero-copy {
+  position: relative;
+  z-index: 2;
+  width: min(300px, 100%);
+  display: grid;
+  gap: 24px;
+  padding-top: clamp(18px, 3vw, 42px);
+}
+
+.promotion-banner .promotion-banner__hero-title {
+  margin: 0;
+  color: rgb(var(--color-heading));
+  font-size: 40px;
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: normal;
+}
+
+.promotion-banner .promotion-banner__hero-text {
+  margin: 0;
+  max-width: 240px;
+  color: rgb(var(--color-heading), 0.9);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.promotion-banner .promotion-banner__button{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 200px;
+    min-height: 52px;
+}
+.promotion-banner .promotion-banner__button svg {
+    height: 14px;
+}
+.promotion-banner .promotion-banner__hero-media {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.promotion-banner .promotion-banner__hero-media:after{
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.1);
+}
+.promotion-banner .promotion-banner__offer {
+  min-height: 438px;
+  padding: clamp(28px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;  
+}
+
+.promotion-banner .promotion-banner__offer-title {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: normal;
+  color: rgb(var(--color-foreground));
+}
+
+.promotion-banner .promotion-banner__offer-subtitle {
+  margin: 10px 0 0;
+  color: rgb(var(--color-foreground));
+  font-size: 16px;
+}
+
+.promotion-banner .promotion-banner__offer-media {
+  width: min(210px, 56%);
+  aspect-ratio: 1;
+  margin: 28px auto 22px;      
+  filter: drop-shadow(0 12px 16px rgba(93, 103, 112, 0.18));
+}
+
+.promotion-banner .promotion-banner__offer .promotion-banner__button {
+  margin-top: 22px;
+}
+
+.promotion-banner .promotion-banner__categories {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.promotion-banner .promotion-banner__category {
+  min-height: 188px;
+  padding: 30px 24px 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;  
+  position: relative;
+}
+
+.promotion-banner .promotion-banner__category-copy {
+  align-self: center;
+  display: grid;
+  gap: 12px;
+  max-width: 240px;
+}
+
+.promotion-banner .promotion-banner__category-title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: normal;
+  color: rgb(var(--color-foreground));
+}
+
+.promotion-banner .promotion-banner__category-text {
+  margin: 0;
+  color: rgb(var(--color-foreground));
+  font-size: 16px;
+  line-height: 1.5;
+}
+.promotion-banner .promotion-banner__category-link {
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: all 0.3s linear;
+}
+.promotion-banner .promotion-banner__category-link::after{
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.promotion-banner .promotion-banner__category-link:hover svg{
+    margin-left: -5px;
+}
+.promotion-banner .promotion-banner__category-link svg {
+    height: 12px;
+    transition: all 0.3s linear;
+}
+.promotion-banner .promotion-banner__category-media {
+  align-self: center;
+  width: clamp(118px, 11vw, 162px);
+  aspect-ratio: 1;
+  background-repeat: no-repeat;      
+}
+
+/**/
+.promotion-banner__category-media img,
+.promotion-banner__category-media svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  display: block;
+}
+
+.promotion-banner__hero-media img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.promotion-banner__offer-media img,
+.promotion-banner__offer-media svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  display: block;
+}
+
+@media (max-width: 1080px) {
+  .promotion-banner .promotion-banner__top {
+    grid-template-columns: 1fr;
+  }
+
+  .promotion-banner .promotion-banner__offer {
+    min-height: 360px;
+  }
+
+  .promotion-banner .promotion-banner__categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .promotion-banner .promotion-banner__category:last-child {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 720px) {
+  .promotion-banner .promotion-banner__hero-title, .promotion-banner .promotion-banner__offer-title {
+    font-size: 30px;
+  }      
+  .promotion-banner .promotion-banner__wrap,
+  .promotion-banner .promotion-banner__top {
+    gap: 18px;
+  }
+
+  .promotion-banner .promotion-banner__hero {
+    min-height: 500px;
+    padding: 28px 24px;
+  }
+
+  .promotion-banner .promotion-banner__hero-copy {
+    width: min(100%, 250px);
+    gap: 18px;
+  }     
+
+  .promotion-banner .promotion-banner__hero-text {
+    font-size: 14px;
+  }
+
+  .promotion-banner .promotion-banner__hero-media {
+    inset: 0 0 0 auto;
+    width: 100%;
+  }
+  .promotion-banner .promotion-banner__category-title {
+    font-size: 20px;
+  }
+  .promotion-banner .promotion-banner__offer {
+    min-height: auto;
+    padding: 28px 22px;
+  }
+
+  .promotion-banner .promotion-banner__offer-media {
+    width: min(190px, 62%);
+    margin-top: 24px;
+  }
+
+  .promotion-banner .promotion-banner__categories {
+    grid-template-columns: 1fr;
+  }
+
+  .promotion-banner .promotion-banner__category,
+  .promotion-banner .promotion-banner__category:last-child {
+    grid-column: auto;
+  }
+
+  .promotion-banner .promotion-banner__category {
+    flex-direction: column-reverse;
+    display: flex;
+    gap: 16px;
+    padding: 0px;
+  }
+
+  .promotion-banner .promotion-banner__category-copy {
+    max-width: none;
+  }
+
+  .promotion-banner .promotion-banner__category-copy {
+    padding: 10px 16px 20px;
+  }
+
+  .promotion-banner .promotion-banner__category-media {
+    width: 100%;
+    align-self: flex-start;
+  }
+
+  
+}
+

@@ -1,0 +1,361 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "judge_me_reviews_preview_badge_fgqbHA": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "disabled": true,
+          "settings": {}
+        },
+        "reviews_badge_JVHzNb": {
+          "type": "reviews_badge",
+          "settings": {}
+        },
+        "rating_Nj3Qw6": {
+          "type": "rating",
+          "disabled": true,
+          "settings": {}
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h2"
+          }
+        },
+        "price": {
+          "type": "price",
+          "settings": {
+            "free_ship_text": "FREE SHIPPING"
+          }
+        },
+        "product_information_J7L4MM": {
+          "type": "product_information",
+          "settings": {
+            "product_information": "{{ product.metafields.custom.product_information | metafield_tag }}"
+          }
+        },
+        "ai_fit_finder_size_recommender_ai_size_block_x8rY3i": {
+          "type": "shopify://apps/ai-fit-finder-size-recommender/blocks/ai_size_block/46de3d3b-8cf3-4cd3-9b9f-4c219a0c9fa0",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle",
+            "text": "Size chart",
+            "page": "size-guide"
+          }
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": false
+          }
+        },
+        "wishlist_plus_wishlist_pdp_button_tePkmh": {
+          "type": "shopify://apps/wishlist-plus/blocks/wishlist-pdp-button/80c3b1fc-3a8f-407e-8367-ffdeebb8b612",
+          "settings": {
+            "swym_atw_button_icon": "heart",
+            "swym_atw_icon_thickness": 1.7,
+            "swym_atw_display_btn_text": false,
+            "swym_button_position": "add_to_cart_button_right",
+            "swym_atw_button_vertical_offset": 0,
+            "swym_atw_full_width": true,
+            "swym_atw_button_alignment": "center",
+            "swym_add_to_wishlist_color": "#000000",
+            "swym_added_to_wishlist_color": "#222222",
+            "swym_button_text_color": "#ffffff",
+            "swym_atw_border_color": "#000000",
+            "swym_atw_border_thickness": 0,
+            "swym_atw_button_border_radius": 0,
+            "swym_enable_hover_customization": false,
+            "swym_hover_add_to_wishlist_color": "#000000",
+            "swym_hover_added_to_wishlist_color": "#222222",
+            "swym_hover_button_text_color": "#ffffff",
+            "swym_hover_atw_border_color": "#000000",
+            "swym_hover_atw_border_thickness": 0,
+            "swym_hover_atw_button_border_radius": 0,
+            "swym_custom_css": ""
+          }
+        },
+        "free_shipping_information_t8BKcU": {
+          "type": "free_shipping_information",
+          "settings": {
+            "shipping_information_text": "FREE EXPRESS SHIPPING ON THIS ORDER",
+            "enable_estimate_delivery": true,
+            "delivery_text": "Estimate delivery:",
+            "delivery_days": 4
+          }
+        },
+        "icon_with_text_cjGhRc": {
+          "type": "icon-with-text",
+          "settings": {
+            "layout": "horizontal",
+            "icon_1": "heart",
+            "heading_1": "Premium Comfort",
+            "icon_2": "return",
+            "heading_2": "30 Day Returns",
+            "icon_3": "truck",
+            "heading_3": "Fast Delivery"
+          }
+        },
+        "collapsible_tab_mpF8pp": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Benefits",
+            "icon": "none",
+            "content": "<p>Designed with quality fabrics and thoughtful construction, this piece is made for comfort, durability, and everyday style. It is built to keep its shape, feel soft against the skin, and stay in regular rotation season after season.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_tab_YJ7Fch": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Styling Tips",
+            "icon": "none",
+            "content": "<p>Style it with relaxed denim for an effortless everyday look, or dress it up with tailored layers and elevated accessories for evenings out. It is versatile enough to wear solo as a statement piece or pair with other wardrobe staples for a complete outfit.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_tab_WTkzGt": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Materials & Care",
+            "icon": "none",
+            "content": "<p>This garment is made from carefully selected materials chosen for comfort, structure, and long-lasting wear. To keep it looking its best, wash according to the care label, use mild detergent, and avoid excessive heat when drying or ironing. Proper care will help preserve color, softness, and fit over time.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_tab_G4yixa": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Garment Details",
+            "icon": "none",
+            "content": "<p>From the silhouette to the finishing touches, every detail is designed to balance style and wearability. Expect a flattering fit, clean construction, and an easy-to-style piece that works across seasons.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_tab_MFUVqn": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Shipping & Returns",
+            "icon": "none",
+            "content": "<p>Shipping & Returns<br/><br/>We offer fast and reliable shipping to most locations. Delivery estimates are shown at checkout, and tracking details are sent once your order ships.<br/><br/>If you are not completely satisfied with your purchase, returns are accepted within 30 days of delivery. Items should be unworn, unwashed, and returned with original tags where applicable. Once your return is received, refunds are processed within 5-10 business days.<br/><br/>For questions about your order or help with a return, please contact our customer service team.</p>",
+            "page": ""
+          }
+        },
+        "wishlist_plus_wishlist_pdp_button_4w4FH3": {
+          "type": "shopify://apps/wishlist-plus/blocks/wishlist-pdp-button/80c3b1fc-3a8f-407e-8367-ffdeebb8b612",
+          "settings": {
+            "swym_atw_button_icon": "heart",
+            "swym_atw_icon_thickness": 1.7,
+            "swym_atw_display_btn_text": true,
+            "swym_button_position": "default",
+            "swym_atw_button_vertical_offset": 0,
+            "swym_atw_full_width": true,
+            "swym_atw_button_alignment": "center",
+            "swym_add_to_wishlist_color": "#000000",
+            "swym_added_to_wishlist_color": "#222222",
+            "swym_button_text_color": "#fff",
+            "swym_atw_border_color": "#000",
+            "swym_atw_border_thickness": 0,
+            "swym_atw_button_border_radius": 0,
+            "swym_enable_hover_customization": false,
+            "swym_hover_add_to_wishlist_color": "#000000",
+            "swym_hover_added_to_wishlist_color": "#222222",
+            "swym_hover_button_text_color": "#fff",
+            "swym_hover_atw_border_color": "#000",
+            "swym_hover_atw_border_thickness": 0,
+            "swym_hover_atw_button_border_radius": 0,
+            "swym_custom_css": ""
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_preview_badge_fgqbHA",
+        "reviews_badge_JVHzNb",
+        "rating_Nj3Qw6",
+        "title",
+        "price",
+        "product_information_J7L4MM",
+        "ai_fit_finder_size_recommender_ai_size_block_x8rY3i",
+        "variant_picker",
+        "buy_buttons",
+        "wishlist_plus_wishlist_pdp_button_tePkmh",
+        "free_shipping_information_t8BKcU",
+        "icon_with_text_cjGhRc",
+        "collapsible_tab_mpF8pp",
+        "collapsible_tab_YJ7Fch",
+        "collapsible_tab_WTkzGt",
+        "collapsible_tab_G4yixa",
+        "collapsible_tab_MFUVqn",
+        "wishlist_plus_wishlist_pdp_button_4w4FH3"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "enable_sticky_bar": true,
+        "color_scheme": "scheme-1",
+        "constrain_to_viewport": false,
+        "gallery_layout": "thumbnail_slider",
+        "thumbnail_position": "bottom",
+        "mobile_thumbnails": "show",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "enable_video_looping": false,
+        "padding_top": 40,
+        "padding_bottom": 60
+      }
+    },
+    "frequently_bought_together_zBmxTK": {
+      "type": "frequently-bought-together",
+      "name": "Frequently Bought Together",
+      "settings": {
+        "heading": "Frequently Bought Together",
+        "heading_size": "h2",
+        "add_bundle_label": "Add Bundle To Cart",
+        "note": "* Items can be individually returned.",
+        "bundle_count_text": "1 ITEM + 2 ADD-ONS",
+        "bundle_save_text": "Save 15% on this bundle",
+        "products": [
+          "oversized-street-shirt",
+          "modern-fit-casual-blazer",
+          "lightweight-zip-up-jacket"
+        ],
+        "color_scheme": "scheme-1",
+        "bundle_color_scheme": "scheme-1",
+        "bundle_right_color_scheme": "scheme-18037fca-91e7-4373-9754-b0d9b79c027a",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "product_info_accordion_LyVBJf": {
+      "type": "product-info-accordion",
+      "blocks": {
+        "panel_xdrELf": {
+          "type": "panel",
+          "settings": {
+            "heading": "Description",
+            "use_product_description": true,
+            "content": "<p>Designed for modern dressing, this piece combines flattering structure, premium fabric, and all-day comfort. It is easy to style, easy to wear, and made to bring polish to both everyday looks and more elevated outfits.</p>",
+            "page": ""
+          }
+        },
+        "panel_Vi4F9m": {
+          "type": "panel",
+          "settings": {
+            "heading": "Additional Info",
+            "use_product_description": false,
+            "content": "<p>Check the product details for fabric composition, fit notes, and care guidance. If you are between sizes or want styling help, our team is happy to assist before you place your order.</p>",
+            "page": ""
+          }
+        },
+        "panel_dapgEd": {
+          "type": "panel",
+          "settings": {
+            "heading": "Shipping & Returns",
+            "use_product_description": false,
+            "content": "<p>We offer fast and reliable shipping to most locations. Delivery estimates are shown at checkout, and tracking details are sent once your order ships.<br/><br/>If you are not completely satisfied with your purchase, returns are accepted within 30 days of delivery. Items should be unworn, unwashed, and returned with original tags where applicable. Once your return is received, refunds are processed within 5-10 business days.<br/><br/>For questions about your order or help with a return, please contact our customer service team.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "panel_xdrELf",
+        "panel_Vi4F9m",
+        "panel_dapgEd"
+      ],
+      "name": "Product info accordion",
+      "settings": {
+        "background_color": "#fafafa",
+        "color_scheme": "scheme-1",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "Recommended For You",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": true,
+        "show_product_description": true,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "recently_view_icMXeN": {
+      "type": "recently-view",
+      "name": "Recently View",
+      "settings": {
+        "heading": "Recently Viewed",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "",
+        "image_ratio": "square",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": true,
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "padding_top_mobile": 24,
+        "padding_bottom_mobile": 24
+      }
+    },
+    "17744227796afff1e4": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_6xaXBC": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_6xaXBC"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "frequently_bought_together_zBmxTK",
+    "product_info_accordion_LyVBJf",
+    "related-products",
+    "recently_view_icMXeN",
+    "17744227796afff1e4"
+  ]
+}

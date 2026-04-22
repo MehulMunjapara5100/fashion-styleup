@@ -1,0 +1,935 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_banner_dCybPG": {
+      "type": "hero-banner",
+      "blocks": {
+        "rating_VaHaCC": {
+          "type": "rating",
+          "settings": {
+            "rating_image": "shopify://shop_images/Stars.svg",
+            "rating_text": "Trusted by 2M+ Happy Customers"
+          }
+        },
+        "title_zFUbmY": {
+          "type": "title",
+          "settings": {
+            "title": "<p>Timeless Fashion,<br/>Designed for<br/>Every Occasion</p>",
+            "header_size": "h1"
+          }
+        },
+        "description_TFeMcz": {
+          "type": "description",
+          "settings": {
+            "description": "<p>Discover premium clothing crafted with high-quality fabrics. Each piece blends comfort, elegance, and confidence to elevate your everyday style.</p>"
+          }
+        },
+        "text_6Gj3BG": {
+          "type": "text",
+          "settings": {
+            "text": "<ul><li>Premium Fabric</li><li>Modern Tailoring</li><li>Comfortable Fit<br/></li></ul>"
+          }
+        },
+        "button_PRQtXB": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shop collection",
+            "button_url": "shopify://collections",
+            "button_style": "button--primary"
+          }
+        }
+      },
+      "block_order": [
+        "rating_VaHaCC",
+        "title_zFUbmY",
+        "description_TFeMcz",
+        "text_6Gj3BG",
+        "button_PRQtXB"
+      ],
+      "name": "Hero Banner",
+      "settings": {
+        "section_color_scheme": "scheme-1",
+        "highlight_text_color": "rgba(0,0,0,0)",
+        "image": "shopify://shop_images/how-to-build-a-stylish-wardrobe-without-overthinking-it-2400x2400.webp",
+        "image_position": "left",
+        "image_position_mobile": "first",
+        "vertical_content_alignment": "middle",
+        "horizontal_content_alignment": "left",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "marquee_v2_VjDtWa": {
+      "type": "marquee-v2",
+      "blocks": {
+        "image_iV3qyb": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/logo-3.png"
+          }
+        },
+        "image_rfEei7": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/logo-6.png"
+          }
+        },
+        "image_qKtWAH": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/logo-4.png"
+          }
+        },
+        "image_3eUbWN": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/logo-1.png"
+          }
+        },
+        "image_zVpKqc": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/logo-2.png"
+          }
+        },
+        "image_jVkaQR": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/logo-5.png"
+          }
+        }
+      },
+      "block_order": [
+        "image_iV3qyb",
+        "image_rfEei7",
+        "image_qKtWAH",
+        "image_3eUbWN",
+        "image_zVpKqc",
+        "image_jVkaQR"
+      ],
+      "name": "Marquee V2",
+      "settings": {
+        "section_color_scheme": "scheme-ffc7cab9-b4af-4d0b-9b15-d41b9ee3c528",
+        "marquee_speed": 50,
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 20
+      }
+    },
+    "promotion_banner_jp84UF": {
+      "type": "promotion-banner",
+      "blocks": {
+        "banner_top_NdT9zr": {
+          "type": "banner_top",
+          "settings": {
+            "hero_title": "Our orange Collection",
+            "hero_text": "Montes orci platea inceptos conubia mauris lacus facilisi tincidunt cras rutrum",
+            "hero_button_label": "Buy Now",
+            "hero_button_link": "shopify://collections/all",
+            "hero_image": "shopify://shop_images/babyshop2-home-pic1_1.jpg",
+            "hero_bg_color": "#dc8b4d",
+            "offer_title": "Special offer",
+            "offer_subtitle": "Baby slippers",
+            "offer_button_label": "Buy now",
+            "offer_button_link": "shopify://collections/all",
+            "offer_image": "shopify://shop_images/3_2b2d4183-4475-4c25-8946-d84a729bb611.png",
+            "offer_bg_color": "#ffffff"
+          }
+        },
+        "category_TLcPgK": {
+          "type": "category",
+          "settings": {
+            "title": "Jackets & Coats",
+            "text": "Suspendisse consequat sed velit amet commodo",
+            "button_label": "Buy now",
+            "button_link": "shopify://collections/all",
+            "image": "shopify://shop_images/3_56c1d3bf-f1cf-4759-81e6-bd9f04dad5e8.png",
+            "bg_color": "#ffffff"
+          }
+        },
+        "category_VmKKXx": {
+          "type": "category",
+          "settings": {
+            "title": "Caps & Accessories",
+            "text": "Suspendisse consequat sed velit amet commodo",
+            "button_label": "Buy now",
+            "button_link": "shopify://collections/all",
+            "image": "shopify://shop_images/how-to-style-basics-like-a-fashion-pro-2400x2400.png",
+            "bg_color": "#ffffff"
+          }
+        },
+        "category_PRhkkQ": {
+          "type": "category",
+          "settings": {
+            "title": "Shoes & Socks",
+            "text": "Suspendisse consequat sed velit amet commodo",
+            "button_label": "Buy now",
+            "button_link": "shopify://collections/all",
+            "image": "shopify://shop_images/Product_4.png",
+            "bg_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "banner_top_NdT9zr",
+        "category_TLcPgK",
+        "category_VmKKXx",
+        "category_PRhkkQ"
+      ],
+      "name": "Promotion Banner",
+      "settings": {
+        "color_scheme": "scheme-77dbc274-107b-4cdc-9bdd-de5ad36388a5",
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 20
+      }
+    },
+    "category_list_DcjDnY": {
+      "type": "category-list",
+      "blocks": {
+        "category_VXpRnh": {
+          "type": "category",
+          "settings": {
+            "collection": "tees",
+            "custom_title": "Tees"
+          }
+        },
+        "category_R6QAXh": {
+          "type": "category",
+          "settings": {
+            "collection": "shorts",
+            "custom_title": "Shorts"
+          }
+        },
+        "category_8x4C8K": {
+          "type": "category",
+          "settings": {
+            "collection": "dresses",
+            "custom_title": "Dresses"
+          }
+        },
+        "category_nnCa3L": {
+          "type": "category",
+          "settings": {
+            "collection": "shirts",
+            "custom_title": "Shirts"
+          }
+        },
+        "category_Gh7FKC": {
+          "type": "category",
+          "settings": {
+            "collection": "bottoms",
+            "custom_title": "Bottoms"
+          }
+        },
+        "category_gLCiLf": {
+          "type": "category",
+          "settings": {
+            "collection": "sets",
+            "custom_title": "Sets"
+          }
+        }
+      },
+      "block_order": [
+        "category_VXpRnh",
+        "category_R6QAXh",
+        "category_8x4C8K",
+        "category_nnCa3L",
+        "category_Gh7FKC",
+        "category_gLCiLf"
+      ],
+      "name": "Shop by Category",
+      "settings": {
+        "color_scheme": "scheme-90e3e71e-55e2-4235-a1d1-4985f7f58564",
+        "title": "Shop by Category",
+        "header_size": "h2",
+        "card_overlay": "#000000",
+        "card_overlay_opacity": 35,
+        "card_overlay_text": "#ffffff",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "testimonial_list_KLBr8h": {
+      "type": "testimonial-list",
+      "blocks": {
+        "testimonial_QTXVJ9": {
+          "type": "testimonial",
+          "settings": {
+            "logo": "shopify://shop_images/p02.png",
+            "text": "<p>“Think big and start small. Ignore the naysayers and don’t ever settle at any level.”</p>"
+          }
+        },
+        "testimonial_4FxLW4": {
+          "type": "testimonial",
+          "settings": {
+            "logo": "shopify://shop_images/c02.png",
+            "text": "<p>“Fashion is what you're offered four times a year by designers. And style is what you choose.”</p>"
+          }
+        },
+        "testimonial_RWb4cN": {
+          "type": "testimonial",
+          "settings": {
+            "logo": "shopify://shop_images/c08.png",
+            "text": "<p>“The dress must follow the body of a woman, not the body following the shape of the dress.”</p>"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_QTXVJ9",
+        "testimonial_4FxLW4",
+        "testimonial_RWb4cN"
+      ],
+      "name": "Testimonial List",
+      "settings": {
+        "title": "IN THE PRESS",
+        "color_scheme": "scheme-1",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_top_mobile": 30,
+        "padding_bottom_mobile": 30
+      }
+    },
+    "hero_banner_v3_ThmN8F": {
+      "type": "hero-banner-v3",
+      "blocks": {
+        "title_nrhMBM": {
+          "type": "title",
+          "settings": {
+            "title": "<p>Elevate Every Look <br/>with Statement Fashion</p>",
+            "heading_size": "h2"
+          }
+        },
+        "description_NrPQf8": {
+          "type": "description",
+          "settings": {
+            "description": "<p>Refresh your wardrobe with versatile layers, polished essentials, and standout silhouettes designed to move effortlessly from day to night.</p>"
+          }
+        },
+        "button_4JNFPF": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shop Collection",
+            "button_url": "shopify://collections",
+            "button_style": "button--primary"
+          }
+        }
+      },
+      "block_order": [
+        "title_nrhMBM",
+        "description_NrPQf8",
+        "button_4JNFPF"
+      ],
+      "name": "Hero Banner V3",
+      "settings": {
+        "section_color_scheme": "scheme-90e3e71e-55e2-4235-a1d1-4985f7f58564",
+        "left_image": "shopify://shop_images/Accessories.png",
+        "center_image": "shopify://shop_images/Group_48098827.png",
+        "right_image": "shopify://shop_images/Product_4.png",
+        "image_position": "left",
+        "image_position_mobile": "first",
+        "vertical_content_alignment": "middle",
+        "horizontal_content_alignment": "left",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "promo_countdown_banner_7kNHpy": {
+      "type": "promo-countdown-banner",
+      "blocks": {
+        "heading_NhxVVi": {
+          "type": "heading",
+          "settings": {
+            "heading": "Hurry – Exclusive Fashion Deals Ending Soon",
+            "heading_size": "h2"
+          }
+        },
+        "countdown_agyDyq": {
+          "type": "countdown",
+          "settings": {
+            "end_date": "2027-02-13T18:04:59"
+          }
+        },
+        "text_hV47wY": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Discover limited-time savings on our <strong>premium clothing collection</strong> designed for style, comfort, and elegance.</p>"
+          }
+        },
+        "button_ntbMDX": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shop Now",
+            "button_url": "shopify://collections",
+            "button_style": "button--primary"
+          }
+        }
+      },
+      "block_order": [
+        "heading_NhxVVi",
+        "countdown_agyDyq",
+        "text_hV47wY",
+        "button_ntbMDX"
+      ],
+      "name": "Promo Countdown Banner",
+      "settings": {
+        "section_color_scheme": "scheme-18037fca-91e7-4373-9754-b0d9b79c027a",
+        "image": "shopify://shop_images/collection-banner-img.png",
+        "image_position": "right",
+        "image_position_mobile": "second",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "quote_card_jK4yp3": {
+      "type": "quote-card",
+      "name": "Quote Card",
+      "settings": {
+        "color_scheme": "scheme-18037fca-91e7-4373-9754-b0d9b79c027a",
+        "text": "<p>“Designed with Style to Make Every Outfit Unforgettable”</p>",
+        "desktop_background_image": "shopify://shop_images/bg-pattern-img.png",
+        "padding_top": 32,
+        "padding_bottom": 32,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "featured_collection_KfCwUD": {
+      "type": "featured-collection",
+      "name": "t:sections.featured-collection.presets.name",
+      "settings": {
+        "collection": "men",
+        "products_to_show": 4,
+        "title": "New Arrivals",
+        "heading_size": "h2",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "columns_desktop": 4,
+        "enable_desktop_slider": false,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_button_label": "Shop All Best Sellers",
+        "view_all_style": "solid",
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": true,
+        "show_product_description": true,
+        "quick_add": "standard",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "testimonial_list_KLBr8h": {
+      "type": "testimonial-list",
+      "blocks": {
+        "testimonial_QTXVJ9": {
+          "type": "testimonial",
+          "settings": {
+            "logo": "shopify://shop_images/p02.png",
+            "text": "<p>“Think big and start small. Ignore the naysayers and don’t ever settle at any level.”</p>"
+          }
+        },
+        "testimonial_4FxLW4": {
+          "type": "testimonial",
+          "settings": {
+            "logo": "shopify://shop_images/c02.png",
+            "text": "<p>“Fashion is what you're offered four times a year by designers. And style is what you choose.”</p>"
+          }
+        },
+        "testimonial_RWb4cN": {
+          "type": "testimonial",
+          "settings": {
+            "logo": "shopify://shop_images/c08.png",
+            "text": "<p>“The dress must follow the body of a woman, not the body following the shape of the dress.”</p>"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_QTXVJ9",
+        "testimonial_4FxLW4",
+        "testimonial_RWb4cN"
+      ],
+      "name": "Testimonial List",
+      "settings": {
+        "title": "IN THE PRESS",
+        "color_scheme": "scheme-1",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_top_mobile": 30,
+        "padding_bottom_mobile": 30
+      }
+    },
+    "video_section_v4_diVrx8": {
+      "type": "video-section-v4",
+      "blocks": {
+        "title_yJqizw": {
+          "type": "title",
+          "settings": {
+            "title": "<p>Style That Feels Effortless Every Day</p>",
+            "heading_size": "h2"
+          }
+        },
+        "description_XVkKeX": {
+          "type": "description",
+          "settings": {
+            "description": "<p>Explore elevated wardrobe staples crafted for comfort, confidence, and a flattering fit you'll reach for again and again.</p>"
+          }
+        },
+        "button_kiJQeK": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shop Now",
+            "button_url": "shopify://collections",
+            "button_style": "button--primary"
+          }
+        }
+      },
+      "block_order": [
+        "title_yJqizw",
+        "description_XVkKeX",
+        "button_kiJQeK"
+      ],
+      "name": "Video Section V4",
+      "settings": {
+        "section_color_scheme": "scheme-8f3a64b0-90e1-44f8-b016-1659b95667f3",
+        "cover_image": "shopify://shop_images/Campaign_Image.png",
+        "show_play_button": true,
+        "video": "shopify://files/videos/e47b5250da7e4255885d84872a3206d9.HD-1080p-7.2Mbps-74621084.mp4",
+        "video_url": "https://www.youtube.com/watch?v=9xwazD5SyVg",
+        "video_description": "Hero video",
+        "enable_autoplay": false,
+        "enable_video_loop": false,
+        "enable_video_muted": false,
+        "enable_video_controls": false,
+        "overlay_color": "#000000",
+        "overlay_opacity": 20,
+        "vertical_content_alignment": "middle",
+        "horizontal_content_alignment": "center",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "featured_collection_Q4qriK": {
+      "type": "featured-collection",
+      "name": "t:sections.featured-collection.presets.name",
+      "settings": {
+        "collection": "dresses",
+        "products_to_show": 4,
+        "title": "Trending Styles",
+        "heading_size": "h2",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "columns_desktop": 4,
+        "enable_desktop_slider": false,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_button_label": "Shop All Trending Styles",
+        "view_all_style": "solid",
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": true,
+        "show_rating": true,
+        "show_product_description": false,
+        "quick_add": "standard",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "marquee_ppcHnX": {
+      "type": "marquee",
+      "blocks": {
+        "text_aBDEtW": {
+          "type": "text",
+          "settings": {
+            "text": "MODERN SILHOUETTES"
+          }
+        },
+        "text_jXqXzN": {
+          "type": "text",
+          "settings": {
+            "text": "CURATED COLLECTIONS"
+          }
+        },
+        "text_GiFyqc": {
+          "type": "text",
+          "settings": {
+            "text": "PREMIUM MATERIALS"
+          }
+        },
+        "text_x3qWzz": {
+          "type": "text",
+          "settings": {
+            "text": "ALL-DAY COMFORT"
+          }
+        },
+        "text_C6hk9C": {
+          "type": "text",
+          "settings": {
+            "text": "WORLDWIDE SHIPPING"
+          }
+        }
+      },
+      "block_order": [
+        "text_aBDEtW",
+        "text_jXqXzN",
+        "text_GiFyqc",
+        "text_x3qWzz",
+        "text_C6hk9C"
+      ],
+      "name": "Marquee",
+      "settings": {
+        "section_color_scheme": "scheme-8f3a64b0-90e1-44f8-b016-1659b95667f3",
+        "marquee_speed": 50,
+        "padding_top": 30,
+        "padding_bottom": 30,
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 20
+      }
+    },
+    "testimonial_slider_v3_cfd4te": {
+      "type": "testimonial-slider-v3",
+      "blocks": {
+        "testimonial_rLWPHC": {
+          "type": "testimonial",
+          "settings": {
+            "title": "The Wardrobe You’ll Wear on Repeat",
+            "rating": 3,
+            "text": "<p>Discover timeless silhouettes and premium fabrics designed for real life. At Eldy, we believe fashion should be as resilient as it is beautiful—quality pieces that look just as good after the hundredth wash as they did on the first day.</p>",
+            "author": "Mary Green",
+            "verified_buyer": true,
+            "verified_text": "Verified Buyer"
+          }
+        },
+        "testimonial_w8Nmb8": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Elevated Essentials for the Modern Muse",
+            "rating": 5,
+            "text": "<p>Stop settling for \"fast\" fashion. Eldy brings you curated designs crafted from superior textiles that maintain their shape, color, and soft touch. Invest in pieces that stay in your rotation season after season.</p>",
+            "author": "Mary Green",
+            "verified_buyer": true,
+            "verified_text": "Verified Buyer"
+          }
+        },
+        "testimonial_KiMepA": {
+          "type": "testimonial",
+          "settings": {
+            "title": "Eldy: Designed to Last, Styled to Lead.",
+            "rating": 5,
+            "text": "<p>From morning coffee to evening cocktails, our collections are built for the long haul. High-quality designs that don't fade, shrink, or lose their edge.</p>",
+            "author": "Mary Green",
+            "verified_buyer": true,
+            "verified_text": "Verified Buyer"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_rLWPHC",
+        "testimonial_w8Nmb8",
+        "testimonial_KiMepA"
+      ],
+      "name": "Testimonial slider v3",
+      "settings": {
+        "color_scheme": "scheme-ffc7cab9-b4af-4d0b-9b15-d41b9ee3c528",
+        "rating_star_color": "#16231a",
+        "badge_color": "#16231a",
+        "side_image": "shopify://shop_images/Knitwear.png",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "shoppable_image_wzPGm3": {
+      "type": "shoppable-image",
+      "blocks": {
+        "hotspot_kdaTaN": {
+          "type": "hotspot",
+          "settings": {
+            "product": "everyday-essential-hoodie",
+            "discount_badge": "",
+            "position_horizontal": 50,
+            "position_vertical": 50,
+            "position_horizontal_mobile": 40,
+            "position_vertical_mobile": 45
+          }
+        },
+        "hotspot_fKDzbY": {
+          "type": "hotspot",
+          "settings": {
+            "product": "oversized-street-shirt",
+            "discount_badge": "",
+            "position_horizontal": 40,
+            "position_vertical": 72,
+            "position_horizontal_mobile": 20,
+            "position_vertical_mobile": 80
+          }
+        }
+      },
+      "block_order": [
+        "hotspot_kdaTaN",
+        "hotspot_fKDzbY"
+      ],
+      "name": "Shoppable image",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "image": "shopify://shop_images/Shoppable_Campaign_Image.png",
+        "mobile_image": "shopify://shop_images/Shoppable_Campaign_Image_1.png",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "benefits_bar_section_9JBDfU": {
+      "type": "benefits-bar-section",
+      "blocks": {
+        "benefit_dhBKcN": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/Vector_1.svg",
+            "text": "Reliable & Tracked Shipping"
+          }
+        },
+        "benefit_fBfQ8Q": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/solar_star-line-duotone.svg",
+            "text": "Verified Style-Loving Buyers"
+          }
+        },
+        "benefit_YcdRrb": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/fluent_people-audience-20-regular.svg",
+            "text": "Colors That Never Fade Away"
+          }
+        },
+        "benefit_EGARgq": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/noun-returns-4950118_1.svg",
+            "text": "100% Secure & Risk-Free Shop"
+          }
+        }
+      },
+      "block_order": [
+        "benefit_dhBKcN",
+        "benefit_fBfQ8Q",
+        "benefit_YcdRrb",
+        "benefit_EGARgq"
+      ],
+      "name": "Benefits Bar",
+      "settings": {
+        "section_color_scheme": "scheme-18037fca-91e7-4373-9754-b0d9b79c027a",
+        "heading": "",
+        "heading_size": "h3",
+        "padding_top": 30,
+        "padding_bottom": 30,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "faq_with_image_NfHAKL": {
+      "type": "faq-with-image",
+      "blocks": {
+        "faq_item_FaLQaz": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What fabrics do you use for your garments?",
+            "answer": "<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p>"
+          }
+        },
+        "faq_item_MxBxkK": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Will the colors fade or the fabric shrink after washing?",
+            "answer": "<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p>"
+          }
+        },
+        "faq_item_eEcKMh": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long does delivery take and do you offer free shipping?",
+            "answer": "<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p>"
+          }
+        },
+        "faq_item_Xia7kp": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is your return policy if the fit isn't perfect?",
+            "answer": "<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.<br/><br/></p>"
+          }
+        },
+        "faq_item_jcLCHz": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What are the care instructions for maintaining garment shape?",
+            "answer": "<p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_FaLQaz",
+        "faq_item_MxBxkK",
+        "faq_item_eEcKMh",
+        "faq_item_Xia7kp",
+        "faq_item_jcLCHz"
+      ],
+      "name": "FAQ with Image",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "image_position": "left",
+        "image_position_mobile": "first",
+        "hide_faq_image": false,
+        "heading": "Frequently Asked Questions",
+        "heading_size": "h2",
+        "bottom_text": "<p>Have more questions? View our <a href=\"/pages/faq\" title=\"FAQ\">FAQ</a> or <a href=\"/pages/contact\" title=\"Contact\">Contact Us</a>.</p>",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "featured_blog_tbDitL": {
+      "type": "featured-blog",
+      "name": "t:sections.featured-blog.presets.name",
+      "settings": {
+        "blog": "news",
+        "post_limit": 3,
+        "heading": "Recent Articles",
+        "heading_size": "h2",
+        "columns_desktop": 3,
+        "show_view_all": true,
+        "view_all_button_label": "",
+        "show_image": true,
+        "show_date": true,
+        "show_author": false,
+        "show_excerpt": true,
+        "color_scheme": "scheme-90e3e71e-55e2-4235-a1d1-4985f7f58564",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "image_with_list_4UATXd": {
+      "type": "image-with-list",
+      "blocks": {
+        "article_hwHPLJ": {
+          "type": "article",
+          "settings": {
+            "title": "Material Preparation",
+            "text": "The production of a lamp starts with sourcing high-quality materials"
+          }
+        },
+        "article_yRM4rR": {
+          "type": "article",
+          "settings": {
+            "title": "Material Preparation",
+            "text": "The production of a lamp starts with sourcing high-quality materials"
+          }
+        },
+        "article_HWXEgP": {
+          "type": "article",
+          "settings": {
+            "title": "Material Preparation",
+            "text": "The production of a lamp starts with sourcing high-quality materials"
+          }
+        },
+        "article_NNadzQ": {
+          "type": "article",
+          "settings": {
+            "title": "Material Preparation",
+            "text": "The production of a lamp starts with sourcing high-quality materials"
+          }
+        },
+        "article_aMjpfw": {
+          "type": "article",
+          "settings": {
+            "title": "Material Preparation",
+            "text": "The production of a lamp starts with sourcing high-quality materials"
+          }
+        }
+      },
+      "block_order": [
+        "article_hwHPLJ",
+        "article_yRM4rR",
+        "article_HWXEgP",
+        "article_NNadzQ",
+        "article_aMjpfw"
+      ],
+      "disabled": true,
+      "name": "image-with-list",
+      "settings": {
+        "section_color_scheme": "",
+        "section_width": "page-width",
+        "image": "shopify://shop_images/how-to-style-casual-outfits-for-a-chic-everyday-look-2400x2400.webp",
+        "heading": "OVERVIEW OF THE\nPROCESS STEPS",
+        "description": "Contact us for more information or if you're interested in collaborating on exciting projects",
+        "button_label": "Shop now",
+        "button_url": "shopify://collections",
+        "heading_size": "h2",
+        "padding_top": 40,
+        "padding_bottom": 56,
+        "padding_top_mobile": 24,
+        "padding_bottom_mobile": 24
+      }
+    }
+  },
+  "order": [
+    "hero_banner_dCybPG",
+    "marquee_v2_VjDtWa",
+    "promotion_banner_jp84UF",
+    "category_list_DcjDnY",
+    "hero_banner_v3_ThmN8F",
+    "promo_countdown_banner_7kNHpy",
+    "quote_card_jK4yp3",
+    "featured_collection_KfCwUD",
+    "testimonial_list_KLBr8h",
+    "video_section_v4_diVrx8",
+    "featured_collection_Q4qriK",
+    "marquee_ppcHnX",
+    "testimonial_slider_v3_cfd4te",
+    "shoppable_image_wzPGm3",
+    "benefits_bar_section_9JBDfU",
+    "faq_with_image_NfHAKL",
+    "featured_blog_tbDitL",
+    "image_with_list_4UATXd"
+  ]
+}

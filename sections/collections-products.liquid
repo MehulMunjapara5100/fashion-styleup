@@ -1,0 +1,203 @@
+{% assign selected_collection = collections[section.settings.collection] %}
+{% assign selected_collection = collections[section.settings.collection] %}
+{% assign has_products = false %}
+{% if selected_collection and selected_collection.products_count > 0 %}
+  {% assign has_products = true %}
+{% endif %}
+
+{% if selected_collection != blank %}
+  <div class="popular-products-section popular-products-section--{{ section.id }} color-{{ section.settings.section_color_scheme }}">
+    <div class="page-width popular-products-header">
+      {% if section.settings.heading != blank %}
+        <div class="popular-title">{{ section.settings.heading }}</div>
+      {% endif %}
+      {% if has_products %}
+        <div class="swiper-nav">
+          <div class="swiper-button-prev custom-swiper-prev">{{ 'right-arrow-icon.svg' | inline_asset_content }}</div>
+          <div class="swiper-button-next custom-swiper-next">{{ 'left-arrow-icon.svg' | inline_asset_content }}</div>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="swiper popular-products-swiper">
+      <div class="swiper-wrapper">
+        {% for product in selected_collection.products %}
+          <div class="swiper-slide popular-product-card">
+            {% render 'card-product',
+              card_product: product,
+              media_aspect_ratio: section.settings.image_ratio,
+              image_shape: section.settings.image_shape,
+              show_secondary_image: section.settings.show_secondary_image,
+              show_vendor: section.settings.show_vendor,
+              show_rating: section.settings.show_rating,
+              show_product_description: section.settings.show_product_description,
+              section_id: section.id,
+              quick_add: section.settings.quick_add
+            %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const popularProductSlider = document.querySelector('.popular-products-section--{{ section.id }}');
+      if (!popularProductSlider) return;
+      const popularProductsSwiperEle = popularProductSlider.querySelector('.popular-products-swiper');
+      if (!popularProductsSwiperEle) return;
+      const communityProductSwiper = new Swiper(popularProductsSwiperEle, {
+        slidesPerView: 4,
+        spaceBetween: 30,
+        mousewheel: {
+          forceToAxis: true,
+          releaseOnEdges: true,
+        },
+        navigation: {
+          nextEl: popularProductSlider.querySelector('.custom-swiper-next'),
+          prevEl: popularProductSlider.querySelector('.custom-swiper-prev'),
+        },
+        breakpoints: {
+          320: { slidesPerView: 1.2, spaceBetween: 12 },
+          576: { slidesPerView: 2, spaceBetween: 16 },
+          768: { slidesPerView: 2.5, spaceBetween: 20 },
+          992: { slidesPerView: 3, spaceBetween: 25 },
+          1200: { slidesPerView: 4, spaceBetween: 30 },
+        },
+      });
+    });
+  </script>
+{% endif %}
+{% schema %}
+{
+  "name": "Products Slider",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "section_color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section Heading",
+      "default": "Popular Products"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Choose Collection"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:sections.featured-collection.settings.image_ratio.options__1.label"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.featured-collection.settings.image_ratio.options__2.label"
+        },
+        {
+          "value": "square",
+          "label": "t:sections.featured-collection.settings.image_ratio.options__3.label"
+        }
+      ],
+      "default": "adapt",
+      "label": "t:sections.featured-collection.settings.image_ratio.label"
+    },
+    {
+      "type": "select",
+      "id": "image_shape",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:sections.all.image_shape.options__1.label"
+        },
+        {
+          "value": "arch",
+          "label": "t:sections.all.image_shape.options__2.label"
+        },
+        {
+          "value": "blob",
+          "label": "t:sections.all.image_shape.options__3.label"
+        },
+        {
+          "value": "chevronleft",
+          "label": "t:sections.all.image_shape.options__4.label"
+        },
+        {
+          "value": "chevronright",
+          "label": "t:sections.all.image_shape.options__5.label"
+        },
+        {
+          "value": "diamond",
+          "label": "t:sections.all.image_shape.options__6.label"
+        },
+        {
+          "value": "parallelogram",
+          "label": "t:sections.all.image_shape.options__7.label"
+        },
+        {
+          "value": "round",
+          "label": "t:sections.all.image_shape.options__8.label"
+        }
+      ],
+      "default": "default",
+      "label": "t:sections.all.image_shape.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_image",
+      "default": false,
+      "label": "t:sections.featured-collection.settings.show_secondary_image.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "default": false,
+      "label": "t:sections.featured-collection.settings.show_vendor.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "default": false,
+      "label": "t:sections.featured-collection.settings.show_rating.label",
+      "info": "t:sections.featured-collection.settings.show_rating.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_description",
+      "default": false,
+      "label": "Show product description"
+    },
+    {
+      "type": "select",
+      "id": "quick_add",
+      "default": "none",
+      "label": "t:sections.main-collection-product-grid.settings.quick_add.label",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.main-collection-product-grid.settings.quick_add.options.option_1"
+        },
+        {
+          "value": "standard",
+          "label": "t:sections.main-collection-product-grid.settings.quick_add.options.option_2"
+        },
+        {
+          "value": "bulk",
+          "label": "t:sections.main-collection-product-grid.settings.quick_add.options.option_3"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Products Slider"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,265 @@
+{% if section.blocks.size > 0 %}
+  {{ 'faq-with-image.css' | asset_url | stylesheet_tag }}
+  {%- style -%}
+    .section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top_mobile}}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile}}px;
+    }
+
+    @media screen and (min-width: 750px) {
+      .section-{{ section.id }} {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+  {%- endstyle -%}
+  <div class="faq-with-image section-{{ section.id }} color-{{ section.settings.color_scheme }} image-position-{{ section.settings.image_position }} image-position-mobile-{{ section.settings.image_position_mobile }}">
+    <div class="faq-container">
+      <div class="faq-grid{% if section.settings.hide_faq_image == true %}  hide-faq-image{% endif %}">        
+        <div class="faq-content{% if section.settings.hide_faq_image == true %} page-width {% endif %}">
+          <div class="faq-content-main">
+            {% if section.settings.heading != blank %}
+              <h2 class="faq-title {{ section.settings.heading_size }} {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+                {{ section.settings.heading }}
+              </h2>
+            {% endif %}
+            <div class="faq-accordion">
+              {% for block in section.blocks %}
+                <div
+                  class="faq-accordion-item {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                  id="faq-{{ block.id }}"
+                >
+                  <div class="accordion-header-faq">
+                    <p class="accordion-question">{{ block.settings.question }}</p>
+                    <span class="accordion-icon">
+                      {{ 'icon-down.svg' | inline_asset_content }}
+                    </span>
+                  </div>
+                  <div class="accordion-answer">
+                    <div class="accordion-answer-inner">
+                      {{ block.settings.answer }}
+                    </div>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+            {% if section.settings.bottom_text != blank %}
+              <div class="faq-bottom-text {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+                {{ section.settings.bottom_text }}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const headers = document.querySelectorAll('.section-{{ section.id }} .accordion-header-faq');
+
+      if (headers.length > 0) {
+        headers.forEach((header) => {
+          if (header.closest('.faq-accordion-item.open')) {
+            const firstItem = header.closest('.faq-accordion-item.open');
+            const firstContent = firstItem.querySelector('.accordion-answer');
+            if (firstContent) {
+              firstContent.style.maxHeight = firstContent.scrollHeight + 'px';
+            }
+          }
+
+          header.addEventListener('click', function () {
+            const item = this.closest('.faq-accordion-item');
+            const content = item.querySelector('.accordion-answer');
+            const isOpen = item.classList.contains('open');
+
+            this.closest('.faq-accordion')
+              .querySelectorAll('.faq-accordion-item')
+              .forEach((el) => {
+                el.classList.remove('open');
+                const c = el.querySelector('.accordion-answer');
+                if (c) c.style.maxHeight = null;
+              });
+
+            if (!isOpen) {
+              item.classList.add('open');
+              if (content) {
+                content.style.maxHeight = content.scrollHeight + 'px';
+              }
+            }
+          });
+        });
+      }
+    });
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "FAQ with Image",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "image_picker",
+      "id": "faq_image",
+      "label": "Faq Image"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left",
+      "label": "Faq Image Position"
+    },
+    {
+      "type": "image_picker",
+      "id": "faq_mobile_image",
+      "label": "Faq Mobile Image"
+    },
+    {
+      "type": "select",
+      "id": "image_position_mobile",
+      "options": [
+        {
+          "value": "first",
+          "label": "First"
+        },
+        {
+          "value": "second",
+          "label": "Second"
+        }
+      ],
+      "default": "first",
+      "label": "Faq Mobile Image Position"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_faq_image",
+      "label": "Hide Faq Image",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Faq Heading",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading Size",
+      "options": [
+        {
+          "value": "h4",
+          "label": "Medium"
+        },
+        {
+          "value": "h3",
+          "label": "Regular"
+        },
+        {
+          "value": "h2",
+          "label": "Large"
+        },
+        {
+          "value": "h1",
+          "label": "Extra Large"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "richtext",
+      "id": "bottom_text",
+      "label": "Bottom Additional Text",
+      "default": "<p>Have more questions? View our FAQ or Contact Us.</p>"
+    },
+    {
+      "type": "header",
+      "content": "For Desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 36
+    },
+    {
+      "type": "header",
+      "content": "For Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "label": "Padding Top",
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "label": "Padding Bottom",
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "FAQ with Image"
+    }
+  ]
+}
+{% endschema %}

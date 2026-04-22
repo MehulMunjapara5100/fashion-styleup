@@ -1,0 +1,117 @@
+{%- if section.settings.text != blank -%}
+  {{ 'quote-card.css' | asset_url | stylesheet_tag }}
+
+  {%- style -%}
+    {%- assign mobile_bg = section.settings.mobile_background_image | default: section.settings.desktop_background_image -%}
+
+    .quote-card-{{ section.id }} .bottom-content{
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+       background-image: url({{ mobile_bg | image_url }});
+     }
+
+    @media screen and (min-width: 750px) {
+      .quote-card-{{ section.id }} .bottom-content{
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+        background-image: url({{ section.settings.desktop_background_image | image_url }});
+      }
+    }
+  {%- endstyle -%}
+
+  <div class="quote-card-section quote-card-{{ section.id }} color-{{ section.settings.color_scheme }}">
+    <div class="image-block-main">
+      <div class="bottom-content{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+        <div class="page-width">
+          <div class="bottom-text h3">
+            {{- section.settings.text -}}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{%- schema -%}
+{
+  "name": "Quote Card",
+  "tag": "section",
+  "class": "quote-card",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "image_picker",
+      "id": "desktop_background_image",
+      "label": "Desktop Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_background_image",
+      "label": "Mobile Background Image"
+    },
+    {
+      "type": "header",
+      "content": "For Desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 36
+    },
+    {
+      "type": "header",
+      "content": "For Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 64
+    }
+  ],
+  "presets": [
+    {
+      "name": "Quote Card"
+    }
+  ]
+}
+{%- endschema -%}

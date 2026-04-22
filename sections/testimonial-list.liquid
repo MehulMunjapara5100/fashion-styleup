@@ -1,0 +1,227 @@
+{{ 'testimonial-list.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- assign desktop_texts = '' -%}
+{%- assign desktop_logos = '' -%}
+{%- assign mobile_slides = '' -%}
+
+{%- for block in section.blocks -%}
+  {%- capture desktop_text_item -%}
+    <div class="tl-testimonial-text-item {% if forloop.first %}tl-active{% endif %} {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}" data-index="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+      <div class="tl-text">{{ block.settings.text }}</div>
+    </div>
+  {%- endcapture -%}
+  {%- assign desktop_texts = desktop_texts | append: desktop_text_item -%}
+
+  {%- capture desktop_logo_item -%}
+    <div class="tl-logo-item {% if forloop.first %}tl-active{% endif %}" data-index="{{ forloop.index0 }}">
+      {% if block.settings.logo != blank %}
+         {% render 'image-element',
+            image: block.settings.logo,
+            widths: '100, 200, 300, 375',
+            sizes: '(max-width: 749px) 30vw, 300px',
+          %}
+      {% else %}
+        {{ 'hero-apparel-3' | placeholder_svg_tag: 'placeholder-svg' }}
+      {% endif %}
+    </div>
+  {%- endcapture -%}
+  {%- assign desktop_logos = desktop_logos | append: desktop_logo_item -%}
+
+  {%- capture mobile_slide_item -%}
+    <div class="swiper-slide tl-slide" {{ block.shopify_attributes }}>
+      <div class="tl-slide-content">
+        <div class="tl-text">{{ block.settings.text }}</div>
+        <div class="tl-logo">
+          {% if block.settings.logo != blank %}
+            {% render 'image-element',
+              image: block.settings.logo,
+              widths: '100, 200, 300, 375',
+              sizes: '(max-width: 749px) 30vw, 300px',
+            %}
+          {% else %}
+            {{ 'hero-apparel-3' | placeholder_svg_tag: 'placeholder-svg' }}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {%- endcapture -%}
+  {%- assign mobile_slides = mobile_slides | append: mobile_slide_item -%}
+{%- endfor -%}
+
+<div class="tl-testimonial-list section-{{ section.id }}-padding color-{{ section.settings.color_scheme }}">
+  <div class="page-width">
+    {%- if section.settings.title != blank -%}
+      <div class="tl-section-header">
+        <h2 class="tl-title">{{ section.settings.title }}</h2>
+      </div>
+    {%- endif -%}
+
+    <!-- Desktop View -->
+    <div class="tl-desktop-view">
+      <div class="tl-texts-container">
+        {{ desktop_texts }}
+      </div>
+      <div class="tl-logos-container">
+        {{ desktop_logos }}
+      </div>
+    </div>
+
+    <!-- Mobile View -->
+    <div class="tl-mobile-view">
+      <div class="swiper tl-swiper-{{ section.id }}">
+        <div class="swiper-wrapper">
+          {{ mobile_slides }}
+        </div>
+        <div class="swiper-pagination tl-swiper-pagination"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // Desktop interaction
+    const sectionEl = document.querySelector('.tl-testimonial-list.section-{{ section.id }}-padding');
+    if (!sectionEl) return;
+
+    const logos = sectionEl.querySelectorAll('.tl-logo-item');
+    const texts = sectionEl.querySelectorAll('.tl-testimonial-text-item');
+
+    logos.forEach((logo) => {
+      logo.addEventListener('click', function () {
+        if (this.classList.contains('tl-active')) return;
+
+        const index = this.getAttribute('data-index');
+
+        logos.forEach((l) => l.classList.remove('tl-active'));
+        texts.forEach((t) => t.classList.remove('tl-active'));
+
+        this.classList.add('tl-active');
+        const activeText = sectionEl.querySelector(`.tl-testimonial-text-item[data-index="${index}"]`);
+        if (activeText) activeText.classList.add('tl-active');
+      });
+    });
+
+    // Mobile Swiper
+    const swiperEl = sectionEl.querySelector('.tl-swiper-{{ section.id }}');
+    if (swiperEl && typeof Swiper !== 'undefined') {
+      new Swiper(swiperEl, {
+        loop: true,
+        slidesPerView: 1,
+        spaceBetween: 20,
+        pagination: {
+          el: swiperEl.closest('.tl-mobile-view').querySelector('.tl-swiper-pagination'),
+          clickable: true,
+        },
+      });
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Testimonial List",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "IN THE PRESS"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Top Mobile",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Bottom Mobile",
+      "default": 20
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Add your testimonial text here</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonial List",
+      "blocks": [
+        {
+          "type": "testimonial"
+        },
+        {
+          "type": "testimonial"
+        },
+        {
+          "type": "testimonial"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

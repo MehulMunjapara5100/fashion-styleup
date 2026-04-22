@@ -1,0 +1,257 @@
+/* ============================================================
+   Custom Coupon Code Component
+   <custom-coupon-code>
+   ============================================================ */
+
+/* --- Accordion (details/summary) native reset --- */
+.custom-coupon-code {
+  display: block;
+}
+
+.custom-coupon-code .ccc-details {
+  border-top: none;
+  border-bottom: 1px solid rgba(var(--color-foreground),.1);
+  margin-top: 0;
+}
+
+.ccc-details[open] .ccc-summary-icon {
+  transform: rotate(180deg);
+}
+
+.ccc-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  padding: 1.4rem 0;
+  list-style: none;
+  user-select: none;
+  gap: 0.8rem;
+  color: rgb(var(--color-foreground));
+}
+
+.ccc-summary::-webkit-details-marker {
+  display: none;
+}
+
+.ccc-summary-left {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  text-transform: none;
+}
+
+.ccc-summary-left svg {
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.ccc-summary-icon svg {
+  flex-shrink: 0;
+  transition: transform .25s ease;
+  position: absolute;
+  height: .6rem;
+  right: 1.5rem;
+  top: calc(50% - .2rem);
+}
+
+/* --- Accordion body --- */
+.ccc-body {
+  padding-bottom: 1.4rem;
+}
+
+/* --- Input row --- */
+.ccc-input-row {
+  display: flex;
+  gap: 0.8rem;
+  align-items: stretch;
+}
+
+.ccc-input-wrap {
+  flex: 1;
+  position: relative;
+}
+
+.ccc-input {
+  width: 100%;
+  height: 4.4rem;
+  padding: 0 1.2rem;
+  border: 1px solid rgba(var(--color-foreground), 0.2);
+  border-radius: 0.4rem;
+  background: rgba(var(--color-background), 1);
+  color: rgb(var(--color-foreground));
+  font-size: 1.3rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.ccc-input::placeholder {
+  text-transform: none;
+  letter-spacing: normal;
+  opacity: 0.5;
+}
+
+.ccc-input:focus {
+  border-color: rgba(var(--color-foreground), 1);
+  box-shadow: none;
+}
+
+/* --- Apply Button --- */
+.ccc-apply-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 4.4rem;
+  padding: 0 1.6rem;
+  border: 1px solid rgba(var(--color-foreground), 0.8);
+  border-radius: 0.4rem;
+  background: transparent;
+  color: rgb(var(--color-foreground));
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+  flex-shrink: 0;
+  gap: 0.5rem;
+}
+
+.ccc-apply-btn:hover:not(:disabled) {
+  background: rgb(var(--color-foreground));
+  color: rgb(var(--color-background));
+}
+
+.ccc-apply-btn:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+/* --- Spinner --- */
+.ccc-spinner {
+  display: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: ccc-spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+.ccc-spinner--visible {
+  display: block;
+}
+
+@keyframes ccc-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* --- Message --- */
+.ccc-message {
+  font-size: 1.2rem;
+  margin-top: 0.8rem;
+  padding: 0.6rem 1rem;
+  border-radius: 0.3rem;
+  line-height: 1.4;
+}
+
+.ccc-message[hidden] {
+  display: none;
+}
+
+.ccc-message--success {
+  color: #1a7a4a;
+  background: rgba(26, 122, 74, 0.08);
+  border: 1px solid rgba(26, 122, 74, 0.2);
+}
+
+.ccc-message--error {
+  color: #c0392b;
+  background: rgba(192, 57, 43, 0.08);
+  border: 1px solid rgba(192, 57, 43, 0.2);
+}
+
+/* --- Applied codes tags container --- */
+.ccc-tags-container {
+  display: none;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.ccc-tags-container--visible {
+  display: flex;
+}
+
+/* --- Individual tag --- */
+.ccc-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.8rem 0.4rem 0.7rem;
+  border-radius: 10rem;
+  background: rgba(var(--color-foreground), 0.07);
+  border: 1px solid rgba(var(--color-foreground), 0.12);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: rgb(var(--color-foreground));
+  letter-spacing: 0.04em;
+  animation: ccc-tag-in 0.2s ease;
+}
+
+@keyframes ccc-tag-in {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.ccc-tag__icon {
+  display: flex;
+  align-items: center;
+  opacity: 0.6;
+}
+
+.ccc-tag__code {
+  font-family: monospace;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.ccc-tag__remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  border: none;
+  background: rgba(var(--color-foreground), 0.1);
+  color: rgb(var(--color-foreground));
+  cursor: pointer;
+  padding: 0;
+  margin-left: 0.2rem;
+  transition: background 0.15s ease, color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.ccc-tag__remove:hover {
+  background: #c0392b;
+  color: #fff;
+}
+
+.custom-coupon-code + details {
+  margin-top: 0 !important;
+}
+
+

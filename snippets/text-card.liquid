@@ -1,0 +1,32 @@
+{%- liquid
+  assign promotion_has_content = false
+  if block.settings.title != blank or block.settings.description != blank or block.settings.other_description != blank
+    assign promotion_has_content = true
+  endif
+-%}
+
+{% if promotion_has_content %}
+  <div
+    class="text-block grid__item color-{{ block.settings.color_scheme }}"
+    style="background-image: url({{ block.settings.background_image | image_url }}); background-size: cover; background-position: center;"
+    {{ block.shopify_attributes }}
+  >
+    <div class="text-content">
+      {% if block.settings.title != blank %}
+        <h2 class="block-text-title">
+          {{ block.settings.title }}
+        </h2>
+      {% endif %}
+      {% if block.settings.description != blank %}
+        <div class="block-text-description">
+          {{ block.settings.description }}
+        </div>
+      {% endif %}
+      {% if block.settings.other_description != blank %}
+        <div class="block-text-other-description">
+          {{ block.settings.other_description }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}

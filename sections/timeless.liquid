@@ -1,0 +1,199 @@
+{{ 'timeless.css' | asset_url | stylesheet_tag }}
+<div class="timeless section-{{ section.id }} color-{{ section.settings.color_scheme }}">
+  <div class="timeless-main">
+    <div class="timeless-image-main{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+      {% if section.settings.image != blank %}
+        {% assign mobile_image = section.settings.mobile_image | default: section.settings.image %}
+        {%- render 'image-element',
+          image: section.settings.image,
+          widths: '10,360,720,900,1080,1248',
+          sizes: '(max-width: 749px) 5px, 100vw',
+          class: 'main-image'
+        -%}
+        {%- render 'image-element',
+          image: mobile_image,
+          widths: '10,180,360,540,720',
+          sizes: '(max-width: 749px) 100vw, 5px',
+          class: 'main-mobile-image'
+        -%}
+      {% else %}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-image' }}
+      {% endif %}
+    </div>
+    <div class="timeless-content{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}{% if section.settings.right_image == blank and section.settings.right_mobile_image == blank %} vertical-align-{{ section.settings.vertical_content_alignment }} horizontal-align-{{ section.settings.horizontal_content_alignment }}{% endif %}">
+      <div class="timeless-content-inner">
+        {% if section.settings.subtitle != blank %}
+          <span class="sub-title">{{ section.settings.subtitle }}</span>
+        {% endif %}
+        {% if section.settings.title != blank %}
+          <h2 class="title {{ section.settings.header_size }}">{{ section.settings.title }}</h2>
+        {% endif %}
+        {% if section.settings.button_label != blank
+          and section.settings.button_url != blank
+          or section.settings.right_image != blank
+          or section.settings.right_mobile_image != blank
+        %}
+          {% if section.settings.button_label != blank and section.settings.button_url != blank %}
+            <div class="button-container">
+              <a class="button" href="{{ section.settings.button_url }}">
+                {{- section.settings.button_label -}}
+              </a>
+            </div>
+          {% endif %}
+          {% if section.settings.right_image != blank %}
+            <div class="right-image-main">
+              {% assign right_mobile_image = section.settings.right_mobile_image
+                | default: section.settings.right_image
+              %}
+              {%- render 'image-element',
+                image: section.settings.right_image,
+                widths: '10,360,720',
+                sizes: '(max-width: 749px) 5px, 100vw',
+                class: 'right-image'
+              -%}
+              {%- render 'image-element',
+                image: right_mobile_image,
+                widths: '10,180,380',
+                sizes: '(max-width: 749px) 100vw, 5px',
+                class: 'right-mobile-image'
+              -%}
+            </div>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Timeless",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile Image"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Sub Title"
+    },
+    {
+      "type": "richtext",
+      "id": "title",
+      "label": "Heading"
+    },
+    {
+      "type": "select",
+      "id": "header_size",
+      "label": "Heading Size",
+      "options": [
+        {
+          "label": "Medium",
+          "value": "h4"
+        },
+        {
+          "label": "Regular",
+          "value": "h3"
+        },
+        {
+          "label": "Large",
+          "value": "h2"
+        },
+        {
+          "label": "Extra Large",
+          "value": "h1"
+        }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "right_image",
+      "label": "Right Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "right_mobile_image",
+      "label": "Right Mobile Image"
+    },
+    {
+      "type": "header",
+      "content": "Vertical Content Alignment"
+    },
+    {
+      "type": "select",
+      "id": "vertical_content_alignment",
+      "label": "Vertical Content Alignment",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "middle",
+          "label": "Middle"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "middle",
+      "visible_if": "{{ section.settings.right_image == blank and section.settings.right_mobile_image == blank }}"
+    },
+    {
+      "type": "header",
+      "content": "Horizontal Content Alignment"
+    },
+    {
+      "type": "select",
+      "id": "horizontal_content_alignment",
+      "label": "Horizontal Content Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left",
+      "visible_if": "{{ section.settings.right_image == blank and section.settings.right_mobile_image == blank }}"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Timeless"
+    }
+  ]
+}
+{% endschema %}

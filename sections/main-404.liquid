@@ -1,0 +1,25 @@
+{{ 'main-404.css' | asset_url | stylesheet_tag }}
+
+<!-- <style type="text/css">
+  .template-404 .title + * {
+    margin-top: 1rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .template-404 .title + * {
+      margin-top: 2rem;
+    }
+  }
+</style> -->
+
+<div class="template-404 page-width page-margin center">
+  <h1 class="main-title">
+    {{ 'templates.404.subtext' | t }}
+  </h1>
+  <p class="sub-title">
+    {{ 'templates.404.title' | t }}
+  </p>
+  <a href="{{ routes.all_products_collection_url }}" class="button">
+    {{ 'general.continue_shopping' | t }}
+  </a>
+</div>

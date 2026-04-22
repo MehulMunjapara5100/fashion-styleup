@@ -1,0 +1,60 @@
+{% comment %}
+  Renders the cart drawer coupon / discount code accordion.
+
+  Usage:
+    {% render 'cart-coupon-code' %}
+
+  Assets loaded by this snippet:
+    - component-custom-coupon-code.css
+    - custom-coupon-code.js
+{% endcomment %}
+
+{%- if cart != empty and section.settings.show_coupon_code -%}
+  {{ 'component-custom-coupon-code.css' | asset_url | stylesheet_tag: preload: true }}
+  <script src="{{ 'custom-coupon-code.js' | asset_url }}" defer="defer"></script>
+  <custom-coupon-code class="custom-coupon-code">
+    <details class="ccc-details" id="CartDrawer-CouponAccordion">
+      <summary class="ccc-summary" aria-expanded="false">
+        <span class="ccc-summary-left">
+          {{ section.settings.coupon_accordion_title | default: 'Discount Code' }}
+        </span>
+        <span class="ccc-summary-icon" aria-hidden="true">
+          {{- 'icon-caret.svg' | inline_asset_content -}}
+        </span>
+      </summary>
+
+      <div class="ccc-body">
+        <div class="ccc-input-row">
+          <div class="ccc-input-wrap">
+            <label class="visually-hidden" for="CartDrawer-CouponInput">Discount code</label>
+            <input
+              id="CartDrawer-CouponInput"
+              class="ccc-input"
+              type="text"
+              name="discount"
+              placeholder="Enter discount code"
+              autocomplete="off"
+              autocapitalize="characters"
+              data-coupon-input
+            >
+          </div>
+          <button
+            type="button"
+            class="ccc-apply-btn"
+            aria-label="Apply discount code"
+            data-coupon-apply
+          >
+            <span class="ccc-spinner" data-coupon-spinner aria-hidden="true"></span>
+            Apply
+          </button>
+        </div>
+
+        <div role="alert" aria-live="polite" class="ccc-message" data-coupon-message hidden></div>
+
+        <div class="ccc-tags-container" data-coupon-tag-container aria-label="Applied discount codes">
+          <div data-coupon-tags role="list"></div>
+        </div>
+      </div>
+    </details>
+  </custom-coupon-code>
+{%- endif -%}

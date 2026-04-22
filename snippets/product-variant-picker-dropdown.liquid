@@ -1,0 +1,54 @@
+{% comment %}
+  Renders a dropdown-only variant picker (for cards / complementary products).
+  Accepts:
+  - product: {Object} Product Liquid object
+  - product_form_id: {String} Form id the select is associated with
+  - id_prefix: {String} Unique prefix for variant-selects and option ids (e.g. section_id-product_id)
+{% endcomment %}
+{%- unless product.has_only_default_variant -%}
+  <variant-selects
+    id="variant-selects-{{ id_prefix }}"
+    class="variant-selects-complementary"
+    data-section="{{ id_prefix }}"
+  >
+    {%- for option in product.options_with_values -%}
+      <div class="product-form__input product-form__input--dropdown">
+        <label class="form__label" for="Option-{{ id_prefix }}-{{ forloop.index0 }}">
+          {{ option.name }}
+        </label>
+        <div class="select">
+          <select
+            id="Option-{{ id_prefix }}-{{ forloop.index0 }}"
+            class="select__select"
+            name="options[{{ option.name | escape }}]"
+            form="{{ product_form_id }}"
+          >
+            {%- for value in option.values -%}
+              <option
+                value="{{ value | escape }}"
+                {% if value.selected %}selected="selected"{% endif %}
+                data-product-url="{{ value.product_url }}"
+                data-option-value-id="{{ value.id }}"
+                {% if value.available == false %}
+                  disabled
+                {% endif %}
+              >
+                {%- if value.available == false -%}
+                  {{ 'products.product.value_unavailable' | t: option_value: value }}
+                {%- else -%}
+                  {{ value }}
+                {%- endif -%}
+              </option>
+            {%- endfor -%}
+          </select>
+          <span class="svg-wrapper">
+            {{- 'icon-caret.svg' | inline_asset_content -}}
+          </span>
+        </div>
+      </div>
+    {%- endfor -%}
+    <script type="application/json" data-selected-variant>
+      {{ product.selected_or_first_available_variant | json }}
+    </script>
+  </variant-selects>
+{%- endunless -%}

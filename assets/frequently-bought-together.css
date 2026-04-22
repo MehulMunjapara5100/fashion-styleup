@@ -1,0 +1,339 @@
+.bought-together-section .bought-together__heading {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.bought-together-section .bought-together__layout {
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+  display: flex;
+  gap: 40px;
+  padding: 40px;
+}
+
+.bought-together-section .bought-together__layout .bought-together__items {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  flex: 1;
+}
+
+.bought-together-section .bought-together__layout .bought-together__summary {
+  padding: 20px;
+  flex: 0 0 280px;
+  max-width: 280px;
+  width: 270px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.bought-together-section .bought-together__layout .bought-together__item-card {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.bought-together-section .bought-together__layout .bought-together__plus-icon {
+  display: flex;
+}
+
+.bought-together-section
+  .bought-together__layout
+  .bought-together__plus-icon
+  svg {
+  width: 22px;
+  height: 22px;
+}
+
+.bought-together-section
+  .bought-together__layout
+  .bought-together__plus-icon
+  svg
+  path {
+  stroke-width: 1.5px;
+}
+
+.bought-together__item-card
+  .bought-together__image-link
+  .bought-together__image-badge {
+  max-width: max-content;
+  max-height: max-content;
+  background-color: #e0f0ef;
+  border-radius: 24px;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  padding: 6px 12px;
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 1;
+}
+
+.bought-together__item-card .bought-together__image-link {
+  display: flex;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.bought-together__item-card .bought-together__image-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+.bought-together__item-card .bought-together__image-link img:hover {
+  transform: scale(1.02);
+}
+
+.bought-together-section
+  .bought-together__layout
+  .bought-together__item-card
+  .bought-together__item-info {
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.bought-together-section
+  .bought-together__layout
+  .bought-together__item-card
+  .bought-together__item-info
+  .jdgm-prev-badge {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+}
+
+.bought-together-section
+  .bought-together__layout
+  .bought-together__item-card
+  .bought-together__item-info
+  .jdgm-prev-badge
+  .jdgm-prev-badge__stars {
+  display: flex;
+}
+
+.bought-together-section
+  .bought-together__layout
+  .bought-together__item-card
+  .bought-together__item-info
+  .jdgm-prev-badge
+  .jdgm-prev-badge__stars
+  .jdgm-star {
+  font-size: 12px;
+  padding: 0 3px 0 0 !important;
+  color: var(--primary-color);
+  display: inline-flex !important;
+}
+
+.bought-together-section
+  .bought-together__layout
+  .bought-together__item-card
+  .bought-together__item-info
+  .jdgm-prev-badge
+  .jdgm-prev-badge__text {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.bought-together-section
+  .bought-together__layout
+  .bought-together__item-card
+  .bought-together__item-info
+  .bought-together__item-title {
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.bought-together-section
+  .bought-together__layout
+  .bought-together__summary
+  .bought-together__summary-count {
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.bought-together-section
+  .bought-together__layout
+  .bought-together__summary
+  .bought-together__summary-compare-price {
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.bought-together-section
+  .bought-together__layout
+  .bought-together__summary
+  .bought-together__summary-total-price {
+  font-size: 36px;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.bought-together-section
+  .bought-together__layout
+  .bought-together__summary
+  .bought-together__summary-savings {
+  font-size: 12px;
+  margin: 8px 0px 16px 0px;
+}
+
+.bought-together-section
+  .bought-together__layout
+  .bought-together__summary
+  .bought-together__summary-button {
+  margin-bottom: 20px;
+  min-height: 50px;
+}
+
+.bought-together-section
+  .bought-together__layout
+  .bought-together__summary
+  .bought-together__summary-note {
+  font-size: 14px;
+}
+
+.bought-together-section
+  .bought-together__layout
+  .bought-together__item-card
+  .bought-together__item-info
+  .bought-together__compare-price {
+  font-size: 14px;
+  color: rgba(var(--color-foreground), 0.5);
+}
+
+.bought-together-section
+  .bought-together__layout
+  .bought-together__item-card
+  .bought-together__item-info
+  .bought-together__regular-price {
+  font-size: 14px;
+}
+
+.bought-together-section
+  .bought-together__layout
+  .bought-together__item-card
+  .bought-together__item-info
+  .bought-together__discount-pill {
+  border: 1px solid transparent;
+  background-color: var(--primary-color);
+  padding: 3px 8px;
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 0;
+  font-weight: 500;
+  color: var(--white-color);
+  border-radius: var(--badge-corner-radius);
+}
+
+.bought-together-section
+  .bought-together__layout
+  .bought-together__item-card
+  .bought-together__item-info
+  .bought-together__price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+@media (max-width: 1199px) {
+  .bought-together-section .bought-together__layout .bought-together__items {
+    gap: 16px;
+  }
+
+  .bought-together-section .bought-together__layout {
+    gap: 20px;
+    padding: 24px;
+  }
+
+  .bought-together-section
+    .bought-together__layout
+    .bought-together__summary
+    .bought-together__summary-total-price {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 989px) {
+  .bought-together-section .bought-together__layout {
+    padding: 20px;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .bought-together-section .bought-together__layout .bought-together__items {
+    gap: 12px;
+  }
+
+  .bought-together-section
+    .bought-together__layout
+    .bought-together__item-card
+    .bought-together__item-info {
+    gap: 8px;
+  }
+
+  .bought-together-section
+    .bought-together__layout
+    .bought-together__summary
+    .bought-together__summary-button {
+    margin-bottom: 16px;
+    max-width: 250px;
+  }
+
+  .bought-together-section
+    .bought-together__layout
+    .bought-together__summary
+    .bought-together__summary-total-price {
+    font-size: 24px;
+  }
+
+  .bought-together-section
+    .bought-together__layout
+    .bought-together__summary
+    .bought-together__summary-count {
+    margin-bottom: 16px;
+    font-size: 14px;
+  }
+
+  .bought-together-section .bought-together__layout .bought-together__summary {
+    flex: 1;
+    max-width: 100%;
+    width: 100%;
+    align-items: center;
+  }
+
+  .bought-together-section
+    .bought-together__layout
+    .bought-together__item-card {
+    width: 100%;
+  }
+}
+
+@media (max-width: 749px) {
+  .bought-together-section .bought-together__layout .bought-together__items {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .bought-together-section
+    .bought-together__layout
+    .bought-together__item-card
+    .bought-together__item-info
+    .bought-together__discount-pill {
+    padding: 2px 8px;
+  }
+}

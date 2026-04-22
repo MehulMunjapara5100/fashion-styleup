@@ -1,0 +1,161 @@
+{% if section.settings.enable_sticky_bar %}
+  <div class="sticky-cart-container">
+    <div class="sticky-cart-form" id="stickyAddToCartForm">
+      <div class="sticky-cart-bar">
+        <div class="sticky-cart-product-info">
+          <div class="sticky-cart-product-image">
+            {%- render 'image-element',
+              image: product.featured_media,
+              widths: '100',
+              sizes: '(max-width: 749px) 100vw, 45vw',
+              class: 'full'
+            -%}
+          </div>
+          <div class="sticky-product-information">
+            <div class="sticky-cart-product-title">
+              {{ product.title }}
+            </div>
+            <div class="sticky-cart-product-price" id="sticky-price-{{ section.id }}">
+              {%- render 'price',
+                product: product,
+                use_variant: true,
+                show_badges: true,
+                price_class: 'price--large',
+                freeshiptext: freeshiptext
+              -%}
+            </div>
+          </div>
+        </div>
+        <div class="sticky-cart-form-controls">
+          <button type="submit" class="sticky-cart-add-button">Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% style %}
+    .sticky-cart-bar {
+      display: none;
+      gap: 1rem;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 10px 50px;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 100;
+    }
+    .sticky-cart-bar.is-sticky {
+      display: flex;
+    }
+    .sticky-cart-product-info {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      overflow: hidden;
+    }
+    .sticky-cart-product-info .sticky-product-information {
+      flex: 1;
+      overflow: hidden;
+    }
+    .sticky-cart-product-image {
+      margin-right: 10px;
+      display: flex;
+    }
+    .sticky-cart-product-image img {
+      width: 60px;
+      min-width: 60px;
+      height: 60px;
+      object-fit: cover;
+    }
+    .sticky-cart-product-title {
+      font-size: 16px;
+      font-weight: bold;
+    }
+    .sticky-cart-product-price {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .sticky-cart-product-price .price.price--on-sale .price__container .price__sale{
+     display:flex;
+     align-items:center;
+    }
+
+    .sticky-cart-product-price .price__container .price__sale .price-item, .sticky-cart-product-price .price__regular .price-item--regular{
+      font-size: 14px;
+      letter-spacing: 0;
+    }    
+    .sticky-cart-product-price .price__container .price__sale .price-item--regular{
+      color: rgba(var(--color-foreground), .5);
+    }
+
+    .sticky-cart-bar .sticky-cart-product-price .badge {
+      display: none;
+    }
+    .sticky-cart-form {
+      display: flex;
+      align-items: center;
+    }
+    .sticky-cart-add-button {
+      background-color: black;
+      color: white;
+      padding: 14px 30px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      text-transform: uppercase;
+      font-weight: 600;
+      min-width: max-content;
+    }
+    @media (max-width: 768px) {
+      .sticky-cart-bar {
+        padding: 10px;
+      }
+      .sticky-cart-product-title {
+        font-size: 16px;
+      }
+      .sticky-cart-add-button {
+        padding: 14px 30px;
+      }
+    }
+    @media (max-width: 480px) {
+      .sticky-cart-product-title {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+  {% endstyle %}
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const stickyCartBar = document.querySelector('.sticky-cart-bar');
+      const productForm = document.querySelector('.product-form');
+      const footer = document.querySelector('footer, .footer');
+      const addToCart = document.querySelector('.sticky-cart-add-button');
+      const targetAddToCart = document.querySelector('.product-form__submit');
+
+      if (stickyCartBar && productForm) {
+        const updateStickyState = function () {
+          const formRect = productForm.getBoundingClientRect();
+          const footerVisible = footer ? footer.getBoundingClientRect().top < window.innerHeight : false;
+
+          if (formRect.bottom < 0 && !footerVisible) {
+            stickyCartBar.classList.add('is-sticky');
+          } else {
+            stickyCartBar.classList.remove('is-sticky');
+          }
+        };
+
+        updateStickyState();
+        window.addEventListener('scroll', updateStickyState, { passive: true });
+        window.addEventListener('resize', updateStickyState);
+      }
+      addToCart?.addEventListener('click', function () {
+        targetAddToCart.click();
+      });
+    });
+  </script>
+{% endif %}

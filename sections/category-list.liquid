@@ -1,0 +1,262 @@
+{% if section.blocks.size > 0 %}
+  {{ 'shop-category-section.css' | asset_url | stylesheet_tag }}
+  {%- style -%}
+    .section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+
+    .section-{{ section.id }} .category-list-slider .category-text-info::before {
+      back ground-color: {{ section.settings.card_overlay }};
+      Opacity: {{ section.settings.card_overlay_opacity }}%;
+    }
+    .section-{{ section.id }} .category-list-slider .category-text-info h4 {
+      color: {{ section.settings.card_overlay_text }};
+    }
+
+    @media screen and (min-width: 750px) {
+      .section-{{ section.id }} {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+  {%- endstyle -%}
+  <div class="shop-category-section section-{{ section.id }} color-{{ section.settings.color_scheme }}">
+    <div class="page-width">
+      <div class="category-list-slider swiper">
+        <div class="top-header-main{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+          {% if section.settings.title != blank %}
+            <div class="section-header">
+              <h2 class="section-title {{ section.settings.header_size }}">{{ section.settings.title }}</h2>
+            </div>
+          {% endif %}
+          <div class="category-swiper-controls{% if section.blocks.size < 4 %}{% if section.blocks.size == 1 %} hidden{% else %} desktop-hide{% endif %}{% endif %}">
+            <div class="swiper-btn-prev">
+              {{ 'testimonial-left-arrow.svg' | inline_asset_content | strip }}
+            </div>
+            <div class="swiper-btn-next">
+              {{ 'testimonial-right-arrow.svg' | inline_asset_content | strip }}
+            </div>
+          </div>
+        </div>
+        <div class="swiper-wrapper">
+          {% for block in section.blocks %}
+            <div class="swiper-slide category-slide">
+              <div class="category-card{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+                {% assign collection = block.settings.collection %}
+                {% if collection != blank %}
+                  {% assign collection_image = block.settings.collection_image | default: collection.featured_image %}
+                  <a
+                    href="{{ collection.url }}"
+                    class="category-list-item"
+                    data-block-id="block-{{ block.id }}"
+                  >
+                    <div class="image-title-main">
+                      <div class="image-top">
+                        {% if collection_image != blank %}
+                          {%
+                            render 'image-element'
+                            , image: collection_image
+                            , widths: '300, 400, 500, 600, 700'
+                            , sizes: '(max-width: 989px) 83vw, 25vw',
+                            , class: 'category-image'
+                          %}
+                        {% else %}
+                          {{ 'image' | placeholder_svg_tag: 'placeholder-collection-image' }}
+                        {% endif %}
+                      </div>
+                      <div class="category-text-info">
+                        <h4>
+                          {% if block.settings.custom_title != blank %}
+                            {{ block.settings.custom_title }}
+                          {% else %}
+                            {{ collection.title }}
+                          {% endif %}
+                        </h4>
+                      </div>
+                    </div>
+                  </a>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const swiperEl = document.querySelector('.section-{{ section.id }} .category-list-slider');
+      if (!swiperEl) return;
+
+      const imageSwiper = new Swiper(swiperEl, {
+        loop: false,
+        slidesPerView: 1.1,
+        centeredSlides: false,
+        spaceBetween: 16,
+        navigation: {
+          nextEl: '.section-{{ section.id }} .swiper-btn-next',
+          prevEl: '.section-{{ section.id }} .swiper-btn-prev',
+        },
+        mousewheel: {
+          forceToAxis: true,
+          releaseOnEdges: true,
+        },
+        observer: true,
+        observeParents: true,
+        breakpoints: {
+          769: {
+            slidesPerView: 2.7,
+            spaceBetween: 20,
+          },
+          1024: {
+            slidesPerView: 3.7,
+            spaceBetween: 20,
+          },
+        },
+      });
+    });
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Shop by Category",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Shop by Category"
+    },
+    {
+      "type": "select",
+      "id": "header_size",
+      "label": "Heading Size",
+      "options": [
+        {
+          "value": "h4",
+          "label": "Medium"
+        },
+        {
+          "value": "h3",
+          "label": "Regular"
+        },
+        {
+          "value": "h2",
+          "label": "Large"
+        },
+        {
+          "value": "h1",
+          "label": "Extra Large"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "color",
+      "id": "card_overlay",
+      "label": "Card Overlay",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "card_overlay_opacity",
+      "label": "Card Overlay Opacity",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 35
+    },
+    {
+      "type": "color",
+      "id": "card_overlay_text",
+      "label": "Card Overlay Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "For Desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "For Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "label": "Padding Top",
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "label": "Padding Bottom",
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "collection_image",
+          "label": "Collection Image"
+        },
+        {
+          "type": "text",
+          "id": "custom_title",
+          "label": "Custom Title"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop by Category"
+    }
+  ]
+}
+{% endschema %}

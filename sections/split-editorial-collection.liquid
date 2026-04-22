@@ -1,0 +1,329 @@
+{{ 'split-editorial-collection.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .split-editorial-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .split-editorial-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<div class="split-editorial-section split-editorial-{{ section.id }} color-{{ section.settings.section_color_scheme }}">
+  <div class="page-width">
+    <div class="split-editorial-wrapper">
+      <div class="split-editorial-grid">
+        <div class="split-editorial-left{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+          {% if section.settings.heading != blank %}
+            <div class="split-editorial-heading-wrapper">
+              <h2 class="split-editorial-heading {{ section.settings.header_size }} horizontal-align-{{ section.settings.horizontal_content_alignment }}">
+                {{ section.settings.heading }}
+              </h2>
+            </div>
+          {% endif %}
+
+          <div class="split-editorial-left-image-wrapper">
+            {% if section.settings.left_image != blank %}
+              {% render 'image-element',
+                image: section.settings.left_image,
+                image_class: 'split-editorial-left-image',
+                widths: '328, 475, 550, 750, 1100, 1324',
+                sizes: '(max-width: 989px) 92vw, 46vw'
+              %}
+            {% else %}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'split-editorial-placeholder placeholder-image' }}
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="split-editorial-right">
+          {% if section.settings.right_top_image != blank %}
+            <div class="split-editorial-top-image{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+              {% render 'image-element',
+                image: section.settings.right_top_image,
+                image_class: 'split-editorial-small-image',
+                widths: '300, 375, 550, 750, 928',
+                sizes: '(max-width: 989px) 83vw, 32vw'
+              %}
+            </div>
+          {% endif %}
+
+          {% if section.blocks.size > 0 %}
+            <div
+              class="
+                split-editorial-content
+                horizontal-align-{{ section.settings.horizontal_content_alignment }}
+                {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}
+              "
+            >
+              <div class="split-editorial-content-box">
+                {% for block in section.blocks %}
+                  {%- case block.type -%}
+                    {%- when 'title' -%}
+                      {% if block.settings.title != blank %}
+                        <div
+                          class="split-editorial-heading {{ block.settings.header_size }}"
+                          {{ block.shopify_attributes }}
+                        >
+                          {{ block.settings.title }}
+                        </div>
+                      {% endif %}
+
+                    {%- when 'description' -%}
+                      {% if block.settings.description != blank %}
+                        <div class="split-editorial-description rte" {{ block.shopify_attributes }}>
+                          {{ block.settings.description }}
+                        </div>
+                      {% endif %}
+
+                    {%- when 'button' -%}
+                      {% if block.settings.button_label != blank and block.settings.button_url != blank %}
+                        <div class="split-editorial-button-wrapper" {{ block.shopify_attributes }}>
+                          <a
+                            href="{{ block.settings.button_url }}"
+                            class="button {{ block.settings.button_style }}"
+                          >
+                            {{ block.settings.button_label | escape }}
+                          </a>
+                        </div>
+                      {% endif %}
+                  {%- endcase -%}
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Split Editor Collection",
+  "tag": "section",
+  "class": "split-editorial-collection",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "section_color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section heading",
+      "default": "Editorial Collection"
+    },
+    {
+      "type": "select",
+      "id": "header_size",
+      "label": "Title size",
+      "options": [
+        {
+          "value": "h4",
+          "label": "Medium"
+        },
+        {
+          "value": "h3",
+          "label": "Regular"
+        },
+        {
+          "value": "h2",
+          "label": "Large"
+        },
+        {
+          "value": "h1",
+          "label": "Extra large"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "image_picker",
+      "id": "left_image",
+      "label": "Left large image",
+      "info": "Recommended size: 1200x1600px"
+    },
+    {
+      "type": "image_picker",
+      "id": "right_top_image",
+      "label": "Right top image",
+      "info": "Recommended size: 800x600px"
+    },
+    {
+      "type": "header",
+      "content": "Content alignment"
+    },
+    {
+      "type": "select",
+      "id": "horizontal_content_alignment",
+      "label": "Horizontal alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left",
+      "info": "Align content horizontally within the right column"
+    },
+    {
+      "type": "header",
+      "content": "Desktop padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Mobile padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "title",
+      "name": "Title",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "title",
+          "label": "Title",
+          "default": "<p>Featured collection</p>"
+        },
+        {
+          "type": "select",
+          "id": "header_size",
+          "label": "Title size",
+          "options": [
+            {
+              "value": "h4",
+              "label": "Medium"
+            },
+            {
+              "value": "h3",
+              "label": "Regular"
+            },
+            {
+              "value": "h2",
+              "label": "Large"
+            },
+            {
+              "value": "h1",
+              "label": "Extra large"
+            }
+          ],
+          "default": "h2"
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "Description",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description",
+          "default": "<p>Describe your collection, products, or brand story here</p>"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Shop now"
+        },
+        {
+          "type": "url",
+          "id": "button_url",
+          "label": "Button link"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "Button style",
+          "options": [
+            {
+              "value": "button--primary",
+              "label": "Primary"
+            },
+            {
+              "value": "button--secondary",
+              "label": "Secondary"
+            }
+          ],
+          "default": "button--primary"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Split Editor Collection"
+    }
+  ]
+}
+{% endschema %}

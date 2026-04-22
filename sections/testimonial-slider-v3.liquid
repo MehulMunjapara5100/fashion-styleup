@@ -1,0 +1,304 @@
+{{ 'testimonial-slider-v3.css' | asset_url | stylesheet_tag }}
+
+{%- if section.blocks.size > 0 -%}
+  {%- style -%}
+    .section-{{ section.id }}-v3 {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+    .section-{{ section.id }}-v3 .testimonial-v3__author-row .verified-content {
+      color: {{ section.settings.badge_color }};
+    }
+    .section-{{ section.id }}-v3 .testimonial-v3__stars {
+      color: {{ section.settings.rating_star_color }};
+    }
+    @media screen and (min-width: 750px) {
+      .section-{{ section.id }}-v3 {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+  {%- endstyle -%}
+
+  <div class="testimonial-v3 section-{{ section.id }}-v3 color-{{ section.settings.color_scheme }} {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+    <div class="page-width">
+      <div class="testimonial-v3__wrapper">
+        <div class="testimonial-v3__main">
+          <div class="testimonial-v3__left">
+            <div class="testimonial-v3__slider swiper">
+              <div class="swiper-wrapper">
+                {%- for block in section.blocks -%}
+                  <div class="swiper-slide" {{ block.shopify_attributes }}>
+                    <div class="testimonial-v3__content">
+                      {%- if block.settings.title != blank -%}
+                        <h2 class="testimonial-v3__title">{{ block.settings.title | escape }}</h2>
+                      {%- endif -%}
+
+                      {%- if block.settings.rating != blank -%}
+                        <div class="testimonial-v3__stars">
+                          <ul class="review">
+                            {%- for i in (1..5) -%}
+                              {%- if i <= block.settings.rating -%}
+                                <li class="star-icon active">
+                                  {{ 'star-icon.svg' | inline_asset_content }}
+                                </li>
+                              {%- else -%}
+                                <li class="star-icon ">
+                                  {{ 'star-icon.svg' | inline_asset_content }}
+                                </li>
+                              {%- endif -%}
+                            {%- endfor -%}
+                          </ul>
+                        </div>
+                      {%- endif -%}
+
+                      {%- if block.settings.text != blank -%}
+                        <div class="testimonial-v3__text rte">{{ block.settings.text }}</div>
+                      {%- endif -%}
+
+                      <div class="testimonial-v3__author-row">
+                        {%- if block.settings.author != blank -%}
+                          <p class="author-name">{{ block.settings.author | escape }}</p>
+                        {%- endif -%}
+                        {%- if block.settings.verified_buyer -%}
+                          <div class="verified-content">
+                            <span class="verified-badge">
+                              {{ 'verified-svg-icon.svg' | inline_asset_content | strip }}
+                            </span>
+                            {%- if block.settings.verified_text != blank -%}
+                              <span class="verified-text">{{ block.settings.verified_text }}</span>
+                            {%- endif -%}
+                          </div>
+                        {%- endif -%}
+                      </div>
+                    </div>
+                  </div>
+                {%- endfor -%}
+              </div>
+            </div>
+
+            <div class="testimonial-v3__nav {% if settings.animations_reveal_on_scroll %}scroll-trigger animate--slide-in{% endif %}">
+              <button type="button" class="swiper-btn-prev-v3" aria-label="Previous testimonial">
+                {{ 'testimonial-left-arrow.svg' | inline_asset_content | strip }}
+              </button>
+              <button type="button" class="swiper-btn-next-v3" aria-label="Next testimonial">
+                {{ 'testimonial-right-arrow.svg' | inline_asset_content | strip }}
+              </button>
+            </div>
+          </div>
+
+          {%- if section.settings.side_image != blank -%}
+            <div class="testimonial-v3__image-wrapper">
+              {%- render 'image-element',
+                image: section.settings.side_image,
+                widths: '350,450,550,650,720',
+                sizes: '(max-width: 989px) 100vw, 25vw',
+                class: 'testimonial-v3__image'
+              -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function initSwiper() {
+        const section = document.querySelector('.section-{{ section.id }}-v3');
+        if (!section) return;
+
+        const swiperEl = section.querySelector('.swiper');
+        if (!swiperEl || swiperEl.swiper) return;
+
+        new Swiper(swiperEl, {
+          loop: false,
+          slidesPerView: 1,
+          spaceBetween: 10,
+          speed: 500,
+          observer: true,
+          observeParents: true,
+          watchOverflow: true,
+          navigation: {
+            nextEl: section.querySelector('.swiper-btn-next-v3'),
+            prevEl: section.querySelector('.swiper-btn-prev-v3'),
+          },
+          mousewheel: {
+            forceToAxis: true,
+            releaseOnEdges: true,
+          },
+          grabCursor: true,
+          keyboard: { enabled: true },
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSwiper);
+      } else {
+        requestAnimationFrame(initSwiper);
+        setTimeout(initSwiper, 300);
+      }
+
+      document.addEventListener('shopify:section:load', function (e) {
+        if (e.target.querySelector('.section-{{ section.id }}-v3')) {
+          initSwiper();
+        }
+      });
+
+      document.addEventListener('shopify:block:select', function (e) {
+        const targetSection = e.target.closest('.section-{{ section.id }}-v3');
+        if (!targetSection) return;
+
+        const swiperEl = targetSection.querySelector('.swiper');
+        if (!swiperEl || !swiperEl.swiper) return;
+
+        const blockEl = e.target.closest('.swiper-slide');
+        if (!blockEl) return;
+
+        swiperEl.swiper.slideTo(blockEl.dataset.swiperSlideIndex || blockEl.swiperSlideIndex || 0);
+      });
+    })();
+  </script>
+{%- endif -%}
+
+{%- schema -%}
+{
+  "name": "Testimonial slider v3",
+  "tag": "section",
+  "class": "testimonial-slider-v3",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color",
+      "id": "rating_star_color",
+      "label": "Rating Star Color",
+      "default": "#1B5E59"
+    },
+    {
+      "type": "color",
+      "id": "badge_color",
+      "label": "Badge Color",
+      "default": "#1B5E59"
+    },
+    {
+      "type": "image_picker",
+      "id": "side_image",
+      "label": "Right side image",
+      "info": "Recommended size: 800x1000px for best quality"
+    },
+    {
+      "type": "header",
+      "content": "Desktop spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Mobile spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Eldy is My Favourite Store"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Number of rating",
+          "default": 5
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Testimonial text",
+          "default": "<p>Great products and designs and such great quality, they always wash up well no matter how many times I wash them.</p>"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author name",
+          "default": "Mary Green"
+        },
+        {
+          "type": "checkbox",
+          "id": "verified_buyer",
+          "label": "Show verified buyer badge",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "verified_text",
+          "label": "Verified Text",
+          "default": "Verified Buyer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonial slider v3",
+      "blocks": [
+        {
+          "type": "testimonial"
+        }
+      ]
+    }
+  ]
+}
+{%- endschema -%}

@@ -1,0 +1,177 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "announcement_xq3grj": {
+          "type": "announcement",
+          "settings": {
+            "text": "<p> Free Shipping on All Orders <a href=\"/collections/all\" title=\"All products\">Shop the Latest Collection</a></p>",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "announcement_xq3grj"
+      ],
+      "settings": {
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "color_scheme": "scheme-18037fca-91e7-4373-9754-b0d9b79c027a",
+        "show_line_separator": false,
+        "show_social": false,
+        "enable_country_selector": false,
+        "enable_language_selector": false
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "split_banner_megamenu_bVQjFA": {
+          "type": "split-banner-megamenu",
+          "settings": {
+            "menu_title": "men",
+            "intro_heading": "<p>Thoughtfully Crafted,<strong>Modern Luxury Pieces. </strong></p>",
+            "source_menu": "footer",
+            "column_heading_1": "",
+            "column_menu_1": "",
+            "column_heading_2": "",
+            "column_menu_2": "",
+            "items_limit": 6,
+            "show_single_link_fallback": true,
+            "show_placeholder_image": true,
+            "show_banner_arrow": true,
+            "banner_image": "shopify://shop_images/how-to-style-casual-outfits-for-a-chic-everyday-look-2400x2400.webp",
+            "banner_heading": "Signature Chain Collection",
+            "banner_subheading": "A classic style that never goes out of fashion.",
+            "banner_link": "shopify://collections"
+          }
+        },
+        "collection_KLiNkU": {
+          "type": "collection",
+          "settings": {
+            "menu_title": "women",
+            "left_menu": "collection-left-menu",
+            "right_menu": "collection-right-menu"
+          }
+        },
+        "dual_promo_megamenu_7tjXkU": {
+          "type": "dual-promo-megamenu",
+          "settings": {
+            "menu_title": "Sale",
+            "column_heading_1": "Top Picks",
+            "column_menu_1": "shop",
+            "column_heading_2": "Best Sellers",
+            "column_menu_2": "shop",
+            "column_heading_3": "Editor’s Choice",
+            "column_menu_3": "shop",
+            "column_heading_4": "Just Dropped",
+            "column_menu_4": "shop",
+            "card_image_1": "shopify://shop_images/collectiion-img6.webp",
+            "card_title_1": "New Arrivals",
+            "card_url_1": "shopify://collections/accessories",
+            "card_image_2": "shopify://shop_images/3_2b2d4183-4475-4c25-8946-d84a729bb611.png",
+            "card_title_2": "Best Sellers",
+            "card_url_2": "shopify://collections/women"
+          }
+        },
+        "sidebar_grid_megamenu_HrdxJE": {
+          "type": "sidebar-grid-megamenu",
+          "settings": {
+            "menu_title": "Accessories",
+            "content_source": "collections",
+            "sidebar_collections": [
+              "accessories",
+              "men",
+              "sale",
+              "shorts",
+              "tees",
+              "women"
+            ],
+            "products_limit": 10,
+            "sidebar_menu": "main-menu",
+            "menu_items_limit": 10,
+            "active_item_index": 1,
+            "show_sidebar_icons": true,
+            "show_item_titles": true,
+            "show_placeholder_images": true,
+            "show_empty_message": true,
+            "empty_message": "No items available for this category."
+          }
+        },
+        "multi_columns_megamenu_TChrk7": {
+          "type": "multi-columns-megamenu",
+          "settings": {
+            "menu_title": "Tees",
+            "source_menu": "footer",
+            "desktop_columns": 4,
+            "columns_limit": 4,
+            "items_limit": 10,
+            "show_heading_icons": true,
+            "hide_empty_columns": true,
+            "show_single_link_fallback": false,
+            "show_empty_message": false,
+            "empty_message": "No links available."
+          }
+        }
+      },
+      "block_order": [
+        "split_banner_megamenu_bVQjFA",
+        "collection_KLiNkU",
+        "dual_promo_megamenu_7tjXkU",
+        "sidebar_grid_megamenu_HrdxJE",
+        "multi_columns_megamenu_TChrk7"
+      ],
+      "settings": {
+        "logo_position": "middle-left",
+        "mobile_logo_position": "center",
+        "menu": "main-menu",
+        "drawer_menu": "main-menu",
+        "menu_type_desktop": "mega",
+        "sticky_header_type": "on-scroll-up",
+        "show_line_separator": false,
+        "color_scheme": "scheme-1",
+        "menu_color_scheme": "scheme-1",
+        "enable_country_selector": false,
+        "enable_language_selector": false,
+        "enable_customer_avatar": true,
+        "margin_bottom": 0,
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
+    "newsletter_modal_iHpcT8": {
+      "type": "newsletter-modal",
+      "name": "Newsletter Modal",
+      "settings": {
+        "show_modal_customization": false,
+        "enable_modal": true,
+        "overlay_color": "#000000",
+        "overlay_opacity": 65,
+        "image": "shopify://shop_images/babyshop2-home-pic1_1.jpg",
+        "heading": "Sign up to our newsletter",
+        "discount_text": "10% discount when you subscribe and place your first order.",
+        "button_label": "Subscribe",
+        "disclaimer": "By completing this form you are signing up to receive our emails and can unsubscribe at any time.",
+        "delay": 4,
+        "color_scheme": ""
+      }
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "header",
+    "newsletter_modal_iHpcT8"
+  ]
+}

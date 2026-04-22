@@ -1,0 +1,169 @@
+.timeless .timeless-main {
+    display: flex;
+    align-items: center;
+    gap: 64px;
+    width: 100%;
+}
+
+.timeless .timeless-main .timeless-image-main {
+    width: 45%;
+    display: flex;
+}
+
+.timeless .timeless-main .timeless-content {
+    width: 55%;
+    padding: 64px 0px;
+}
+
+.timeless .timeless-main .timeless-content .sub-title {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0;
+}
+
+.timeless .timeless-main .timeless-image-main .main-image {
+    max-width: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.timeless .timeless-main .timeless-image-main .main-mobile-image {
+    display: none;
+    max-width: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.timeless .timeless-main .timeless-content-inner .right-image-main {
+    display: flex;
+    justify-content: end;
+    margin-top: 32px !important;
+}
+
+.timeless .timeless-main .timeless-content .title {
+    margin: 20px 0px;
+    font-weight: 400;
+    color: rgb(var(--color-heading));
+    text-transform: capitalize;
+    max-width: 656px;
+    width: 100%;
+
+}
+
+.timeless .timeless-main .timeless-content .title p {
+    margin: 0;
+    letter-spacing: inherit;
+    color: inherit;
+    line-height: 1.1;
+}
+
+.timeless .timeless-main .timeless-content .button {
+    min-width: 197px;
+    /* background-color: #231F20; */
+}
+
+.timeless .timeless-main .timeless-content-inner .right-image-main .right-image {
+    max-width: 327px;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.timeless .timeless-main .timeless-content-inner .right-image-main .right-mobile-image {
+    max-width: 327px;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+@media(max-width:1440px) {
+    .timeless .timeless-main {
+        align-items: unset;
+    }
+}
+
+@media(max-width:1200px) {
+    .timeless .timeless-main {
+        gap: 32px;
+    }
+
+    .timeless .timeless-main .timeless-content {
+        padding: 40px 0px;
+    }
+}
+
+@media(max-width:989px) {
+    .timeless .timeless-main {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .timeless .timeless-main .timeless-image-main {
+        width: 100%;
+    }
+
+    .timeless .timeless-main .timeless-content {
+        width: 100%;
+    }
+
+    .timeless .timeless-main .timeless-content {
+        padding: 32px 0px 32px 20px;
+    }
+
+    .timeless .timeless-main .timeless-content-inner .right-image-main {
+        margin-top: 55px;
+    }
+
+    .timeless .timeless-main .timeless-image-main .main-image {
+        display: none;
+    }
+
+    .timeless .timeless-main .timeless-image-main .main-mobile-image {
+        display: block;
+    }
+
+    .timeless .timeless-main .timeless-content-inner .right-image-main .right-image {
+        display: none;
+    }
+
+    .timeless .timeless-main .timeless-content-inner .right-image-main .right-mobile-image {
+        display: block;
+    }
+}
+
+@media(max-width:768px) {
+
+    .timeless .timeless-main .timeless-content {
+        padding: 32px 0px 32px 16px;
+    }
+
+    .timeless .timeless-main .timeless-content .title {
+        font-size: 34px;
+        margin: 16px 0px;
+        padding-right: 16px;
+        letter-spacing: -0.02em;
+    }
+
+    .timeless .timeless-main .timeless-content .button {
+        min-width: 154px;
+    }
+
+    .timeless .timeless-main .timeless-content-inner .right-image-main {
+        margin-top: 16px !important;
+    }
+
+    .timeless .timeless-main .timeless-content-inner .right-image-main .right-image {
+        max-width: 190px;
+    }
+
+    .timeless .timeless-main .timeless-content-inner .right-image-main .right-mobile-image {
+        max-width: 190px;
+    }
+
+}

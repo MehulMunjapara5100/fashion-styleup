@@ -1,0 +1,106 @@
+{% comment %}
+  Renders a swatch component.
+  Accepts:
+  - swatch: {Object} a swatch object
+  - shape: {String} swatch shape. Accepts 'square', defaults to circle.
+  - swatch_name: {String} optional fallback color name/hex when swatch data is missing.
+
+  Usage:
+  {% render 'swatch',
+    swatch: value.swatch
+    shape: 'square'
+  %}
+{% endcomment %}
+
+{%- liquid
+  assign swatch_value = null
+  assign fallback_name = swatch_name | default: '' | strip
+  assign fallback_normalized = fallback_name | downcase | replace: '-', ' ' | replace: '_', ' ' | replace: '/', ' '
+  assign fallback_compact = fallback_normalized | replace: ' ', ''
+
+  if swatch and swatch.image
+    assign image_url = swatch.image | image_url: width: 50
+    assign swatch_value = 'url(' | append: image_url | append: ')'
+    assign swatch_focal_point = swatch.image.presentation.focal_point
+  elsif swatch and swatch.color
+    assign swatch_value = 'rgb(' | append: swatch.color.rgb | append: ')'
+  elsif fallback_name != blank
+    if fallback_name contains '#'
+      assign swatch_value = fallback_name
+    elsif fallback_name contains 'rgb('
+      assign swatch_value = fallback_name
+    else
+      case fallback_compact
+        when 'black'
+          assign swatch_value = '#1f1b20'
+        when 'white'
+          assign swatch_value = '#f5f5f5'
+        when 'grey', 'gray'
+          assign swatch_value = '#b8b8b8'
+        when 'pink'
+          assign swatch_value = '#d8a0a4'
+        when 'teal'
+          assign swatch_value = '#1e736e'
+        when 'peach'
+          assign swatch_value = '#efb38e'
+        when 'red'
+          assign swatch_value = '#c84646'
+        when 'blue'
+          assign swatch_value = '#4a76c9'
+        when 'green'
+          assign swatch_value = '#2f8b57'
+        when 'yellow'
+          assign swatch_value = '#e2b948'
+        when 'orange'
+          assign swatch_value = '#e99953'
+        when 'purple'
+          assign swatch_value = '#7f63b8'
+        when 'brown'
+          assign swatch_value = '#7a5439'
+        when 'beige', 'nude'
+          assign swatch_value = '#d6c0a6'
+        when 'gold'
+          assign swatch_value = '#c79b3b'
+        when 'silver'
+          assign swatch_value = '#bfc2c8'
+        when 'navy'
+          assign swatch_value = '#2c3a67'
+        when 'maroon'
+          assign swatch_value = '#6e2633'
+        when 'cream'
+          assign swatch_value = '#efe6d3'
+        else
+          if fallback_normalized contains 'gold'
+            assign swatch_value = '#c79b3b'
+          elsif fallback_normalized contains 'silver'
+            assign swatch_value = '#bfc2c8'
+          elsif fallback_normalized contains 'pink'
+            assign swatch_value = '#d8a0a4'
+          elsif fallback_normalized contains 'grey' or fallback_normalized contains 'gray'
+            assign swatch_value = '#b8b8b8'
+          elsif fallback_normalized contains 'teal'
+            assign swatch_value = '#1e736e'
+          elsif fallback_normalized contains 'peach'
+            assign swatch_value = '#efb38e'
+          elsif fallback_normalized contains 'blue'
+            assign swatch_value = '#4a76c9'
+          elsif fallback_normalized contains 'green'
+            assign swatch_value = '#2f8b57'
+          elsif fallback_normalized contains 'red'
+            assign swatch_value = '#c84646'
+          else
+            assign swatch_value = fallback_compact
+          endif
+      endcase
+    endif
+  endif
+-%}
+
+<span
+  {% if swatch_value %}
+    class="swatch{% if shape == 'square' %} swatch--square{% endif %}"
+    style="--swatch--background: {{ swatch_value }};{% if swatch_focal_point %} --swatch-focal-point: {{ swatch_focal_point }};{% endif %}"
+  {% else %}
+    class="swatch swatch--unavailable{% if shape == 'square' %} swatch--square{% endif %}"
+  {% endif %}
+></span>

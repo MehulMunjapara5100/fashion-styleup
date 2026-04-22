@@ -1,0 +1,267 @@
+{% if section.blocks.size > 0 %}
+  {{ 'testimonial-slider-section.css' | asset_url | stylesheet_tag }}
+  {%- style -%}
+    .section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top_mobile}}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile}}px;
+    }
+
+    @media screen and (min-width: 750px) {
+      .section-{{ section.id }} {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+  {%- endstyle -%}
+  <div class="testimonial-slider-section section-{{ section.id }} color-{{ section.settings.color_scheme }}">
+    <div class="page-width">
+      <div class="testimonial-slider">
+        <div class="top-header-main {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+          <div class="section-header">
+            <h2 class="{{ section.settings.header_size }}">{{ section.settings.title }}</h2>
+          </div>
+          <div class="testimonial-swiper-controls desktop">
+            <div class="swiper-btn-prev">
+              {{ 'testimonial-left-arrow.svg' | inline_asset_content }}
+            </div>
+            <div class="swiper-btn-next">
+              {{ 'testimonial-right-arrow.svg' | inline_asset_content }}
+            </div>
+          </div>
+        </div>
+        <div class="swiper-wrapper">
+          {% for block in section.blocks %}
+            <div class="swiper-slide testimonial-slide">
+              <div class="testimonial-card {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+                {% if block.settings.rating_image != blank
+                  or block.settings.text != blank
+                  or block.settings.title != blank
+                %}
+                  <div class="content-wrapper">
+                    {% if block.settings.rating_image != blank %}
+                      <div class="rating-image-main">
+                        {%- render 'image-element',
+                          image: block.settings.rating_image,
+                          widths: '50, 60, 70, 80, 90',
+                          sizes: '100vw',
+                          class: 'rating-image'
+                        -%}
+                      </div>
+                    {% endif %}
+                    {% if block.settings.text != blank %}
+                      <div class="testimonial-text">
+                        {{ block.settings.text }}
+                      </div>
+                    {% endif %}
+                    {% if block.settings.title != blank or block.settings.verified_buyer %}
+                      <div class="verified-buyer-main">
+                        {% if block.settings.title != blank %}
+                          <h2 class="customer-title">
+                            {{ block.settings.title }}
+                          </h2>
+                        {% endif %}
+                        {% if block.settings.verified_buyer %}
+                          <p class="verified-buyer">
+                            {{ 'icon-verified-buyer.svg' | inline_asset_content }}
+                          </p>
+                        {% endif %}
+                      </div>
+                    {% endif %}
+                  </div>
+                {% endif %}
+                {% if block.settings.product != blank %}
+                  {% assign product = block.settings.product %}
+                  <a class="product-link" href="{{ product.url }}">
+                    <div class="product-main">
+                      <div class="testimonial-product-image">
+                        {%- render 'image-element',
+                          image: product.images.first,
+                          widths: '250, 280, 310, 340, 370',
+                          sizes: '(max-width: 749px) 100vw, 50vw',
+                          class: 'product-image'
+                        -%}
+                      </div>
+                      <div class="product-name">{{ product.title }}</div>
+                    </div>
+                  </a>
+                {% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+        <div class="testimonial-swiper-controls mobile {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+          <div class="swiper-btn-prev">
+            {{ 'testimonial-left-arrow.svg' | inline_asset_content }}
+          </div>
+          <div class="swiper-btn-next">
+            {{ 'testimonial-right-arrow.svg' | inline_asset_content }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const swiperEl = document.querySelector('.section-{{ section.id }} .testimonial-slider');
+      if (!swiperEl) return;
+
+      const imageSwiper = new Swiper(swiperEl, {
+        loop: true,
+        slidesPerView: 1,
+        centeredSlides: false,
+        spaceBetween: 16,
+        observer: true,
+        observeParents: true,
+        navigation: {
+          nextEl: '.section-{{ section.id }} .swiper-btn-next',
+          prevEl: '.section-{{ section.id }} .swiper-btn-prev',
+        },
+        mousewheel: {
+          forceToAxis: true,
+          releaseOnEdges: true,
+        },
+        breakpoints: {
+          750: {
+            slidesPerView: 2.1,
+            spaceBetween: 24,
+          },
+          1200: {
+            slidesPerView: 3.1,
+            spaceBetween: 32,
+          },
+        },
+      });
+    });
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Testimonial Slider",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Over 2,000 Happy Customers"
+    },
+    {
+      "type": "select",
+      "id": "header_size",
+      "label": "Heading Size",
+      "options": [
+        {
+          "label": "Medium",
+          "value": "h4"
+        },
+        {
+          "label": "Regular",
+          "value": "h3"
+        },
+        {
+          "label": "Large",
+          "value": "h2"
+        },
+        {
+          "label": "Extra Large",
+          "value": "h1"
+        }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "header",
+      "content": "For Desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 36
+    },
+    {
+      "type": "header",
+      "content": "For Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "label": "Padding Top",
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "label": "Padding Bottom",
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "rating_image",
+          "label": "Rating Image"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "checkbox",
+          "id": "verified_buyer",
+          "label": "Verified buyer",
+          "default": true
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonial Slider"
+    }
+  ]
+}
+{% endschema %}

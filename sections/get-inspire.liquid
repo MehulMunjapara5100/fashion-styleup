@@ -1,0 +1,124 @@
+{% if section.settings.heading != blank or section.blocks.size > 0 %}
+  <div class="community-feed-section--{{ section.id }}">
+    <div class="page-width">
+      <div class="community-feed-section-main">
+        <div class="community-feed-section-header">
+          {% if section.settings.heading != blank %}
+            <h2 class="heading-container h2">
+              {{ section.settings.heading }}
+            </h2>
+          {% endif %}
+        </div>
+        {% if section.blocks.size > 0 %}
+          <div class="community-content-container">
+            <div class="swiper community-feed-swiper">
+              <div class="swiper-wrapper">
+                {% for block in section.blocks %}
+                  {% case block.type %}
+                    {% when 'community_post' %}
+                      {% if block.settings.poster_image != blank %}
+                        <div class="community-post-card swiper-slide">
+                          <div class="posted-image-container">
+                            {% render 'image-element',
+                              image: block.settings.poster_image,
+                              class: 'poster-image',
+                              widths: '270,340,400,540,750,900,1080',
+                              sizes: '(max-width:749px) 75vw, 23.5vw'
+                            %}
+                          </div>
+                        </div>
+                      {% endif %}
+                  {% endcase %}
+                {% endfor %}
+              </div>
+              <div class="collection-swiper-controls">
+                <div class="swiper-button-prev">
+                  {{ 'right-arrow-icon.svg' | inline_asset_content }}
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next">
+                  {{ 'left-arrow-icon.svg' | inline_asset_content }}
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% if section.blocks.size > 0 %}
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const communityFeedSectionEle = document.querySelector('.community-feed-section--{{ section.id }}');
+        const communityPostsSwiperEle = communityFeedSectionEle.querySelector('.community-feed-swiper');
+        const communityPostsSwiper = new Swiper(communityPostsSwiperEle, {
+          slidesPerView: 1.25,
+          spaceBetween: 4,
+          arrow: false,
+          dot: false,
+          mousewheel: {
+            forceToAxis: true,
+            releaseOnEdges: true,
+          },
+          breakpoints: {
+            576: {
+              slidesPerView: 2,
+              spaceBetween: 10,
+            },
+            749: {
+              slidesPerView: 3,
+              spaceBetween: 10,
+            },
+            989: {
+              slidesPerView: 4,
+              spaceBetween: 10,
+            },
+          },
+          navigation: {
+            nextEl: communityPostsSwiperEle.querySelector('.swiper-button-next'),
+            prevEl: communityPostsSwiperEle.querySelector('.swiper-button-prev'),
+          },
+          pagination: {
+            el: communityPostsSwiperEle.querySelector('.swiper-pagination'),
+            clickable: true,
+          },
+        });
+      });
+    </script>
+  {% endif %}
+{% endif %}
+{% schema %}
+{
+  "name": "Get Inspired",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "label": "Subheading"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "community_post",
+      "name": "Community Post",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "poster_image",
+          "label": "Poster Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Get Inspired"
+    }
+  ]
+}
+{% endschema %}

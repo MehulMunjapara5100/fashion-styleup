@@ -1,0 +1,464 @@
+{{ 'hero-banner-v4-section.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  .hero-banner-v4-{{ section.id }} {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+
+  {% for block in section.blocks %}
+    {% assign overlay_alpha = block.settings.overlay_opacity | times: 0.01 %}
+    .hero-banner-v4__slide--{{ block.id }} .banner-content-main {
+      padding-top: {{ block.settings.padding_top_mobile }}px;
+      padding-bottom: {{ block.settings.padding_bottom_mobile }}px;
+      background-color: {{ block.settings.overlay_color | color_modify: 'alpha', overlay_alpha }};
+    }
+  {% endfor %}
+
+  @media screen and (min-width: 750px) {
+    .hero-banner-v4-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+
+    {% for block in section.blocks %}
+      .hero-banner-v4__slide--{{ block.id }} .banner-content-main {
+        padding-top: {{ block.settings.padding_top }}px;
+        padding-bottom: {{ block.settings.padding_bottom }}px;
+      }
+    {% endfor %}
+  }
+{%- endstyle -%}
+
+<div class="hero-banner-v4-section hero-banner-v4-section--{{ section.id }} color-{{ section.settings.section_color_scheme }}">
+  <div class="hero-banner-v4__slider swiper">
+    <div class="swiper-wrapper">
+      {% for block in section.blocks %}
+        <div class="hero-banner-v4__slide hero-banner-v4__slide--{{ block.id }} swiper-slide" data-slide-index="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+          <div class="hero-wrapper">
+            <div class="hero-banner-img{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+              {% if block.settings.image != blank %}
+                {% assign mobile_image = block.settings.mobile_image | default: block.settings.image %}
+                {% render 'image-element',
+                  image: block.settings.image,
+                  class: 'desktop-banner-image mobile-hide',
+                  widths: '1,360,540,720,920,1120,1320,1520,1720,1920,2120,2320,2520',
+                  sizes: '100vw'
+                %}
+                {% render 'image-element',
+                  image: mobile_image,
+                  class: 'mobile-banner-image desktop-hide',
+                  widths: '1,360,540,720',
+                  sizes: '(max-width: 989px) 100vw'
+                %}
+              {% else %}
+                {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-image' }}
+              {% endif %}
+            </div>
+
+            <div class="banner-content-main hero-banner-v4-{{ section.id }} color-{{ block.settings.color_scheme }}">
+              <div class="page-width">
+                <div class="hero-banner-content{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %} vertical-align-{{ section.settings.vertical_content_alignment }} horizontal-align-{{ section.settings.horizontal_content_alignment }}">
+                  <div class="hbc-box">
+                    <div class="block-text-main">
+                      {% if block.settings.title != blank %}
+                        <h2 class="title {{ block.settings.header_size }}">{{ block.settings.title }}</h2>
+                      {% endif %}
+
+                      {% if block.settings.description != blank %}
+                        <div class="description">{{ block.settings.description }}</div>
+                      {% endif %}
+
+                      {% if block.settings.button_label != blank and block.settings.button_url != blank %}
+                        <div class="hero-button-wrapper">
+                          <a class="button {{ block.settings.button_style }}" href="{{ block.settings.button_url }}">
+                            {{- block.settings.button_label -}}
+                          </a>
+                        </div>
+                      {% endif %}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if section.blocks.size > 1 and section.settings.show_arrows %}
+      <div class="swiper-button-prev hero-banner-v4__arrow">{{ 'right-arrow-icon.svg' | inline_asset_content }}</div>
+      <div class="swiper-button-next hero-banner-v4__arrow">{{ 'left-arrow-icon.svg' | inline_asset_content }}</div>
+    {% endif %}
+
+    {% if section.blocks.size > 1 and section.settings.show_pagination %}
+      <div class="swiper-pagination hero-banner-v4__pagination"></div>
+    {% endif %}
+  </div>
+</div>
+
+{% if section.blocks.size > 1 %}
+  <script>
+    (() => {
+      const id = '{{ section.id }}';
+      const initSlider = (root = document) => {
+        const section = root.matches?.(`.hero-banner-v4-section--${id}`) ? root : root.querySelector?.(`.hero-banner-v4-section--${id}`);
+        const slider = section?.querySelector('.hero-banner-v4__slider');
+        if (!slider || typeof Swiper === 'undefined') return;
+
+        if (slider.swiper) return slider.swiper.update(), slider.swiper;
+
+        return new Swiper(slider, {
+          slidesPerView: 1, speed: 700, autoHeight: false, watchOverflow: true, observer: true, observeParents: true, roundLengths: true,
+          loop: {{ section.settings.enable_loop | json }},
+          navigation: {{ section.settings.show_arrows | json }} ? { nextEl: slider.querySelector('.swiper-button-next'), prevEl: slider.querySelector('.swiper-button-prev') } : false,
+          pagination: {{ section.settings.show_pagination | json }} ? { el: slider.querySelector('.swiper-pagination'), clickable: true } : false,
+          autoplay: {{ section.settings.enable_autoplay | json }} ? { delay: {{ section.settings.autoplay_delay | times: 1000 }}, disableOnInteraction: false, pauseOnMouseEnter: true } : false
+        });
+      };
+
+      const onReady = () => requestAnimationFrame(() => initSlider());
+      document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', onReady, {once: true}) : onReady();
+
+      const evts = {
+        'shopify:section:load': e => e.detail.sectionId === id && onReady(),
+        'shopify:section:unload': e => {
+          if (e.detail.sectionId !== id) return;
+          e.target.querySelector('.hero-banner-v4__slider')?.swiper?.destroy(true, true);
+          Object.entries(evts).forEach(([evt, cb]) => document.removeEventListener(evt, cb));
+        },
+        'shopify:block:select': e => {
+          const slide = e.target.closest(`.hero-banner-v4-section--${id} .hero-banner-v4__slide`);
+          if (!slide) return;
+          const swiper = initSlider();
+          if (swiper) {
+            swiper.autoplay?.stop();
+            const idx = Number(slide.dataset.slideIndex) || 0;
+            (swiper.params.loop && swiper.slideToLoop) ? swiper.slideToLoop(idx) : swiper.slideTo(idx);
+          }
+        },
+        'shopify:block:deselect': e => e.target.closest(`.hero-banner-v4-section--${id}`) && {{ section.settings.enable_autoplay | json }} && initSlider()?.autoplay?.start()
+      };
+
+      Object.entries(evts).forEach(([evt, cb]) => document.addEventListener(evt, cb));
+    })();
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Hero Banner V4",
+  "tag": "section",
+  "class": "hero-banner-v4",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "section_color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Vertical Content Alignment"
+    },
+    {
+      "type": "select",
+      "id": "vertical_content_alignment",
+      "label": "Vertical Content Alignment",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "middle",
+          "label": "Middle"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "middle"
+    },
+    {
+      "type": "header",
+      "content": "Horizontal Content Alignment"
+    },
+    {
+      "type": "select",
+      "id": "horizontal_content_alignment",
+      "label": "Horizontal Content Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Slider"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_loop",
+      "label": "Enable loop",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_autoplay",
+      "label": "Enable autoplay",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_delay",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Autoplay speed",
+      "default": 5
+    },
+    {
+      "type": "checkbox",
+      "id": "show_arrows",
+      "label": "Show arrows",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pagination",
+      "label": "Show pagination",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "For Desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 36
+    },
+    {
+      "type": "header",
+      "content": "For Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "label": "Padding Top",
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "label": "Padding Bottom",
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Mobile Image"
+        },
+        {
+          "type": "header",
+          "content": "Overlay"
+        },
+        {
+          "type": "color_scheme",
+          "id": "color_scheme",
+          "label": "Color scheme",
+          "default": "scheme-1"
+        },
+        {
+          "type": "color",
+          "id": "overlay_color",
+          "label": "Overlay color",
+          "default": "#F5EFE8"
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "label": "Overlay opacity",
+          "default": 30
+        },
+        {
+          "type": "richtext",
+          "id": "title",
+          "label": "Heading"
+        },
+        {
+          "type": "select",
+          "id": "header_size",
+          "label": "Heading Size",
+          "options": [
+            {
+              "value": "h4",
+              "label": "Medium"
+            },
+            {
+              "value": "h3",
+              "label": "Regular"
+            },
+            {
+              "value": "h2",
+              "label": "Large"
+            },
+            {
+              "value": "h1",
+              "label": "Extra Large"
+            }
+          ],
+          "default": "h2"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button Label"
+        },
+        {
+          "type": "url",
+          "id": "button_url",
+          "label": "Button Url"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "Button Style",
+          "options": [
+            {
+              "value": "button--primary",
+              "label": "Primary"
+            },
+            {
+              "value": "button--secondary",
+              "label": "Secondary"
+            }
+          ],
+          "default": "button--primary"
+        },
+        {
+          "type": "header",
+          "content": "Content spacing"
+        },
+        {
+          "type": "header",
+          "content": "Desktop"
+        },
+        {
+          "type": "range",
+          "id": "padding_top",
+          "min": 0,
+          "max": 160,
+          "step": 4,
+          "unit": "px",
+          "label": "Padding top",
+          "default": 36
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "min": 0,
+          "max": 160,
+          "step": 4,
+          "unit": "px",
+          "label": "Padding bottom",
+          "default": 36
+        },
+        {
+          "type": "header",
+          "content": "Mobile"
+        },
+        {
+          "type": "range",
+          "id": "padding_top_mobile",
+          "min": 0,
+          "max": 200,
+          "step": 2,
+          "unit": "px",
+          "label": "Padding top",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom_mobile",
+          "min": 0,
+          "max": 200,
+          "step": 2,
+          "unit": "px",
+          "label": "Padding bottom",
+          "default": 64
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Banner V4",
+      "blocks": [
+        {
+          "type": "slide"
+        },
+        {
+          "type": "slide"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

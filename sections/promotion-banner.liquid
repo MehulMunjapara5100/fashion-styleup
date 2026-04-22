@@ -1,0 +1,395 @@
+{{ 'promotion-banner.css' | asset_url | stylesheet_tag }}
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  {%- for block in section.blocks -%}
+    {%- case block.type -%}
+      {%- when 'banner_top' -%}
+        {%- if block.settings.hero_bg_color != blank and block.settings.hero_bg_color != 'rgba(0,0,0,0)' -%}
+          #PromotionBannerBlock-{{ block.id }} .promotion-banner__hero {
+            background: {{ block.settings.hero_bg_color }};
+          }
+        {%- endif -%}
+
+        {%- if block.settings.offer_bg_color != blank and block.settings.offer_bg_color != 'rgba(0,0,0,0)' -%}
+          #PromotionBannerBlock-{{ block.id }} .promotion-banner__offer {
+            background: {{ block.settings.offer_bg_color }};
+          }
+        {%- endif -%}
+      {%- when 'category' -%}
+        {%- if block.settings.bg_color != blank and block.settings.bg_color != 'rgba(0,0,0,0)' -%}
+          #PromotionBannerCategory-{{ block.id }} {
+            background: {{ block.settings.bg_color }};
+          }
+        {%- endif -%}
+    {%- endcase -%}
+  {%- endfor -%}
+{%- endstyle -%}
+
+<section
+  id="PromotionBanner-{{ section.id }}"
+  class="promotion-banner section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+>
+  <div class="page-width">
+    <div class="promotion-banner__wrap">
+      {%- assign in_categories = false -%}
+
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'banner_top' -%}
+            {%- if in_categories -%}
+              {{ '</div>' }}
+              <!-- close promotion-banner__categories -->
+              {%- assign in_categories = false -%}
+            {%- endif -%}
+
+            <!-- Banner Top Block -->
+            <div id="PromotionBannerBlock-{{ block.id }}" class="promotion-banner__top {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}" {{ block.shopify_attributes }}>
+              <!-- Hero Banner -->
+              <div class="promotion-banner__hero">
+                <div class="promotion-banner__hero-copy">
+                  {%- if block.settings.hero_title != blank -%}
+                    <h1 class="promotion-banner__hero-title" id="promotion-banner-title">
+                      {{ block.settings.hero_title }}
+                    </h1>
+                  {%- endif -%}
+                  {%- if block.settings.hero_text != blank -%}
+                    <p class="promotion-banner__hero-text">
+                      {{ block.settings.hero_text }}
+                    </p>
+                  {%- endif -%}
+                  {%- if block.settings.hero_button_label != blank -%}
+                    <a
+                      class="promotion-banner__button button"
+                      {% if block.settings.hero_button_link == blank %}
+                        role="link" aria-disabled="true"
+                      {% else %}
+                        href="{{ block.settings.hero_button_link }}"
+                      {% endif %}
+                    >
+                      {{ block.settings.hero_button_label }}{{- 'category-arrow-right.svg' | inline_asset_content -}}                      
+                    </a>
+                  {%- endif -%}
+                </div>
+                <div class="promotion-banner__hero-media" aria-hidden="true">
+                  {%- if block.settings.hero_image != blank -%}
+                    {% render 'image-element',
+                      image: block.settings.hero_image,
+                      widths: '300, 400, 500, 600',
+                      sizes: '(max-width: 749px) 80vw, 500px'
+                    %}
+                  {%- else -%}
+                    {{ 'hero-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                  {%- endif -%}
+                </div>
+              </div>
+
+              <!-- Offer Banner -->
+              <div class="promotion-banner__offer" aria-label="Special offer">
+                {%- if block.settings.offer_title != blank -%}
+                  <h2 class="promotion-banner__offer-title">{{ block.settings.offer_title }}</h2>
+                {%- endif -%}
+                {%- if block.settings.offer_subtitle != blank -%}
+                  <p class="promotion-banner__offer-subtitle">{{ block.settings.offer_subtitle }}</p>
+                {%- endif -%}
+                <div class="promotion-banner__offer-media" aria-hidden="true">
+                  {%- if block.settings.offer_image != blank -%}
+                    {% render 'image-element',
+                      image: block.settings.offer_image,
+                      widths: '150, 250, 300, 400',
+                      sizes: '(max-width: 749px) 190px, 250px'
+                    %}
+                  {%- else -%}
+                    {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                  {%- endif -%}
+                </div>
+                {%- if block.settings.offer_button_label != blank -%}
+                  <a
+                    class="promotion-banner__button button button--secondary"
+                    {% if block.settings.offer_button_link == blank %}
+                      role="link" aria-disabled="true"
+                    {% else %}
+                      href="{{ block.settings.offer_button_link }}"
+                    {% endif %}
+                  >
+                    {{ block.settings.offer_button_label }}{{- 'category-arrow-right.svg' | inline_asset_content -}}                    
+                  </a>
+                {%- endif -%}
+              </div>
+            </div>
+
+          {%- when 'category' -%}
+            {%- unless in_categories -%}
+              {{ '<div class="promotion-banner__categories">' }}
+              {%- assign in_categories = true -%}
+            {%- endunless -%}
+
+            <!-- Category Block -->
+            <div
+              id="PromotionBannerCategory-{{ block.id }}"
+              class="promotion-banner__category {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+              {{ block.shopify_attributes }}
+            >
+              <div class="promotion-banner__category-copy">
+                {%- if block.settings.title != blank -%}
+                  <h3 class="promotion-banner__category-title">{{ block.settings.title }}</h3>
+                {%- endif -%}
+                {%- if block.settings.text != blank -%}
+                  <p class="promotion-banner__category-text">{{ block.settings.text }}</p>
+                {%- endif -%}
+                {%- if block.settings.button_label != blank -%}
+                  <a
+                    class="promotion-banner__category-link"
+                    {% if block.settings.button_link == blank %}
+                      role="link" aria-disabled="true"
+                    {% else %}
+                      href="{{ block.settings.button_link }}"
+                    {% endif %}
+                  >
+                    {{ block.settings.button_label }}{{- 'category-arrow-right.svg' | inline_asset_content -}}                    
+                  </a>
+                {%- endif -%}
+              </div>
+              <div class="promotion-banner__category-media" aria-hidden="true">
+                {%- if block.settings.image != blank -%}
+                  {% render 'image-element',
+                    image: block.settings.image,
+                    widths: '100, 150, 200, 300, 400,500,600,700',
+                    sizes: '(max-width: 749px) 100vw, 162px',
+                    classes: 'promotion-banner__category-image'
+                  %}
+                {%- else -%}
+                  {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                {%- endif -%}
+              </div>
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+
+      {%- if in_categories -%}
+        {{ '</div>' }}
+        <!-- close promotion-banner__categories -->
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Promotion Banner",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Top Mobile",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding Bottom Mobile",
+      "default": 20
+    }
+  ],
+  "blocks": [
+    {
+      "type": "banner_top",
+      "name": "Banner Top",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Hero Banner"
+        },
+        {
+          "type": "text",
+          "id": "hero_title",
+          "label": "Title",
+          "default": "Our orange Collection"
+        },
+        {
+          "type": "textarea",
+          "id": "hero_text",
+          "label": "Text",
+          "default": "Montes orci platea inceptos conubia mauris lacus facilisi tincidunt cras rutrum"
+        },
+        {
+          "type": "text",
+          "id": "hero_button_label",
+          "label": "Button Label",
+          "default": "Buy Now"
+        },
+        {
+          "type": "url",
+          "id": "hero_button_link",
+          "label": "Button Link"
+        },
+        {
+          "type": "image_picker",
+          "id": "hero_image",
+          "label": "Image"
+        },
+        {
+          "type": "color",
+          "id": "hero_bg_color",
+          "label": "Background Color",
+          "default": "#dc8b4d"
+        },
+        {
+          "type": "header",
+          "content": "Offer Banner"
+        },
+        {
+          "type": "text",
+          "id": "offer_title",
+          "label": "Title",
+          "default": "Special offer"
+        },
+        {
+          "type": "text",
+          "id": "offer_subtitle",
+          "label": "Subtitle",
+          "default": "Baby slippers"
+        },
+        {
+          "type": "text",
+          "id": "offer_button_label",
+          "label": "Button Label",
+          "default": "Buy now"
+        },
+        {
+          "type": "url",
+          "id": "offer_button_link",
+          "label": "Button Link"
+        },
+        {
+          "type": "image_picker",
+          "id": "offer_image",
+          "label": "Image"
+        },
+        {
+          "type": "color",
+          "id": "offer_bg_color",
+          "label": "Background Color",
+          "default": "#d8e9f0"
+        }
+      ]
+    },
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Category Title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Suspendisse consequat sed velit amet commodo"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button Label",
+          "default": "Buy now"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "Background Color",
+          "default": "#ecf3f6"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Promotion Banner",
+      "blocks": [
+        {
+          "type": "banner_top"
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Caps & Accessories"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Shoes & Socks"
+          }
+        },
+        {
+          "type": "category",
+          "settings": {
+            "title": "Jackets & Coats"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

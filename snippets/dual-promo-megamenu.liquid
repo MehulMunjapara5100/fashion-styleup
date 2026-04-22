@@ -1,0 +1,107 @@
+{%- liquid
+  assign has_columns = false
+  assign has_cards = false
+
+  if block.settings.column_menu_1 != blank and block.settings.column_menu_1.links != blank
+    assign has_columns = true
+  endif
+  if block.settings.column_menu_2 != blank and block.settings.column_menu_2.links != blank
+    assign has_columns = true
+  endif
+  if block.settings.column_menu_3 != blank and block.settings.column_menu_3.links != blank
+    assign has_columns = true
+  endif
+  if block.settings.column_menu_4 != blank and block.settings.column_menu_4.links != blank
+    assign has_columns = true
+  endif
+
+  if block.settings.card_image_1 != blank or block.settings.card_title_1 != blank or block.settings.card_url_1 != blank
+    assign has_cards = true
+  endif
+  if block.settings.card_image_2 != blank or block.settings.card_title_2 != blank or block.settings.card_url_2 != blank
+    assign has_cards = true
+  endif
+-%}
+
+{% if has_columns or has_cards %}
+  <div
+    class="dual-promo-megamenu page-width"
+  >
+    <div class="dual-promo-megamenu__inner{% unless has_columns %} dual-promo-megamenu__inner--no-columns{% endunless %}{% unless has_cards %} dual-promo-megamenu__inner--no-cards{% endunless %}">
+      {% if has_columns %}
+        <div class="dual-promo-megamenu__columns">
+          {% for i in (1..4) %}
+            {% assign menu_key = 'column_menu_' | append: i %}
+            {% assign heading_key = 'column_heading_' | append: i %}
+            {% assign menu = block.settings[menu_key] %}
+            {% assign heading = block.settings[heading_key] %}
+            {% if menu != blank and menu.links != blank %}
+              <div class="dual-promo-megamenu__column {{ menu_key }}">
+                {% if heading != blank %}
+                  <h3 class="dual-promo-megamenu__heading">{{ heading }}</h3>
+                {% endif %}
+                <ul
+                  class="dual-promo-megamenu__links"
+                  role="list"
+                  aria-label="{{ heading |  default: 'Column links'| escape   }}"
+                >
+                  {% for item in menu.links %}
+                    <li>
+                      <a href="{{ item.url }}" class="dual-promo-megamenu__link">
+                        <span>{{ item.title | escape }}</span>
+                        <span class="dual-promo-megamenu__link-arrow" aria-hidden="true">
+                          {{ 'next-arrow-icon.svg' | inline_asset_content }}
+                        </span>
+                      </a>
+                    </li>
+                  {% endfor %}
+                </ul>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+      {% if has_cards %}
+        <div class="dual-promo-megamenu__cards">
+          {% for i in (1..2) %}
+            {% assign image_key = 'card_image_' | append: i %}
+            {% assign title_key = 'card_title_' | append: i %}
+            {% assign url_key = 'card_url_' | append: i %}
+            {% assign card_image = block.settings[image_key] %}
+            {% assign card_title = block.settings[title_key] %}
+            {% assign card_url = block.settings[url_key] %}
+            {% if card_image != blank or card_title != blank or card_url != blank %}
+              {% if card_url != blank %}
+                <a href="{{ card_url }}" class="dual-promo-megamenu__card dual-promo-megamenu__card--link">
+              {% else %}
+                <div class="dual-promo-megamenu__card">
+              {% endif %}
+              {% if card_image != blank %}
+                {% render 'image-element',
+                  image: card_image,
+                  class: 'dual-promo-megamenu__card-image',
+                  widths: '315, 420, 630',
+                  sizes: '(min-width: 990px) 22vw, 100vw',
+                  custom_priority: 'low'
+                %}
+              {% else %}
+                {{
+                  'image'
+                  | placeholder_svg_tag: 'dual-promo-megamenu__card-image dual-promo-megamenu__card-image--placeholder'
+                }}
+              {% endif %}
+              {% if card_title != blank %}
+                <span class="dual-promo-megamenu__card-label">{{ card_title }}</span>
+              {% endif %}
+              {% if card_url != blank %}
+                </a>
+              {% else %}
+                </div>
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}

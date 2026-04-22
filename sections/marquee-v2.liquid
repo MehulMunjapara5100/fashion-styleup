@@ -1,0 +1,183 @@
+{% if section.blocks.size > 0 %}
+  {{ 'marquee-section-v2.css' | asset_url | stylesheet_tag }}
+  {%- style -%}
+    .marquee-section-v2.section-{{ section.id }} .marquee-track-v2 {
+      animation: marquee calc(110s - {{ section.settings.marquee_speed }}s) linear infinite;
+      will-change: transform;
+    }
+    @keyframes marquee {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+    .marquee-section-v2 .marquee-track-v2:hover {
+      animation-play-state: paused;
+    }
+    .section-{{ section.id }} {
+      padding-top: {{ section.settings.padding_top_mobile }}px;
+      padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+
+    @media screen and (min-width: 750px) {
+      .section-{{ section.id }} {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+  {%- endstyle -%}
+  <div class="marquee-section-v2 section-{{ section.id }} color-{{ section.settings.section_color_scheme }} {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+    <div class="marquee-v2">
+      <div class="marquee-track-v2">
+        {%- capture marquee_content -%}
+          {% for block in section.blocks %}
+            {% if block.settings.image != blank %}
+              <div class="marquee-item">
+                  {% render 'image-element'
+                    , image: block.settings.image
+                    , widths: '160, 260, 360'
+                    , sizes: '(max-width: 989px) 50vw, 20vw'
+                    , class: 'marquee-image'
+                  %}
+              </div>
+              {% endif %}     
+          {% endfor %}
+        {%- endcapture -%}
+        {{ marquee_content }}
+      </div>
+    </div>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const track_v2 = document.querySelector('.section-{{ section.id }} .marquee-track-v2');
+      if (!track_v2) return;
+
+      track_v2.style.animation = 'none';
+      track_v2.style.opacity = '0';
+
+      const originalItems = Array.from(track_v2.children);
+      const viewportWidth = window.innerWidth;
+
+      let originalSetWidth = 0;
+      originalItems.forEach((item) => {
+        originalSetWidth += item.offsetWidth;
+      });
+
+      if (originalSetWidth === 0) return;
+
+      let setsNeeded = Math.ceil(viewportWidth / originalSetWidth);
+
+      if (setsNeeded % 2 !== 0) {
+        setsNeeded += 1;
+      }
+
+      track_v2.innerHTML = '';
+      originalItems.forEach((item) => track_v2.appendChild(item));
+
+      const totalSets = setsNeeded * 2;
+
+      for (let i = 1; i < totalSets; i++) {
+        originalItems.forEach((item) => {
+          track_v2.appendChild(item.cloneNode(true));
+        });
+      }
+
+      track_v2.offsetHeight;
+
+      track_v2.style.animation = '';
+      track_v2.style.opacity = '1';
+    });
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Marquee V2",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "section_color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "marquee_speed",
+      "min": 0,
+      "max": 100,
+      "step": 10,
+      "label": "Speed",
+      "default": 50,
+      "info": "Higher = Faster"
+    },
+    {
+      "type": "header",
+      "content": "For Desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "For Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "label": "Padding Top",
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "label": "Padding Bottom",
+      "unit": "px",
+      "default": 20
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marquee V2"
+    }
+  ]
+}
+{% endschema %}

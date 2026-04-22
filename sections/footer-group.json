@@ -1,0 +1,76 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "link_list_hgiEi4": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Shop",
+            "menu": "footer"
+          }
+        },
+        "link_list_ahiC7A": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Learn",
+            "menu": "learn"
+          }
+        },
+        "link_list_8WdNjy": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Support",
+            "menu": "support"
+          }
+        },
+        "newsletter_signup_awimTV": {
+          "type": "newsletter_signup",
+          "settings": {
+            "newsletter_enable": true,
+            "newsletter_heading": "Join & Save 10%",
+            "newsletter_text": "Sign up for exclusive fashion deals, style inspiration, and early access to new arrivals.",
+            "button_text": "GET 10% OFF NOW"
+          }
+        }
+      },
+      "block_order": [
+        "link_list_hgiEi4",
+        "link_list_ahiC7A",
+        "link_list_8WdNjy",
+        "newsletter_signup_awimTV"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "show_social": false,
+        "enable_country_selector": false,
+        "enable_language_selector": false,
+        "payment_enable": true,
+        "show_policy": false,
+        "image": "shopify://shop_images/styleup-logo.png",
+        "logo_image_width": 100,
+        "text": "<p>Each pair is crafted with precision using high-quality materials to ensure comfort, durability, and style. Minor variations in texture or finish reflect the uniqueness of the materials used. Store your footwear in a cool, dry place to maintain its shape and quality. Every design is made responsibly with carefully sourced materials. Natural variations make each pair one of a kind. We recommend gentle cleaning and proper storage after use to extend its lifespan.</p>",
+        "margin_top": 0,
+        "padding_top": 60,
+        "padding_bottom": 32,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40,
+        "powered_text": "<p>Powered By <a href=\"https://cartcoders.com/\" target=\"_blank\"><strong>CartCoders</strong></a></p>"
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

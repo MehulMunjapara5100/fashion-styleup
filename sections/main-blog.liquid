@@ -1,0 +1,561 @@
+{{ 'component-article-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag: preload: true }}
+{{ 'section-main-blog.css' | asset_url | stylesheet_tag }}
+{{ 'section-featured-blog.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+   .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- paginate blog.articles by section.settings.posts_per_page -%}
+  <div
+    class="main-blog section-{{ section.id }}-padding color-{{ section.settings.color_scheme }} {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+    data-main-blog
+    data-blog-url="{{ blog.url }}"
+    data-blog-handle="{{ blog.handle }}"
+    data-current-page="{{ paginate.current_page }}"
+    data-total-pages="{{ paginate.pages }}"
+  >
+    <div class="main-blog__body page-width{% unless section.settings.show_sidebar %} main-blog__body--no-sidebar{% endunless %}">
+      <div class="main-blog__content" id="main-blog__content">
+        <div class="blog-articles ">
+          {%- for article in blog.articles -%}
+            <div class="blog__post">
+              {% render 'article-card',
+                blog: section.settings.blog,
+                article: article,
+                media_aspect_ratio: 1.66,
+                show_image: section.settings.show_image,
+                show_date: section.settings.show_date,
+                show_author: section.settings.show_author,
+                show_excerpt: section.settings.show_excerpt
+              %}
+            </div>
+          {%- endfor -%}
+        </div>
+
+        {%- if paginate.pages > 1 -%}
+          <nav class="main-blog__pagination" aria-label="{{ 'general.pagination.label' | t }}" data-pagination>
+            <div class="main-blog__pagination-inner">
+              {%- if paginate.previous -%}
+                <a
+                  href="{{ paginate.previous.url }}"
+                  class="main-blog__pagination-link main-blog__pagination-link--prev"
+                  data-page="{{ paginate.previous.title }}"
+                  aria-label="{{ 'general.pagination.previous' | t }}"
+                >
+                  {{- 'category-arrow-left.svg' | inline_asset_content -}}
+                </a>
+              {%- else -%}
+                <span
+                  class="main-blog__pagination-link main-blog__pagination-link--prev is-disabled"
+                  aria-hidden="true"
+                >
+                  {{- 'category-arrow-left.svg' | inline_asset_content -}}
+                </span>
+              {%- endif -%}
+
+              <span class="main-blog__pagination-counter" aria-live="polite">
+                {{ paginate.current_page }}/{{ paginate.pages }}
+              </span>
+
+              {%- if paginate.next -%}
+                <a
+                  href="{{ paginate.next.url }}"
+                  class="main-blog__pagination-link main-blog__pagination-link--next"
+                  data-page="{{ paginate.next.title }}"
+                  aria-label="{{ 'general.pagination.next' | t }}"
+                >
+                  {{- 'category-arrow-right.svg' | inline_asset_content -}}
+                </a>
+              {%- else -%}
+                <span
+                  class="main-blog__pagination-link main-blog__pagination-link--next is-disabled"
+                  aria-hidden="true"
+                >
+                  {{- 'category-arrow-right.svg' | inline_asset_content -}}
+                </span>
+              {%- endif -%}
+            </div>
+          </nav>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.show_sidebar -%}
+        <aside class="main-blog__sidebar color-{{ section.settings.sidebar_color_scheme }}" data-blog-sidebar>
+          <div class="main-blog__widget">
+            <form action="{{ routes.search_url }}" method="get" role="search" class="main-blog__search">
+              <input type="hidden" name="type" value="article">
+              <input type="hidden" name="options[prefix]" value="last">
+              <label class="visually-hidden" for="blog-sidebar-search-{{ section.id }}">Search</label>
+              <input
+                id="blog-sidebar-search-{{ section.id }}"
+                type="search"
+                name="q"
+                value="{{ search.terms | escape }}"
+                placeholder="Search..."
+                class="main-blog__search-input"
+                autocomplete="off"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="main-blog-search-suggestions-{{ section.id }}"
+              >
+              <button type="submit" class="main-blog__search-button" aria-label="Search">
+                {{- 'icon-search.svg' | inline_asset_content -}}
+              </button>
+              <div id="main-blog-search-suggestions-{{ section.id }}" class="main-blog__search-suggestions" hidden>
+                <ul class="main-blog__search-suggestions-list" aria-label="Search suggestions"></ul>
+              </div>
+            </form>
+          </div>
+
+          <div class="main-blog__widget">
+            <h4 class="main-blog__widget-title">{{ section.settings.categories_heading }}</h4>
+            <ul class="main-blog__category-list">
+              {%- for tag in blog.all_tags limit: section.settings.categories_limit -%}
+                <li>
+                  <a
+                    href="{{ blog.url }}/tagged/{{ tag | handleize }}"
+                    class="{% if current_tags contains tag %}active{% endif %}"
+                  >
+                    {{- tag -}}
+                  </a>
+                </li>
+              {%- else -%}
+                <li class="main-blog__empty-text">No categories yet.</li>
+              {%- endfor -%}
+            </ul>
+          </div>
+
+          <div class="main-blog__widget main-blog__widget--latest-news" data-latest-news>
+            <h4 class="main-blog__widget-title">{{ section.settings.latest_news_heading }}</h4>
+            <ul
+              class="main-blog__latest-list"
+              {% if paginate.current_page > 1 %}
+                data-latest-news-fetch="{{ blog.url }}"
+              {% endif %}
+            >
+              {%- if paginate.current_page == 1 -%}
+                {%- for latest_article in blog.articles limit: section.settings.latest_news_count -%}
+                  <li>
+                    <a href="{{ latest_article.url }}" class="main-blog__latest-link">
+                      <span class="main-blog__latest-image-wrap">
+                        {%- if latest_article.image -%}
+                          {% render 'image-element',
+                            image: latest_article.image,
+                            class: 'article-image, main-blog__latest-image',
+                            widths: '80, 160',
+                            sizes: '100vw'
+                          %}
+                        {%- else -%}
+                          {{
+                            'image'
+                            | placeholder_svg_tag: 'placeholder-svg main-blog__latest-image main-blog__latest-image--placeholder'
+                          }}
+                        {%- endif -%}
+                      </span>
+                      <span class="main-blog__latest-content">
+                        <span class="main-blog__latest-date">
+                          {{- latest_article.published_at | date: '%B %d, %Y' -}}
+                        </span>
+                        <span class="main-blog__latest-title">{{ latest_article.title | escape | truncate: 52 }}</span>
+                      </span>
+                    </a>
+                  </li>
+                {%- endfor -%}
+              {%- endif -%}
+            </ul>
+          </div>
+        </aside>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endpaginate -%}
+
+<script>
+  (() => {
+    const input = document.getElementById('blog-sidebar-search-{{ section.id }}');
+    const suggestionsWrap = document.getElementById('main-blog-search-suggestions-{{ section.id }}');
+    const list = suggestionsWrap?.querySelector('.main-blog__search-suggestions-list');
+
+    if (input && suggestionsWrap && list) {
+      let debounceTimer;
+      let activeRequest;
+
+      const closeSuggestions = () => {
+        suggestionsWrap.hidden = true;
+        input.setAttribute('aria-expanded', 'false');
+        list.innerHTML = '';
+      };
+
+      const renderSuggestions = (articles) => {
+        list.innerHTML = '';
+        if (!articles.length) {
+          closeSuggestions();
+          return;
+        }
+
+        articles.forEach((article) => {
+          const item = document.createElement('li');
+          const link = document.createElement('a');
+          link.className = 'main-blog__search-suggestion-link';
+          link.href = article.url;
+          link.textContent = article.title;
+          item.appendChild(link);
+          list.appendChild(item);
+        });
+
+        suggestionsWrap.hidden = false;
+        input.setAttribute('aria-expanded', 'true');
+      };
+
+      const fetchSuggestions = async (term) => {
+        if (activeRequest) activeRequest.abort();
+        activeRequest = new AbortController();
+
+        try {
+          const params = new URLSearchParams();
+          params.set('q', term);
+          params.set('resources[type]', 'article');
+          params.set('resources[limit]', '6');
+          const response = await fetch('{{ routes.search_url }}/suggest.json?' + params.toString(), {
+            signal: activeRequest.signal,
+          });
+          if (!response.ok) {
+            closeSuggestions();
+            return;
+          }
+
+          const data = await response.json();
+          const articles = data?.resources?.results?.articles || [];
+          renderSuggestions(articles);
+        } catch (error) {
+          if (error.name !== 'AbortError') closeSuggestions();
+        }
+      };
+
+      input.addEventListener('input', () => {
+        const term = input.value.trim();
+        clearTimeout(debounceTimer);
+
+        if (term.length < 0) {
+          closeSuggestions();
+          return;
+        }
+
+        debounceTimer = setTimeout(() => fetchSuggestions(term), 200);
+      });
+
+      input.form?.addEventListener('focusout', (event) => {
+        if (!input.form.contains(event.relatedTarget)) closeSuggestions();
+      });
+
+      input.form?.addEventListener('submit', () => closeSuggestions());
+      input.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeSuggestions();
+      });
+    }
+
+    const container = document.querySelector('[data-main-blog]');
+    const contentEl = document.getElementById('main-blog__content');
+    const sidebarEl = document.querySelector('[data-blog-sidebar]');
+
+    if (!container || !contentEl) return;
+
+    const blogUrl = (container.getAttribute('data-blog-url') || '').replace(/\/?$/, '');
+    const blogHandle = container.getAttribute('data-blog-handle') || '';
+    const origin = window.location.origin;
+
+    let currentPage = parseInt(container.getAttribute('data-current-page') || '1');
+    let totalPages = parseInt(container.getAttribute('data-total-pages') || '1');
+
+    const isSameOrigin = (url) => {
+      try {
+        return new URL(url, window.location.href).origin === origin;
+      } catch {
+        return false;
+      }
+    };
+
+    const setLoading = (loading) => {
+      contentEl.classList.toggle('main-blog__content--loading', loading);
+    };
+
+    const extractContent = (htmlString) => {
+      const doc = new DOMParser().parseFromString(htmlString, 'text/html');
+
+      const newContent = doc.querySelector('.main-blog__content, #main-blog__content');
+      const newArticles = doc.querySelector('.blog-articles');
+      const newPagination = doc.querySelector('[data-pagination]');
+      const newContainer = doc.querySelector('[data-main-blog]');
+
+      return {
+        contentHtml: newContent?.innerHTML || '',
+        articles: newArticles?.innerHTML || '',
+        pagination: newPagination?.outerHTML || '',
+        currentPage: newContainer?.getAttribute('data-current-page') || String(currentPage),
+        totalPages: newContainer?.getAttribute('data-total-pages') || String(totalPages),
+      };
+    };
+
+    const updatePaginationState = (page, total) => {
+      currentPage = page;
+      totalPages = total;
+      container.setAttribute('data-current-page', page);
+      container.setAttribute('data-total-pages', total);
+    };
+
+    const loadUrl = async (url) => {
+      if (!isSameOrigin(url)) return;
+
+      setLoading(true);
+
+      try {
+        const res = await fetch(url, {
+          headers: {
+            'X-Requested-With': 'XMLHttpRequest',
+            Accept: 'text/html',
+          },
+        });
+
+        const text = await res.text();
+        const { contentHtml, currentPage: newPage, totalPages: newTotal } = extractContent(text);
+
+        if (contentHtml) {
+          contentEl.innerHTML = contentHtml;
+        }
+
+        updatePaginationState(parseInt(newPage), parseInt(newTotal));
+
+        window.history.pushState({}, '', url);
+
+        if (window.shopify && window.shopify.animations) {
+          window.shopify.animations.reveal();
+        }
+
+        contentEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (error) {
+        console.error('Error loading page:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    container.addEventListener('click', (e) => {
+      const link = e.target.closest('a');
+      if (!link || !link.href) return;
+      if (!isSameOrigin(link.href)) return;
+
+      const href = link.getAttribute('href') || '';
+      const isPagination = link.closest('[data-pagination]') !== null;
+      const isCategoryLink = link.closest('.main-blog__category-list') && !href.includes('page=');
+
+      if (isCategoryLink) {
+        return;
+      }
+
+      if (isPagination && !link.classList.contains('is-disabled')) {
+        e.preventDefault();
+        loadUrl(href);
+      } else if (link.closest('.blog-article-card')) {
+        return;
+      }
+    });
+
+    window.addEventListener('popstate', () => {
+      const url = window.location.href;
+      if (url.startsWith(origin + blogUrl) || url === origin + blogUrl + '/' || url === origin + blogUrl) {
+        loadUrl(url);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        const pagination = contentEl.querySelector('[data-pagination]');
+        if (!pagination) return;
+
+        const prevLink = pagination.querySelector('.main-blog__pagination-link--prev:not(.is-disabled)');
+        const nextLink = pagination.querySelector('.main-blog__pagination-link--next:not(.is-disabled)');
+
+        if (e.key === 'ArrowLeft' && prevLink) {
+          e.preventDefault();
+          loadUrl(prevLink.href);
+        } else if (e.key === 'ArrowRight' && nextLink) {
+          e.preventDefault();
+          loadUrl(nextLink.href);
+        }
+      }
+    });
+  })();
+</script>
+
+<script>
+  (() => {
+    const listEl = document.querySelector('.main-blog__latest-list[data-latest-news-fetch]');
+    if (!listEl) return;
+
+    const blogUrl = (listEl.getAttribute('data-latest-news-fetch') || '').replace(/\/?$/, '');
+    const pageOneUrl = blogUrl + (blogUrl.includes('?') ? '&' : '?') + 'page=1';
+
+    fetch(pageOneUrl, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+      .then((res) => res.text())
+      .then((html) => {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const sourceList = doc.querySelector('.main-blog__latest-list');
+        if (sourceList && sourceList.innerHTML.trim()) {
+          listEl.innerHTML = sourceList.innerHTML;
+        }
+        listEl.removeAttribute('data-latest-news-fetch');
+      })
+      .catch(() => listEl.removeAttribute('data-latest-news-fetch'));
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.main-blog.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color Scheme",
+      "default": "scheme-1"
+    },    
+    {
+      "type": "color_scheme",
+      "id": "sidebar_color_scheme",
+      "label": "Sidebar Color Scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "default": true,
+      "label": "t:sections.main-blog.settings.show_image.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "default": true,
+      "label": "t:sections.main-blog.settings.show_date.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "default": true,
+      "label": "t:sections.main-blog.settings.show_author.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "default": true,
+      "label": "Excerpt"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sidebar",
+      "default": true,
+      "label": "Show sidebar"
+    },
+    {
+      "type": "range",
+      "id": "posts_per_page",
+      "min": 4,
+      "max": 12,
+      "step": 1,
+      "default": 6,
+      "label": "Posts per page"
+    },
+    {
+      "type": "text",
+      "id": "categories_heading",
+      "default": "Categories",
+      "label": "Categories heading"
+    },
+    {
+      "type": "range",
+      "id": "categories_limit",
+      "min": 4,
+      "max": 20,
+      "step": 1,
+      "default": 8,
+      "label": "Number of categories"
+    },
+    {
+      "type": "text",
+      "id": "latest_news_heading",
+      "default": "Latest News",
+      "label": "Latest news heading"
+    },
+    {
+      "type": "range",
+      "id": "latest_news_count",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "default": 6,
+      "label": "Latest news count"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "For Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 40
+    }
+  ]
+}
+{% endschema %}

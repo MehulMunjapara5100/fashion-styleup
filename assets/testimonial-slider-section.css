@@ -1,0 +1,203 @@
+.testimonial-slider-section {
+    overflow: hidden;
+}
+
+.testimonial-slider-section .top-header-main .section-header .h2 {
+    margin: 0;
+}
+
+.testimonial-slider-section .top-header-main {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    align-items: center;
+    padding-bottom: 32px;
+}
+
+.testimonial-slider-section .top-header-main .testimonial-swiper-controls.desktop {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.testimonial-slider-section .swiper-slide {
+    background-color: var(--white-color);
+    padding: 32px;
+    height: auto;
+}
+
+.testimonial-slider-section .testimonial-swiper-controls.mobile {
+    display: none;
+}
+
+.testimonial-slider-section .swiper-slide .product-main {
+    display: flex;
+    align-items: center;
+    margin-top: auto;
+    gap: 10px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 16px;
+}
+
+.testimonial-slider-section .swiper-slide .testimonial-product-image img {
+    max-width: 64px;
+    height: 64px;
+    object-fit: cover;
+    display: block;
+}
+
+.testimonial-slider-section .swiper-slide .product-main .product-name {
+    margin: 0;
+    color: rgba(var(--color-foreground));
+    line-height: 1.6;
+}
+
+.testimonial-slider-section .swiper-slide .testimonial-card .rating-image-main {
+    line-height: 1;
+}
+
+.testimonial-slider-section .swiper-slide .testimonial-card .testimonial-text {
+    margin: 0;
+}
+
+.testimonial-slider-section .swiper-slide .testimonial-card .testimonial-text p {
+    margin: 9px 0px;
+    line-height: 1.6;
+}
+
+.testimonial-slider-section .swiper-slide .testimonial-card .product-link {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    flex: 1;
+}
+
+.testimonial-slider-section .swiper-slide .testimonial-card .verified-buyer-main {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.testimonial-slider-section .swiper-slide .testimonial-card .verified-buyer-main .customer-title {
+    margin: 0;
+    font-size: 16px;
+    color: rgba(var(--color-foreground));
+    font-family: var(--font-body-family);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0;
+}
+
+.testimonial-slider-section .swiper-slide .testimonial-card .verified-buyer-main .verified-buyer {
+    margin: 0;
+    line-height: 1;
+    display: flex;
+}
+
+.testimonial-slider-section .swiper-slide .testimonial-card .verified-buyer-main .verified-buyer svg {
+    width: 100%;
+}
+
+.testimonial-slider-section .swiper-slide .testimonial-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.testimonial-slider-section .swiper-wrapper {
+    width: 100%;
+    overflow: visible;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.testimonial-slider-section .swiper-btn-next,
+.testimonial-slider-section .swiper-btn-prev {
+    display: flex;
+}
+
+.testimonial-slider-section .top-header-main .h1 {
+    margin: 0;
+}
+
+@media(max-width:768px) {
+    .testimonial-slider-section .testimonial-swiper-controls.mobile {
+        display: block;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 32px;
+    }
+
+    .testimonial-slider-section .top-header-main .testimonial-swiper-controls.desktop {
+        display: none;
+    }
+
+    .testimonial-slider-section .top-header-main {
+        justify-content: center;
+    }
+
+    .testimonial-slider-section .swiper-btn-next svg,
+    .testimonial-slider-section .swiper-btn-prev svg {
+        height: 33px;
+        width: 33px;
+    }
+
+}
+
+@media(max-width:600px) {
+    .testimonial-slider-section .swiper-slide .testimonial-product-image img {
+        max-width: 52px;
+        height: 52px;
+    }
+
+    .testimonial-slider-section .swiper-slide {
+        padding: 32px 16px;
+    }
+
+    .testimonial-slider-section .swiper-slide .testimonial-card .testimonial-text p {
+        font-size: 15px;
+        margin: 16px 0px 14px;
+    }
+
+    .testimonial-slider-section .swiper-slide .testimonial-card .verified-buyer-main .customer-title {
+        font-size: 12px;
+    }
+
+    .testimonial-slider-section .swiper-slide .testimonial-card .verified-buyer-main {
+        gap: 8px;
+    }
+
+    .testimonial-slider-section .swiper-slide .product-main .product-name {
+        font-size: 12px;
+    }
+
+    .testimonial-slider-section .top-header-main .section-header .h2 {
+        text-align: center;
+    }
+
+    .testimonial-slider-section .swiper-slide .product-main {
+        gap: 16px;
+    }
+
+    .testimonial-slider-section .top-header-main {
+        padding-bottom: 16px;
+    }
+
+    .testimonial-slider-section .swiper-slide .testimonial-card .rating-image-main {
+        max-width: 70px;
+        width: 100%;
+    }
+
+    .testimonial-slider-section .swiper-slide .testimonial-card .verified-buyer-main .verified-buyer {
+        max-width: 95px;
+    }
+
+    .testimonial-slider-section .testimonial-swiper-controls.mobile {
+        margin-top: 16px;
+    }
+
+}

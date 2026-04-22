@@ -1,0 +1,95 @@
+{%- liquid
+  assign nav_links = blank
+  assign has_columns = false
+
+  if block.settings.source_menu != blank and block.settings.source_menu.links != blank
+    assign nav_links = block.settings.source_menu.links
+  elsif parent_link != blank and parent_link.links != blank
+    assign nav_links = parent_link.links
+  endif
+
+  if nav_links != blank
+    assign has_columns = true
+  endif
+-%}
+
+{% if has_columns %}
+  <div
+    class="multi-columns-megamenu page-width"
+    style="--mcm-cols: {{ block.settings.desktop_columns }};"
+  >
+    <div class="multi-columns-megamenu__grid">
+      {% for top_link in nav_links limit: block.settings.columns_limit %}
+        {%- assign item_count = 0 -%}
+        {% capture list_items_markup %}
+          {% if top_link.links != blank %}
+            {% for child_link in top_link.links limit: block.settings.items_limit %}
+              {%- assign item_count = item_count | plus: 1 -%}
+              <li>
+                <a class="multi-columns-megamenu__item" href="{{ child_link.url }}">
+                  <span class="multi-columns-text">{{ child_link.title | escape }}</span>
+                  <span class="link-arrow" aria-hidden="true">
+                    {{ 'next-arrow-icon.svg' | inline_asset_content }}
+                  </span>
+                </a>
+              </li>
+            {% endfor %}
+          {% elsif top_link.type == 'collection_link' and top_link.object != blank %}
+            {% for product in top_link.object.products limit: block.settings.items_limit %}
+              {%- assign item_count = item_count | plus: 1 -%}
+              <li>
+                <a class="multi-columns-megamenu__item" href="{{ product.url }}">
+                  <span class="multi-columns-text">{{ product.title | escape }}</span>
+                  <span class="link-arrow" aria-hidden="true">
+                    {{ 'next-arrow-icon.svg' | inline_asset_content }}
+                  </span>
+                </a>
+              </li>
+            {% endfor %}
+          {% elsif block.settings.show_single_link_fallback %}
+            {%- assign item_count = item_count | plus: 1 -%}
+            <li>
+              <a class="multi-columns-megamenu__item" href="{{ top_link.url }}">
+                <span class="multi-columns-text">{{ top_link.title | escape }}</span>
+                <span class="link-arrow" aria-hidden="true">
+                  {{ 'next-arrow-icon.svg' | inline_asset_content }}
+                </span>
+              </a>
+            </li>
+          {% endif %}
+        {% endcapture %}
+
+        {% if item_count > 0 or block.settings.hide_empty_columns == false %}
+          <div class="multi-columns-megamenu__column">
+            {% if top_link.title != blank %}
+              <a href="{{ top_link.url }}" class="multi-columns-megamenu__heading-link">
+                {% if block.settings.show_heading_icons
+                  and top_link.type == 'collection_link'
+                  and top_link.object != blank
+                  and top_link.object.featured_image != blank
+                -%}
+                  {% render 'image-element',
+                    image: top_link.object.featured_image,
+                    class: 'multi-columns-megamenu__heading-icon',
+                    widths: '24,40,60,80',
+                    sizes: '40px',
+                    custom_priority: 'low'
+                  %}
+                {% endif %}
+                <span class="multi-columns-megamenu__heading">{{ top_link.title | escape }}</span>
+              </a>
+            {% endif %}
+
+            {% if item_count > 0 %}
+              <ul class="multi-columns-megamenu__list" role="list">
+                {{ list_items_markup }}
+              </ul>
+            {% elsif block.settings.show_empty_message and block.settings.empty_message != blank %}
+              <p class="multi-columns-megamenu__empty">{{ block.settings.empty_message }}</p>
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+{% endif %}

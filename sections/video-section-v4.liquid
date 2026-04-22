@@ -1,0 +1,622 @@
+{{ 'video-section-v4.css' | asset_url | stylesheet_tag }}
+{{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }} .video-section__content-box {
+    padding-top: {{ section.settings.padding_top_mobile }}px;
+    padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }} .video-section__content-box {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign has_video = false
+  if section.settings.video != blank or section.settings.video_url != blank
+    assign has_video = true
+  endif
+
+  assign video_id = section.settings.video.id | default: section.settings.video_url.id
+  assign video_aria_label = section.settings.video_description | default: 'Play video' | escape
+
+  assign autoplay_on_load = section.settings.enable_autoplay
+
+  assign autoplay_value = 0
+  if autoplay_on_load
+    assign autoplay_value = 1
+  endif
+
+  assign loop_value = 0
+  if section.settings.enable_video_loop
+    assign loop_value = 1
+  endif
+
+  assign muted_value = 0
+  if section.settings.enable_video_muted
+    assign muted_value = 1
+  endif
+
+  assign controls_value = 0
+  if section.settings.enable_video_controls
+    assign controls_value = 1
+  endif
+
+  assign youtube_loop_param = ''
+  if section.settings.enable_video_loop
+    assign youtube_loop_param = '&playlist=' | append: section.settings.video_url.id
+  endif
+-%}
+
+<div
+  class="video-section section-{{ section.id }} color-{{ section.settings.section_color_scheme }}"
+  data-video-section
+  data-autoplay-video="{{ section.settings.enable_autoplay }}"
+>
+  <div class="video-section__wrapper">
+    <div class="video-section__media{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+      {% if section.settings.cover_image != blank %}
+        {% assign mobile_image = section.settings.mobile_cover_image | default: section.settings.cover_image %}
+        {% render 'image-element',
+          image: section.settings.cover_image,
+          class: 'video-section__image video-section__image--desktop mobile-hide',
+          widths: '1,360,540,720,920,1120,1320,1520,1720,1920,2120,2320,2520',
+          sizes: '100vw'
+        %}
+        {% render 'image-element',
+          image: mobile_image,
+          class: 'video-section__image video-section__image--mobile desktop-hide',
+          widths: '1,360,540,720',
+          sizes: '(max-width: 989px) 100vw'
+        %}
+      {% else %}
+        {{
+          'lifestyle-1'
+          | placeholder_svg_tag: 'video-section__image video-section__image--desktop placeholder-image'
+        }}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'video-section__image video-section__image--mobile placeholder-image' }}
+      {% endif %}
+    </div>
+
+    {% if section.settings.overlay_opacity > 0 %}
+      <div
+        class="video-section__overlay"
+        style="opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }}; background: {{ section.settings.overlay_color }};"
+      ></div>
+    {% endif %}
+
+    <div class="page-width video-section__content{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %} vertical-align-{{ section.settings.vertical_content_alignment }} horizontal-align-{{ section.settings.horizontal_content_alignment }}">
+      <div class="video-section__content-box">
+        {% if has_video %}
+          <deferred-media class="video-section__deferred-media" data-media-id="{{ video_id }}">
+            <template>
+              {% if section.settings.video != blank %}
+                {{
+                  section.settings.video
+                  | video_tag:
+                    image_size: '1100x',
+                    loop: section.settings.enable_video_loop,
+                    controls: section.settings.enable_video_controls,
+                    muted: section.settings.enable_video_muted,
+                    autoplay: autoplay_on_load,
+                    class: 'video-section__inline-video'
+                }}
+              {% elsif section.settings.video_url != blank %}
+                {%- if section.settings.video_url.type == 'youtube' -%}
+                  <iframe
+                    src="https://www.youtube.com/embed/{{ section.settings.video_url.id }}?enablejsapi=1&autoplay={{ autoplay_value }}&loop={{ loop_value }}{{ youtube_loop_param }}&mute={{ muted_value }}&controls={{ controls_value }}"
+                    class="js-youtube"
+                    allow="autoplay; encrypted-media"
+                    allowfullscreen
+                    title="{{ section.settings.video_description | escape }}"
+                  ></iframe>
+                {%- else -%}
+                  <iframe
+                    src="https://player.vimeo.com/video/{{ section.settings.video_url.id }}?autoplay={{ autoplay_value }}&loop={{ loop_value }}&muted={{ muted_value }}&controls={{ controls_value }}"
+                    class="js-vimeo"
+                    allow="autoplay; encrypted-media"
+                    allowfullscreen
+                    title="{{ section.settings.video_description | escape }}"
+                  ></iframe>
+                {%- endif -%}
+              {% endif %}
+            </template>
+          </deferred-media>
+        {% endif %}
+
+        {% if section.settings.show_play_button and has_video %}
+          <button
+            class="video-section__play-button"
+            type="button"
+            aria-label="{{ video_aria_label }}"
+          >
+            <span class="video-section__play-icon"></span>
+          </button>
+        {% endif %}
+
+        {% if section.blocks.size > 0 %}
+          <div class="video-section__blocks">
+            {% for block in section.blocks %}
+              {%- case block.type -%}
+                {%- when 'title' -%}
+                  {% if block.settings.title != blank %}
+                    <h2
+                      class="video-section__title {{ block.settings.heading_size }}"
+                      {{ block.shopify_attributes }}
+                    >
+                      {{ block.settings.title }}
+                    </h2>
+                  {% endif %}
+                {%- when 'description' -%}
+                  {% if block.settings.description != blank %}
+                    <div
+                      class="video-section__description"
+                      {{ block.shopify_attributes }}
+                    >
+                      {{ block.settings.description }}
+                    </div>
+                  {% endif %}
+                {%- when 'button' -%}
+                  {% if block.settings.button_label != blank and block.settings.button_url != blank %}
+                    <div class="video-section__button-wrapper" {{ block.shopify_attributes }}>
+                      <a
+                        class="button {{ block.settings.button_style }} video-section__button"
+                        href="{{ block.settings.button_url }}"
+                      >
+                        {{- block.settings.button_label -}}
+                      </a>
+                    </div>
+                  {% endif %}
+              {%- endcase -%}
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const sections = document.querySelectorAll('[data-video-section]');
+
+    sections.forEach(function (section) {
+      const playButton = section.querySelector('.video-section__play-button');
+      const deferredMedia = section.querySelector('deferred-media');
+
+      const shouldAutoplay = section.dataset.autoplayVideo === 'true';
+
+      if (shouldAutoplay && deferredMedia) {
+        const template = deferredMedia.querySelector('template');
+
+        if (template && !deferredMedia.querySelector('video') && !deferredMedia.querySelector('iframe')) {
+          deferredMedia.appendChild(template.content.cloneNode(true));
+        }
+
+        const videoElement = deferredMedia.querySelector('video');
+        const iframeElement = deferredMedia.querySelector('iframe');
+
+        section.classList.add('is-video-playing');
+
+        if (videoElement) {
+          videoElement.play().catch(() => {});
+        }
+
+        if (iframeElement && iframeElement.classList.contains('js-youtube')) {
+          loadYouTubeAPI(function () {
+            new YT.Player(iframeElement);
+          });
+        }
+
+        if (iframeElement && iframeElement.classList.contains('js-vimeo')) {
+          loadVimeoAPI(function () {
+            new Vimeo.Player(iframeElement);
+          });
+        }
+      }
+
+      if (!playButton || !deferredMedia) return;
+
+      let videoElement = null;
+      let iframeElement = null;
+
+      function resetSection() {
+        section.classList.remove('is-video-playing');
+
+        if (videoElement) {
+          videoElement.pause();
+          videoElement.remove();
+          videoElement = null;
+        }
+
+        if (iframeElement) {
+          iframeElement.remove();
+          iframeElement = null;
+        }
+      }
+
+      playButton.addEventListener('click', function () {
+        section.classList.add('is-video-playing');
+
+        const template = deferredMedia.querySelector('template');
+
+        if (!deferredMedia.querySelector('video') && !deferredMedia.querySelector('iframe')) {
+          deferredMedia.appendChild(template.content.cloneNode(true));
+        }
+
+        videoElement = deferredMedia.querySelector('video');
+        iframeElement = deferredMedia.querySelector('iframe');
+
+        if (videoElement) {
+          videoElement.play();
+
+          videoElement.addEventListener(
+            'ended',
+            function () {
+              resetSection();
+            },
+            { once: true }
+          );
+        }
+
+        if (iframeElement && iframeElement.classList.contains('js-youtube')) {
+          loadYouTubeAPI(function () {
+            const player = new YT.Player(iframeElement, {
+              events: {
+                onStateChange: function (event) {
+                  if (event.data === YT.PlayerState.ENDED) {
+                    resetSection();
+                  }
+                },
+              },
+            });
+          });
+        }
+
+        if (iframeElement && iframeElement.classList.contains('js-vimeo')) {
+          loadVimeoAPI(function () {
+            const player = new Vimeo.Player(iframeElement);
+            player.on('ended', function () {
+              resetSection();
+            });
+          });
+        }
+      });
+
+      function loadYouTubeAPI(callback) {
+        if (window.YT && window.YT.Player) {
+          callback();
+          return;
+        }
+
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        document.body.appendChild(tag);
+
+        window.onYouTubeIframeAPIReady = callback;
+      }
+
+      function loadVimeoAPI(callback) {
+        if (window.Vimeo) {
+          callback();
+          return;
+        }
+
+        const tag = document.createElement('script');
+        tag.src = 'https://player.vimeo.com/api/player.js';
+        tag.onload = callback;
+        document.body.appendChild(tag);
+      }
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Video Section V4",
+  "tag": "section",
+  "class": "video-section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "section_color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Cover Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "cover_image",
+      "label": "Cover Image",
+      "info": "Displayed before video loads"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_cover_image",
+      "label": "Mobile Cover Image",
+      "info": "Optional. Defaults to desktop image if not set"
+    },
+    {
+      "type": "header",
+      "content": "Video Settings"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_play_button",
+      "label": "Show Play Button",
+      "default": true
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Shopify Video",
+      "info": "Upload a video file"
+    },
+    {
+      "type": "video_url",
+      "id": "video_url",
+      "accept": ["youtube", "vimeo"],
+      "label": "External Video URL",
+      "info": "Accepts YouTube and Vimeo links"
+    },
+    {
+      "type": "text",
+      "id": "video_description",
+      "label": "Video Description",
+      "default": "Hero video",
+      "info": "Describes the video for accessibility"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_autoplay",
+      "label": "Autoplay",
+      "default": false,
+      "info": "Video will play automatically when loaded"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_video_loop",
+      "label": "Loop",
+      "default": false,
+      "info": "Video will replay continuously"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_video_muted",
+      "label": "Muted",
+      "default": true,
+      "info": "Recommended for autoplay"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_video_controls",
+      "label": "Show Controls",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Overlay Settings"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay Color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "label": "Overlay Opacity",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Content Alignment"
+    },
+    {
+      "type": "select",
+      "id": "vertical_content_alignment",
+      "label": "Vertical Alignment",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "middle",
+          "label": "Middle"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "middle"
+    },
+    {
+      "type": "select",
+      "id": "horizontal_content_alignment",
+      "label": "Horizontal Alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Desktop Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "label": "Padding Top",
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "label": "Padding Bottom",
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "title",
+      "name": "Title",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "title",
+          "label": "Title",
+          "default": "<p>Hero Video Title</p>"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "label": "Title Size",
+          "options": [
+            {
+              "value": "h4",
+              "label": "Medium"
+            },
+            {
+              "value": "h3",
+              "label": "Regular"
+            },
+            {
+              "value": "h2",
+              "label": "Large"
+            },
+            {
+              "value": "h1",
+              "label": "Extra Large"
+            }
+          ],
+          "default": "h2"
+        }
+      ]
+    },
+    {
+      "type": "description",
+      "name": "Description",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description",
+          "default": "<p>Add descriptive text about your video or brand</p>"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button Label",
+          "default": "Learn More"
+        },
+        {
+          "type": "url",
+          "id": "button_url",
+          "label": "Button Link"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "Button Style",
+          "options": [
+            {
+              "value": "button--primary",
+              "label": "Primary"
+            },
+            {
+              "value": "button--secondary",
+              "label": "Secondary"
+            }
+          ],
+          "default": "button--primary"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video Section V4",
+      "blocks": [
+        {
+          "type": "title"
+        },
+        {
+          "type": "description"
+        },
+        {
+          "type": "button"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

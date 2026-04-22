@@ -1,0 +1,86 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "faq_with_image_NfHAKL": {
+      "type": "faq-with-image",
+      "blocks": {
+        "faq_item_FaLQaz": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What fabrics do you use for your garments?",
+            "answer": "<p>Our collections are made from thoughtfully selected fabrics such as breathable cotton blends, soft knits, structured woven materials, and occasion-ready textures. You can always find the exact fabric composition and fit details on each product page.</p>"
+          }
+        },
+        "faq_item_MxBxkK": {
+          "type": "faq_item",
+          "settings": {
+            "question": "Will the colors fade or the fabric shrink after washing?",
+            "answer": "<p>Our garments are designed to hold their shape and color when cared for properly. We recommend washing in cold water, using a gentle cycle, and avoiding high heat drying to help preserve fabric quality and fit.</p>"
+          }
+        },
+        "faq_item_eEcKMh": {
+          "type": "faq_item",
+          "settings": {
+            "question": "How long does delivery take and do you offer free shipping?",
+            "answer": "<p>Delivery times and shipping rates vary by destination and are shown at checkout before you place your order. Once your order ships, you'll receive tracking details so you can follow it every step of the way.</p>"
+          }
+        },
+        "faq_item_Xia7kp": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What is your return policy if the fit isn't perfect?",
+            "answer": "<p>If the fit is not quite right, please refer to our returns policy page for the full return window and eligibility details. We recommend trying garments on carefully and keeping tags attached until you are sure the piece is right for you.</p>"
+          }
+        },
+        "faq_item_jcLCHz": {
+          "type": "faq_item",
+          "settings": {
+            "question": "What are the care instructions for maintaining garment shape?",
+            "answer": "<p>For best results, check the care label inside each garment. In general, washing inside out, separating light and dark colors, and drying on low heat or air drying will help maintain shape, softness, and color over time.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_item_FaLQaz",
+        "faq_item_MxBxkK",
+        "faq_item_eEcKMh",
+        "faq_item_Xia7kp",
+        "faq_item_jcLCHz"
+      ],
+      "name": "FAQ with Image",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "image_position": "left",
+        "image_position_mobile": "first",
+        "hide_faq_image": true,
+        "heading": "Frequently Asked Questions",
+        "heading_size": "h2",
+        "bottom_text": "",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    }
+  },
+  "order": [
+    "main",
+    "faq_with_image_NfHAKL"
+  ]
+}

@@ -1,0 +1,73 @@
+{% if section.blocks.size > 0 %}
+  <div class="icon-with-text-section color-{{ section.settings.section_color_scheme }}">
+    <div class="container">
+      {% for block in section.blocks %}
+        <div class="icon-with-text-block">
+          {% if block.settings.icon_image != blank %}
+            <div class="icon-image">
+              {% render 'image-element'
+                , image: block.settings.icon_image
+                , widths: '100, 200'
+                , sizes: '(max-width: 989px) 100vw, 45vw'
+                , class: ''
+                , custom_priority: 'low'
+              %}
+            </div>
+          {% endif %}
+          <div class="text-content">
+            {% if block.settings.title != blank %}
+              <h3 class="title">{{ block.settings.title }}</h3>
+            {% endif %}
+            {% if block.settings.description != blank %}
+              <p class="description">{{ block.settings.description }}</p>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+{% endif %}
+
+{% schema %}
+  {
+    "name": "Icon With Text",
+    "class": "icon-with-text",
+    "settings": [
+      {
+        "type": "color_scheme",
+        "id": "section_color_scheme",
+        "label": "t:sections.all.colors.label",
+        "default": "scheme-1"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "icon_with_text",
+        "name": "Icon with Text",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "icon_image",
+            "label": "Icon Image"
+          }, {
+            "type": "text",
+            "id": "title",
+            "label": "Title",
+            "default": "Your Title Here"
+          }, {
+            "type": "textarea",
+            "id": "description",
+            "label": "Description",
+            "default": "Your description goes here."
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Icon With Text",
+        "category": "Custom"
+      }
+    ]
+  }
+{% endschema %}

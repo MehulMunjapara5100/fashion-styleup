@@ -1,0 +1,517 @@
+{% comment %}
+  Renders a megamenu for the header.
+
+  Usage:
+  {% render 'header-mega-menu' %}
+{% endcomment %}
+
+<nav class="header__inline-menu">
+  <ul class="list-menu list-menu--inline" role="list">
+    {%- for link in section.settings.menu.links -%}
+      {% assign megamenu = false %}
+      {% capture menudata %}{% endcapture %}
+      {% for block in section.blocks %}
+        {% case block.type %}
+          {% when '3-column-menu' %}
+            {%- assign menu_title = block.settings.menu_title | downcase -%}
+            {%- assign megamenu_title = link.title | downcase -%}
+            {% if megamenu_title == menu_title %}
+              {% assign megamenu = true %}
+              {% capture menudata %}
+              <div class="container-main {{ block.type }}">
+                {% if block.settings.left_heading != blank and block.settings.left_points != blank %}
+                  <div class="left-part">
+                    <div class="left-wrapper">
+                      {% if block.settings.left_heading != blank %}
+                        <div class="left-heading">
+                          <span class="heading">
+                            {{ block.settings.left_heading | newline_to_br }}
+                          </span>
+                        </div>
+                      {% endif %}
+                      {% if block.settings.left_points != blank %}
+                        <div class="left-points">
+                          {{ block.settings.left_points }}
+                        </div>
+                      {% endif %}
+                      {% if block.settings.left_btn_url != blank and block.settings.left_btn_txt != blank %}
+                        <div class="left-btn">
+                          <a href="{{ block.settings.left_btn_url }}" class="btn button">
+                            {{ block.settings.left_btn_txt }}
+                          </a>
+                        </div>
+                      {% endif %}
+                    </div>
+                  </div>
+                {% endif %}
+                {% if block.settings.right_part_heading != blank and block.settings.right_part_sub_heading != blank %}
+                  <div class="right-part">
+                    <div class="right-wrapper">
+                      <a href="{{ block.settings.right_part_url }}" class="collection-card__link">
+                        <div class="collection-card__image">
+                          {%- render 'image-element',
+                            image: block.settings.right_background_imaege,
+                            widths: '100, 200, 300, 375, 550, 750, 1100, 1600',
+                            sizes: '(max-width: 749px) 100vw, 45vw',
+                            class: 'full',
+                          -%}
+                        </div>
+                        <div class="collection-card__overlay"></div>
+                        <div class="collection-card__content">
+                          <h2 class="collection-card__title">
+                            {{ block.settings.right_part_heading }}
+                          </h2>
+                          <p class="collection-card__subtitle">
+                            {{ block.settings.right_part_sub_heading }}
+                          </p>
+                        </div>
+                        <div class="collection-card__arrow">
+                          {{ "mega-menu-arrow-icon.svg" | inline_asset_content }}
+                        </div>
+                      </a>
+                    </div>
+                  </div>
+                {% endif %}
+              </div>
+              {% endcapture %}
+              {% break %}
+            {% endif %}
+
+          {%- when 'collection' -%}
+            {%- assign menu_title = block.settings.menu_title | strip | downcase -%}
+            {%- assign megamenu_title = link.title | split: '|' | first | strip | downcase -%}
+            {% if megamenu_title == menu_title %}
+              {% capture menudata %}
+                {% assign left_menu = block.settings.left_menu %}
+                {% assign right_menu = block.settings.right_menu %}
+                {% if left_menu != blank and left_menu.links != blank or right_menu != blank and right_menu.links != blank %}
+                  <div class="container-main megamenu-type-2 page-width">
+                    {% if left_menu != blank and left_menu.links != blank %}
+                      <div class="collection-left-part">
+                        {% for left_link in left_menu.links %}
+                          {% assign linked_collection = left_link.object %}
+                          {% assign collection_image = blank %}
+                          {% assign collection_count = blank %}
+                          {% if left_link.type == 'collection_link' and linked_collection != blank %}
+                            {% assign collection_image = linked_collection.image | default: linked_collection.featured_image %}
+                            {% assign collection_count = linked_collection.all_products_count | default: linked_collection.products_count %}
+                          {% endif %}
+                          <div class="collection-list-item">
+                            <a href="{{ left_link.url }}">
+                              <div class="col-image">
+                                {% if collection_image != blank %}
+                                  {%- render 'image-element'
+                                    , image: collection_image
+                                    , widths: '100, 238'
+                                    , sizes: '(max-width: 749px) 100vw, 45vw'
+                                    , class: 'full'
+                                    , custom_priority: 'high'
+                                  -%}
+                                {% else %}
+                                  {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                                {% endif %}
+                              </div>
+                              <div class="col-information">
+                                <span class="col-title">{{ left_link.title }}</span>
+                                {% if collection_count != blank %}
+                                  <span class="col-count">
+                                    {{ collection_count }}
+                                    {% if collection_count == 1 %}Product{% else %}Products{% endif %}
+                                  </span>
+                                {% endif %}
+                              </div>
+                            </a>
+                          </div>
+                        {% endfor %}
+                      </div>
+                    {% endif %}
+                    {% if right_menu != blank and right_menu.links != blank %}
+                      <div class="collection-right-part">
+                        {% for right_link in right_menu.links %}
+                          <div class="mega-menu__column">
+                            {% if right_link.title != blank %}
+                              <h3 class="mega-menu__title">{{ right_link.title }}</h3>
+                            {% endif %}
+                            {% if right_link.links != blank %}
+                              <ul class="mega-menu__list">
+                                {% for child_link in right_link.links %}
+                                  <li>
+                                    <a href="{{ child_link.url }}">
+                                      {{ child_link.title }}
+                                      <span>{{ 'mega-menu-right-arrow.svg' | inline_asset_content }}</span>
+                                    </a>
+                                  </li>
+                                {% endfor %}
+                              </ul>
+                            {% endif %}
+                          </div>
+                        {% endfor %}
+                      </div>
+                    {% endif %}
+                  </div>
+                {% endif %}
+              {% endcapture %}
+              {% if menudata != blank %}
+                {% assign megamenu = true %}
+              {% endif %}
+              {% break %}
+            {% endif %}
+
+          {%- when 'collection-promo' -%}
+            {%- assign menu_title = block.settings.menu_title | downcase -%}
+            {%- assign megamenu_title = link.title | downcase -%}
+            {% if megamenu_title == menu_title %}
+              {% assign megamenu = true %}
+              {% capture menudata %}
+              <div class="container-main {{ block.type }}">
+                <div class="category-section">
+                  <div class="category-container">
+                    {% if block.settings.col_promo_list_1 != blank %}
+                      <div class="category-column">
+                        {% if block.settings.collection_promo_1 != blank %}
+                          <h3 class="cat-heading">{{ block.settings.collection_promo_1 }}</h3>
+                        {% endif %}
+                        <ul>
+                          {% for item in block.settings.col_promo_list_1 %}
+                            <li><a href="{{ item.url }}">{{ item.title }}</a></li>
+                          {% endfor %}
+                        </ul>
+                        {% if block.settings.colection_promo_bottom_1 != blank and block.settings.colection_promo_bottom_link_1 != blank %}
+                          <a href="{{ block.settings.colection_promo_bottom_link_1 }}" class="cat-link">
+                            {{ block.settings.colection_promo_bottom_1 }}
+                          </a>
+                        {% endif %}
+                      </div>
+                    {% endif %}
+                    {% if block.settings.col_promo_list_2 != blank %}
+                      <div class="category-column">
+                        {% if block.settings.collection_promo_2 != blank %}
+                          <h3 class="cat-heading">{{ block.settings.collection_promo_2 }}</h3>
+                        {% endif %}
+                        <ul>
+                          {% for item in block.settings.col_promo_list_2 %}
+                            <li><a href="{{ item.url }}">{{ item.title }}</a></li>
+                          {% endfor %}
+                        </ul>
+                        {% if block.settings.colection_promo_bottom_2 != blank and block.settings.colection_promo_bottom_link_2 != blank %}
+                          <a href="{{ block.settings.colection_promo_bottom_link_1 }}" class="cat-link">
+                            {{ block.settings.colection_promo_bottom_2 }}
+                          </a>
+                        {% endif %}
+                      </div>
+                    {% endif %}
+                    {% if block.settings.col_promo_list_3 != blank %}
+                      <div class="category-column">
+                        {% if block.settings.collection_promo_3 != blank %}
+                          <h3 class="cat-heading">{{ block.settings.collection_promo_3 }}</h3>
+                        {% endif %}
+                        <ul>
+                          {% for item in block.settings.col_promo_list_3 %}
+                            <li><a href="{{ item.url }}">{{ item.title }}</a></li>
+                          {% endfor %}
+                        </ul>
+                        {% if block.settings.colection_promo_bottom_3 != blank and block.settings.colection_promo_bottom_link_3 != blank %}
+                          <a href="{{ block.settings.colection_promo_bottom_link_1 }}" class="cat-link">
+                            {{ block.settings.colection_promo_bottom_3 }}
+                          </a>
+                        {% endif %}
+                      </div>
+                    {% endif %}
+                    {% if block.settings.promo_banner != blank and block.settings.promo_heading != blank and block.settings.promo_btn_txt != blank and block.settings.promo_btn_url != blank %}
+                      <div class="category-image-block">
+                        {%- render 'image-element'
+                          , image: block.settings.promo_banner
+                          , widths: '100, 200, 300, 375, 550, 750, 900'
+                          , sizes: '(max-width: 749px) 100vw, 45vw'
+                          , class: 'full'
+                          , custom_priority: 'high'
+                        -%}
+                        <div class="image-text-content">
+                          <h3>{{ block.settings.promo_heading }}</h3>
+                          <a href="{{ block.settings.promo_btn_url }}" class="btn-primary">{{ block.settings.promo_btn_txt }}</a>
+                        </div>
+                      </div>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+              {% endcapture %}
+              {% break %}
+            {% endif %}
+
+          {%- when 'dual-promo-megamenu' -%}
+            {%- assign menu_title = block.settings.menu_title | strip | downcase -%}
+            {%- assign megamenu_title = link.title | split: '|' | first | strip | downcase -%}
+            {% if megamenu_title == menu_title %}
+              {% capture menudata %}
+                {% render 'dual-promo-megamenu', block: block %}
+              {% endcapture %}
+              {% if menudata != blank %}
+                {% assign megamenu = true %}
+              {% endif %}
+              {% break %}
+            {% endif %}
+
+          {%- when 'sidebar-grid-megamenu' -%}
+            {%- assign menu_title = block.settings.menu_title | strip | downcase -%}
+            {%- assign megamenu_title = link.title | split: '|' | first | strip | downcase -%}
+            {% if megamenu_title == menu_title %}
+              {% capture menudata %}
+                {% render 'sidebar-grid-megamenu', block: block, parent_link: link %}
+              {% endcapture %}
+              {% if menudata != blank %}
+                {% assign megamenu = true %}
+              {% endif %}
+              {% break %}
+            {% endif %}
+
+          {%- when 'multi-columns-megamenu' -%}
+            {%- assign menu_title = block.settings.menu_title | strip | downcase -%}
+            {%- assign megamenu_title = link.title | split: '|' | first | strip | downcase -%}
+            {% if megamenu_title == menu_title %}
+              {% capture menudata %}
+                {% render 'multi-columns-megamenu', block: block, parent_link: link %}
+              {% endcapture %}
+              {% if menudata != blank %}
+                {% assign megamenu = true %}
+              {% endif %}
+              {% break %}
+            {% endif %}
+
+          {%- when 'split-banner-megamenu' -%}
+            {%- assign menu_title = block.settings.menu_title | strip | downcase -%}
+            {%- assign megamenu_title = link.title | split: '|' | first | strip | downcase -%}
+            {% if megamenu_title == menu_title %}
+              {% capture menudata %}
+                {% render 'split-banner-megamenu', block: block, parent_link: link %}
+              {% endcapture %}
+              {% if menudata != blank %}
+                {% assign megamenu = true %}
+              {% endif %}
+              {% break %}
+            {% endif %}
+        {% endcase %}
+      {% endfor %}
+
+      <li class="megamenu-item">
+        {%- if megamenu -%}
+          <header-menu>
+            <div id="Details-HeaderMenu-{{ forloop.index }}" class="mega-menu">
+              <button
+                id="HeaderMenu-{{ link.handle }}"
+                class="header__menu-item list-menu__item link focus-inset mega-menu__trigger"
+                aria-expanded="false"
+                aria-controls="MegaMenu-Content-{{ forloop.index }}"
+                type="button"
+              >
+                <span
+                  {%- if link.child_active %}
+                    class="header__active-menu-item"
+                  {% endif %}
+                >
+                  {{- link.title | escape -}}
+                </span>
+                {{- 'icon-caret.svg' | inline_asset_content -}}
+              </button>
+              <div
+                id="MegaMenu-Content-{{ forloop.index }}"
+                class="mega-menu__content color-{{ section.settings.menu_color_scheme }} gradient motion-reduce global-settings-popup"
+                tabindex="-1"
+                aria-hidden="true"
+              >
+                {{ menudata }}
+              </div>
+            </div>
+          </header-menu>
+
+        {%- elsif link.links != blank -%}
+          <div class="custom-nav__item">
+            <a
+              id="HeaderMenu-{{ link.handle }}"
+              href="{{ link.url }}"
+              class="header__menu-item list-menu__item link focus-inset custom-nav__trigger"
+            >
+              <span
+                {%- if link.child_active %}
+                  class="header__active-menu-item"
+                {% endif %}
+              >
+                {{- link.title | escape -}}
+              </span>
+              {{- 'icon-caret.svg' | inline_asset_content -}}
+            </a>
+            <div class="custom-nav__dropdown color-{{ section.settings.menu_color_scheme }}">
+              <ul class="custom-nav__level-2" role="list">
+                {%- for childlink in link.links -%}
+                  <li class="custom-nav__level-2-item{% if childlink.links != blank %} has-children{% endif %}">
+                    <a
+                      href="{{ childlink.url }}"
+                      class="custom-nav__link{% if childlink.current %} is-active{% endif %}"
+                      {% if childlink.current %}
+                        aria-current="page"
+                      {% endif %}
+                    >
+                      {{ childlink.title | escape }}
+                      {%- if childlink.links != blank -%}
+                        {{- 'icon-caret.svg' | inline_asset_content -}}
+                      {%- endif -%}
+                    </a>
+                    {%- if childlink.links != blank -%}
+                      <ul class="custom-nav__level-3" role="list">
+                        {%- for grandchildlink in childlink.links -%}
+                          <li>
+                            <a
+                              href="{{ grandchildlink.url }}"
+                              class="custom-nav__link{% if grandchildlink.current %} is-active{% endif %}"
+                              {% if grandchildlink.current %}
+                                aria-current="page"
+                              {% endif %}
+                            >
+                              {{ grandchildlink.title | escape }}
+                            </a>
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          </div>
+        {%- else -%}
+          <a
+            id="HeaderMenu-{{ link.handle }}"
+            href="{{ link.url }}"
+            class="header__menu-item list-menu__item link link--text focus-inset"
+            {% if link.current %}
+              aria-current="page"
+            {% endif %}
+          >
+            <span
+              {%- if link.current %}
+                class="header__active-menu-item"
+              {% endif %}
+            >
+              {{- link.title | escape -}}
+            </span>
+          </a>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</nav>
+
+<style>
+  .custom-nav__item {
+    position: relative;
+    display: inline-block;
+  }
+
+  .custom-nav__trigger .icon-caret {
+    display: inline-block;
+    margin-left: 4px;
+    vertical-align: middle;
+    width: 12px;
+    height: 12px;
+    transition: transform 0.2s ease;
+  }
+  .custom-nav__item:hover > .custom-nav__trigger .icon-caret {
+    transform: rotate(180deg);
+  }
+
+  .custom-nav__dropdown {
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 220px;
+    background-color: rgb(var(--color-background));
+    border: 1px solid rgba(var(--color-foreground), 0.1);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    border-radius: var(--popup-corner-radius, 4px);
+    z-index: 200;
+    padding: 0.5rem 0;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+  }
+  .custom-nav__item:hover > .custom-nav__dropdown,
+  .custom-nav__item:focus-within > .custom-nav__dropdown {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .custom-nav__level-2 {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .custom-nav__level-2-item {
+    position: relative;
+  }
+
+  .custom-nav__link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 1.4rem;
+    white-space: nowrap;
+    color: rgb(var(--color-foreground));
+    text-decoration: none;
+    font-size: 1.4rem;
+    transition: background 0.15s ease;
+  }
+  .custom-nav__link:hover,
+  .custom-nav__link.is-active {
+    background-color: rgba(var(--color-foreground), 0.06);
+  }
+
+  .custom-nav__level-2-item.has-children > .custom-nav__link .icon-caret {
+    width: 10px;
+    height: 10px;
+    transform: rotate(-90deg);
+    flex-shrink: 0;
+    margin-left: 8px;
+    transition: transform 0.2s ease;
+  }
+  .custom-nav__level-2-item.has-children:hover > .custom-nav__link .icon-caret {
+    transform: rotate(90deg);
+  }
+
+  .custom-nav__level-3 {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 0;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    left: 100%;
+    min-width: 200px;
+    background-color: rgb(var(--color-background));
+    border: 1px solid rgba(var(--color-foreground), 0.1);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    border-radius: var(--popup-corner-radius, 4px);
+    z-index: 300;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+  }
+
+  .custom-nav__level-2-item.has-children:hover > .custom-nav__level-3,
+  .custom-nav__level-2-item.has-children:focus-within > .custom-nav__level-3 {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .custom-nav__level-2-item.has-children:nth-last-child(-n + 3) > .custom-nav__level-3 {
+    left: 100%;
+    right: 100%;
+  }
+  .list-menu .megamenu-item:last-child .custom-nav__item ul.custom-nav__level-3 {
+    left: auto;
+  }
+</style>

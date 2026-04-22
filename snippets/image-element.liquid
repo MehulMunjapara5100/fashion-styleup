@@ -1,0 +1,57 @@
+{% comment %}
+  {% render 'image-element',
+    image: recommendation.featured_image,
+    widths: '100, 200, 300, 375, 550, 750, 1100, 1500, 1780',
+    sizes: '(max-width: 749px) 100vw, 45vw',
+    class: '',
+    custom_priority: "high" or "low" (optional)
+  %}
+{% endcomment %}
+
+{%- if image != blank -%}
+  {%- liquid
+    assign image_height = image.width | divided_by: image.aspect_ratio
+    assign sizes = sizes | default: '100vw'
+
+    if custom_priority != blank
+      assign custom_priority = custom_priority | downcase
+      if custom_priority == 'high'
+        assign lazy_loading = 'eager'
+        assign fetch_priority = 'high'
+      elsif custom_priority == 'low'
+        assign lazy_loading = 'lazy'
+        assign fetch_priority = 'auto'
+      endif
+    else
+      if section.index > 1
+        assign lazy_loading = 'lazy'
+        assign fetch_priority = 'auto'
+      else
+        assign lazy_loading = 'eager'
+        assign fetch_priority = 'high'
+      endif
+    endif
+    assign image_class = class | append: ' img-ele'
+    if image_width
+      assign image_width = image_width
+    else
+      assign image_width = image.width
+    endif
+  -%}
+  {%- assign alt_text = image.alt | default: image | split: '?' | first | split: '/' | last | split: '.' | first -%}
+
+  {{-
+    image
+    | image_url: width: image.width
+    | image_tag:
+      class: image_class,
+      width: image_width,
+      height: image_height,
+      sizes: sizes,
+      widths: widths,
+      loading: lazy_loading,
+      fetchpriority: fetch_priority,
+      alt: alt_text
+    | escape
+  -}}
+{%- endif -%}

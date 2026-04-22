@@ -1,0 +1,179 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_banner_v1_TmdTTF": {
+      "type": "hero-banner-v1",
+      "name": "Hero Banner v1",
+      "settings": {
+        "section_color_scheme": "",
+        "image": "shopify://shop_images/collection-banner.png",
+        "title": "",
+        "heading_size": "h2",
+        "horizontal_content_alignment": "center",
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "blocks": {
+        "collection_8DV4d8": {
+          "type": "collection",
+          "settings": {
+            "collection": "men",
+            "custom_collection_title": "Men's"
+          }
+        },
+        "collection_ncBWDz": {
+          "type": "collection",
+          "settings": {
+            "collection": "sale",
+            "custom_collection_title": "Sale's"
+          }
+        },
+        "collection_kETUYW": {
+          "type": "collection",
+          "settings": {
+            "collection": "women",
+            "custom_collection_title": "Women's"
+          }
+        },
+        "collection_6ByGXy": {
+          "type": "collection",
+          "settings": {
+            "collection": "accessories",
+            "custom_collection_title": "Accessories"
+          }
+        },
+        "text_NapBxk": {
+          "type": "text",
+          "settings": {
+            "color_scheme": "scheme-8f3a64b0-90e1-44f8-b016-1659b95667f3",
+            "text_position": 5,
+            "text_position_mode": "repeat",
+            "background_image": "shopify://shop_images/bg-shap.jpg",
+            "title": "Why Choose Our Fashion?",
+            "description": "<p>Our fashion pieces are made with premium materials to ensure lasting quality and style. Each design is created to elevate your look and make a statement for any occasion.</p>",
+            "other_description": "<ul><li>Sustainable Materials </li><li>Timeless Elegance</li><li>Crafted with Precision </li></ul>"
+          }
+        },
+        "testimonial_KRJ3HM": {
+          "type": "testimonial",
+          "settings": {
+            "color_scheme": "scheme-8f3a64b0-90e1-44f8-b016-1659b95667f3",
+            "testimonial_position": 9,
+            "testimonial_position_mode": "repeat",
+            "background_image": "shopify://shop_images/bg-shap.jpg",
+            "rating_image": "shopify://shop_images/Stars.png",
+            "title": "",
+            "message": "<p>\"I absolutely love my new bracelet! The quality is stunning, and it adds the perfect touch of elegance to any outfit. I wear it every day!\"</p>",
+            "name": "Emily R.",
+            "subtext": "Verified Buyer"
+          }
+        }
+      },
+      "block_order": [
+        "collection_8DV4d8",
+        "collection_ncBWDz",
+        "collection_kETUYW",
+        "collection_6ByGXy",
+        "text_NapBxk",
+        "testimonial_KRJ3HM"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "products_per_page": 10,
+        "show_collection_filter_main": false,
+        "color_scheme_collection_filter": "",
+        "collection_filter_shape": "square",
+        "show_product_count": true,
+        "show_collection_view_switcher_group": true,
+        "pagination_mode": "pagination",
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme_promo_content": "",
+        "promo_text": "",
+        "promo_caption": "",
+        "promo_button_text": "",
+        "promo_button_url": "",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": true,
+        "show_product_description": true,
+        "quick_add": "standard",
+        "show_sale_badge": false,
+        "enable_filtering": true,
+        "filter_type": "vertical",
+        "enable_sorting": true,
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "benefits_bar_section_9JBDfU": {
+      "type": "benefits-bar-section",
+      "blocks": {
+        "benefit_dhBKcN": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/Vector_1.svg",
+            "text": "Reliable & Tracked Shipping"
+          }
+        },
+        "benefit_fBfQ8Q": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/solar_star-line-duotone.svg",
+            "text": "Verified Style-Loving Buyers"
+          }
+        },
+        "benefit_YcdRrb": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/fluent_people-audience-20-regular.svg",
+            "text": "Colors That Never Fade Away"
+          }
+        },
+        "benefit_EGARgq": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/noun-returns-4950118_1.svg",
+            "text": "100% Secure & Risk-Free Shop"
+          }
+        }
+      },
+      "block_order": [
+        "benefit_dhBKcN",
+        "benefit_fBfQ8Q",
+        "benefit_YcdRrb",
+        "benefit_EGARgq"
+      ],
+      "name": "Benefits Bar",
+      "settings": {
+        "section_color_scheme": "scheme-18037fca-91e7-4373-9754-b0d9b79c027a",
+        "heading": "",
+        "heading_size": "h3",
+        "padding_top": 30,
+        "padding_bottom": 30,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    }
+  },
+  "order": [
+    "hero_banner_v1_TmdTTF",
+    "product-grid",
+    "benefits_bar_section_9JBDfU"
+  ]
+}
