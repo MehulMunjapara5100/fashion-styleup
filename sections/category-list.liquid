@@ -54,13 +54,7 @@
                     <div class="image-title-main">
                       <div class="image-top">
                         {% if collection_image != blank %}
-                          {%
-                            render 'image-element'
-                            , image: collection_image
-                            , widths: '300, 400, 500, 600, 700'
-                            , sizes: '(max-width: 989px) 83vw, 25vw',
-                            , class: 'category-image'
-                          %}
+                          {% render 'image-element', image: collection_image, widths: '300, 400, 500, 600, 700', sizes: '(max-width: 989px) 83vw, 25vw', class: 'category-image' %}
                         {% else %}
                           {{ 'image' | placeholder_svg_tag: 'placeholder-collection-image' }}
                         {% endif %}
@@ -260,3 +254,21 @@
   ]
 }
 {% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: |-
+    {%
+                                render 'image-element'
+                                , image: collection_image
+                                , widths: '300, 400, 500, 600, 700'
+                                , sizes: '(max-width: 989px) 83vw, 25vw',
+                                , class: 'category-image'
+                              %}
+  to: "{% render 'image-element', image: collection_image, widths: '300, 400, 500,
+    600, 700', sizes: '(max-width: 989px) 83vw, 25vw', class: 'category-image' %}"
+  position: 2776..2929
+{% endcomment %}

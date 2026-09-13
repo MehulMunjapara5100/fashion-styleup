@@ -48,6 +48,18 @@
   title="{{ value }}"
   class="swatch-input__label{% if shape == 'square' %} swatch-input__label--square{% endif %}"
 >
-  {% render 'swatch', swatch: swatch, shape: shape, swatch_name: swatch_name | default: value %}
+  {% render 'swatch', swatch: swatch, shape: shape, swatch_name: swatch_name, default: value %}
   {{ help_text }}
 </label>
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{% render 'swatch', swatch: swatch, shape: shape, swatch_name: swatch_name
+    | default: value %}"
+  to: "{% render 'swatch', swatch: swatch, shape: shape, swatch_name: swatch_name,
+    default: value %}"
+  position: 1649..1742
+{% endcomment %}

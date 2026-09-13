@@ -231,7 +231,7 @@
                 {{ block.settings.custom_liquid }}
               {%- when 'collapsible_tab' -%}
                 {% assign collapsible_item = '' %}
-                {%- capture 'collapsible_item' -%}
+                {%- capture collapsible_item -%}
                   {%- assign heading = block.settings.heading | default: block.settings.page.title | escape -%}
                   {%- if heading != blank and block.settings.content != blank or block.settings.page.content != blank -%}
                     <div class="product__accordion accordion quick-add-hidden" {{ block.shopify_attributes }}>
@@ -2920,3 +2920,13 @@
   ]
 }
 {% endschema %}
+{% comment %}
+
+This file has been rewritten to preserve the original behavior.
+
+---
+Changes:
+- from: "{%- capture 'collapsible_item' -%}"
+  to: "{%- capture collapsible_item -%}"
+  position: 12510..12542
+{% endcomment %}
